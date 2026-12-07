@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171619"><title>诡幕之前 · 木偶节奏剧场</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="cabinet" id="cabinet" data-mode="title">
+<header class="mast"><div class="brand"><span class="brandmark" aria-hidden="true">✧</span><span>诡幕之前</span></div>
+  <div class="header-right"><button id="audio" aria-pressed="true">♪　声音开</button><button id="pause" hidden>Ⅱ　暂停</button></div></header>
+<div class="frame"><div class="stagewrap"><canvas id="stage" aria-label="舞台上的木偶抬起指挥棒，准备落拍"></canvas>
+  <div id="hud" hidden><div class="plaque"><span id="actNum"></span><strong id="roomName"></strong></div><div class="meter"><span id="tempo"></span><strong id="steps"></strong></div></div>
+  <div id="cue" hidden><small id="cueLabel">木偶示意</small><div><b id="cueShape"></b><span id="cueName"></span></div></div>
+  <div class="scene-card" id="card"><div class="card-inner"><p class="folio" id="folio">午夜木偶剧场</p><h1 id="title">诡幕之前</h1><div class="ornament" aria-hidden="true"><i></i>✦<i></i></div>
+    <p class="story" id="story">幕布升起。台上只有她，台下只有你。</p><p class="rules" id="rules">看木偶示意的颜色，在指挥棒落下、两点相合的一刻，按对应按钮。每过一间，剧场和规则都会改变。按错或漏拍，下一位上台的就是你。</p>
+    <button id="action">拉开帷幕 <span aria-hidden="true">→</span></button><p id="cardFoot">随机剧场　／　无尽连演</p></div></div>
+</div></div>
+<section id="console" aria-label="节拍控制台"><div class="railrow"><div id="railLabel">落拍位置</div><div id="rail" aria-hidden="true"><i class="tick left"></i><i class="tick right"></i><div class="line"></div><b id="dotL"></b><b id="dotR"></b><span>◆</span></div><output id="feedback" aria-live="polite">等待开幕</output></div>
+  <div class="pads" role="group" aria-label="四个节奏按钮">
+  <button class="pad" data-pad="0" style="--ink:#e47c6b;--deep:#84413f"><span class="shape">●</span><strong>绯红</strong><kbd>A</kbd></button>
+  <button class="pad" data-pad="1" style="--ink:#e2bc77;--deep:#806039"><span class="shape">◆</span><strong>琥珀</strong><kbd>S</kbd></button>
+  <button class="pad" data-pad="2" style="--ink:#8cbad6;--deep:#405e73"><span class="shape">■</span><strong>湖蓝</strong><kbd>D</kbd></button>
+  <button class="pad" data-pad="3" style="--ink:#9bc5a6;--deep:#436758"><span class="shape">▲</span><strong>松绿</strong><kbd>F</kbd></button>
+  </div></section>
+<footer><span>键盘 A S D F　／　触屏点按</span><span id="footerRight">木偶节奏剧场</span></footer></main>
+<script src="score.js"></script><script src="stage.js"></script><script src="music.js"></script><script src="game.js"></script></body></html>

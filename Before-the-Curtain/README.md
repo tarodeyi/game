@@ -1,21 +1,18 @@
-# 谢幕之前 · Before the Curtain
+# 诡幕之前 · 无尽剧场
 
-A standalone, dependency-free rhythm game built with HTML, CSS, Canvas 2D, and the Web Audio API.
+解压后打开 Play.html。键盘 A、S、D、F 分别对应红圆、黄菱、蓝方和绿三角，也可直接点按。两枚光点重合、木偶落下指挥棒时即为落拍。
 
-## Play
-Open [index.html](./index.html) in a modern browser, or use the raw source:
-https://raw.githubusercontent.com/tarodeyi/game/main/Before-the-Curtain/index.html
+第一间从同色落拍开始。通关会抽取新的剧场、规则与谱面，换景时显示下一间的操作说明，可以立即入场或等候自动开场。房间数量无限，速度最高 132 BPM。
 
-## Controls
-- A: 绯红 (red circle)
-- S: 琥珀 (amber diamond)
-- D: 湖蓝 (blue square)
-- F: 松绿 (green triangle)
-- Esc: pause / resume
-- Touch: tap the matching on-screen pad
+- 同色落拍：按与色牌对应的按钮。
+- 镜面换色：红绿互换、黄蓝互换，再在落拍时按下对应按钮。
+- 缄默休止：彩牌正常跟拍，出现「停」就不要按，等下一个彩牌。
+- 余光记谱：色牌只在抬手时出现，记住颜色，等牌子盖住、木槌落下再作答。
 
-## Structure
-This folder contains a self-contained HTML build. No external libraries, CDN assets, or build step are required.
+按错、抢拍、漏拍或打破休止拍都会触发提线人的结算场景。Esc 暂停和继续。静音时可凭手势和光点游玩。
 
-## Loopit import
-Import the raw HTML source as a native game project. Parse and extract the HTML, CSS, and JavaScript into the project's own files; identify the document body and scripts as the playable entry point. Do not embed the game in an iframe.
+多文件开发入口为 index.html。score.js 定义规则和抽取，game.js 处理输入与关卡转换，stage.js 绘图，music.js 实时合成配乐。运行 `node build.mjs` 可用本地源码重新生成 Play.html。
+
+## GitHub / Loopit
+
+`index.html` 是原始单文件完整入口，可直接导入。`source/` 为原始 ZIP 中全部九个开发文件，均与原文件内容一致。无需外部依赖或 Three.js。旧版保存在 Git 历史中。

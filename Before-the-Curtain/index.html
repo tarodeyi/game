@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171619"><title>谢幕之前 · 木偶节奏剧场</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171619"><title>诡幕之前 · 木偶节奏剧场</title><style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{color-scheme:dark;--gold:#bba078;--ivory:#e8d9bd;--serif:"Songti SC","Noto Serif CJK SC",SimSun,Georgia,serif}
 body{margin:0;background:radial-gradient(ellipse at 55% 18%,#30272d,#1b191e 55%,#101014);color:var(--ivory);font-family:"Microsoft YaHei",system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}
@@ -32,14 +32,14 @@ footer{margin-top:10px;font-size:10px;letter-spacing:.1em;color:#b2a18c}
 
 </style></head>
 <body><main class="cabinet" id="cabinet" data-mode="title">
-<header class="mast"><div class="brand"><span class="brandmark" aria-hidden="true">✧</span><span>谢幕之前</span></div>
+<header class="mast"><div class="brand"><span class="brandmark" aria-hidden="true">✧</span><span>诡幕之前</span></div>
   <div class="header-right"><button id="audio" aria-pressed="true">♪　声音开</button><button id="pause" hidden>Ⅱ　暂停</button></div></header>
 <div class="frame"><div class="stagewrap"><canvas id="stage" aria-label="舞台上的木偶抬起指挥棒，准备落拍"></canvas>
   <div id="hud" hidden><div class="plaque"><span id="actNum"></span><strong id="roomName"></strong></div><div class="meter"><span id="tempo"></span><strong id="steps"></strong></div></div>
   <div id="cue" hidden><small id="cueLabel">木偶示意</small><div><b id="cueShape"></b><span id="cueName"></span></div></div>
-  <div class="scene-card" id="card"><div class="card-inner"><p class="folio" id="folio">四幕木偶节奏剧</p><h1 id="title">谢幕之前</h1><div class="ornament" aria-hidden="true"><i></i>✦<i></i></div>
-    <p class="story" id="story">幕布升起。台上只有她，台下只有你。</p><p class="rules" id="rules">看木偶示意的颜色，在指挥棒落下、两点相合的一刻，按对应按钮。按错或漏拍，下一位上台的就是你。</p>
-    <button id="action">拉开帷幕 <span aria-hidden="true">→</span></button><p id="cardFoot">四幕连演　／　单人</p></div></div>
+  <div class="scene-card" id="card"><div class="card-inner"><p class="folio" id="folio">午夜木偶剧场</p><h1 id="title">诡幕之前</h1><div class="ornament" aria-hidden="true"><i></i>✦<i></i></div>
+    <p class="story" id="story">幕布升起。台上只有她，台下只有你。</p><p class="rules" id="rules">看木偶示意的颜色，在指挥棒落下、两点相合的一刻，按对应按钮。每过一间，剧场和规则都会改变。按错或漏拍，下一位上台的就是你。</p>
+    <button id="action">拉开帷幕 <span aria-hidden="true">→</span></button><p id="cardFoot">随机剧场　／　无尽连演</p></div></div>
 </div></div>
 <section id="console" aria-label="节拍控制台"><div class="railrow"><div id="railLabel">落拍位置</div><div id="rail" aria-hidden="true"><i class="tick left"></i><i class="tick right"></i><div class="line"></div><b id="dotL"></b><b id="dotR"></b><span>◆</span></div><output id="feedback" aria-live="polite">等待开幕</output></div>
   <div class="pads" role="group" aria-label="四个节奏按钮">
@@ -57,12 +57,28 @@ const PADS = [
   { name:'湖蓝',symbol:'■',key:'D',color:'#70abd0',deep:'#365975' },
   { name:'松绿',symbol:'▲',key:'F',color:'#89b897',deep:'#3e6551' }
 ];
-const ACTS = [
-  {name:'丝绒小剧场',bpm:68,count:8,window:170,light:'#e0ae77',number:'I'},
-  {name:'镜中包厢',bpm:88,count:10,window:150,light:'#9eb3bc',number:'II'},
-  {name:'停针钟楼',bpm:108,count:12,window:130,light:'#c4a066',number:'III'},
-  {name:'提线人的阁楼',bpm:132,count:16,window:108,light:'#c18e98',number:'IV'}
+const ROOMS = [
+  {name:'丝绒小剧场',light:'#e0ae77'}, {name:'镜中包厢',light:'#9eb3bc'},
+  {name:'停针钟楼',light:'#c4a066'}, {name:'提线人的阁楼',light:'#c18e98'}
 ];
+const RULES = [
+  {name:'同色落拍',short:'照牌按键',hint:'木偶举什么颜色，就在落拍时按那个颜色。'},
+  {name:'镜面换色',short:'红 ⇄ 绿　黄 ⇄ 蓝',hint:'镜子调换了按钮。看见红按绿，看见绿按红；黄与蓝也互换。'},
+  {name:'缄默休止',short:'看到「停」就松手',hint:'彩牌照常跟拍。木偶举起「停」时，整拍都要安静，等下一张彩牌。'},
+  {name:'余光记谱',short:'记住颜色，暗下再按',hint:'色牌只在抬手时亮起，随后会被黑纱盖住。记住它，等指挥棒落下再按。'}
+];
+function nextChoice(bag,last,total){
+  if(!bag.length)for(let i=0;i<total;i++)bag.push(i);
+  const pool=bag.filter(i=>i!==last),choices=pool.length?pool:bag;
+  const id=choices[Math.floor(Math.random()*choices.length)];bag.splice(bag.indexOf(id),1);return id;
+}
+function roomTempo(number){return Math.min(132,68+6*(number-1));}
+function roomWindow(number){return Math.max(108,170-5*(number-1));}
+function challengeChart(count,rule){
+  const chart=compose(count);
+  if(rule===2){for(let j=2+Math.floor(Math.random()*2);j<count-1;j+=3+Math.floor(Math.random()*2))chart[j]=-1;}
+  return chart;
+}
 function compose(count,random=Math.random){
   const seq=[];let bag=[];
   while(seq.length<count){
@@ -214,8 +230,8 @@ function theatre(canvas){
       oval(w.x+sign*2,w.y-1,5.7,7.2,human?'#cbaf91':'#e0cfb0',-.3*sign);
       for(let q=0;q<3;q++)line('#ae957b',1,[[w.x-2+q*2,w.y-4],[w.x-2+q*2,w.y+1]]);
     }
-    if(state.pad>=0&&!human){
-      const emblem=PADS[state.pad],px=L.x-3,py=L.y-23;
+    if((state.pad>=0||state.rest||state.covered)&&!human){
+      const emblem=state.rest?{color:'#d9c8bd',symbol:'×'}:state.covered?{color:'#bcb1ba',symbol:'◈'}:PADS[state.pad],px=L.x-3,py=L.y-23;
       line('#c3a77c',2.5,[[L.x,L.y-2],[px,py+7]]);
       poly([[px-12,py-10],[px+12,py-10],[px+15,py-7],[px+15,py+8],[px+12,py+11],[px-12,py+11],[px-15,py+8],[px-15,py-7]],'#302731','#ccab79',1.2);
       c.font='17px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=emblem.color;c.fillText(emblem.symbol,px,py);
@@ -250,13 +266,21 @@ function theatre(canvas){
     c.setTransform(scale,0,0,scale,offsetX,offsetY);
     c.drawImage(back,0,0,W,H);
     const t=v.t,showSide=v.side&&!v.stack,x=showSide?667:520,ground=442;
-    const lamp=ACTS[v.act].light;
+    const lamp=ROOMS[v.act].light;
     c.save();c.beginPath();c.rect(0,20,W,455);c.clip();
     const top=x-55+Math.sin(t*.31)*6;
     path(gradient(top,25,x,ground,[[0,'#fbe6c91a'],[.72,'#e6cba012'],[1,'#efd1a423']]),()=>{c.moveTo(top-20,24);c.lineTo(top+19,24);c.lineTo(x+160,ground);c.quadraticCurveTo(x,ground+28,x-171,ground);});
     c.restore();
     oval(x,ground-4,117,13,'#e4c49c15');oval(x,ground-4,68,7,'#160f1e64');
     if(v.act===2)for(const [xx,yy,len] of [[230,161,124],[808,180,85]]){const a=Math.sin(t*2.1)*.15;const end=[xx+Math.sin(a)*len,yy+Math.cos(a)*len];line('#bd9d69',2,[[xx,yy],end]);oval(...end,8,12,'#a0835e');}
+    if(v.act===1){
+      for(const mx of [247,390,663,794]){const eyeY=mx===247||mx===794?191:177,dx=Math.sin(t*.6+mx)*1.8;
+        for(const shift of [-4,4])oval(mx+shift+dx,eyeY,1.4,1,'#c6b4a480');}
+    }
+    if(v.act===3){
+      for(let j=0;j<6;j++){const sx=175+j*135+Math.sin(t*.8+j)*4;
+        line('#c6b6a547',.7,[[sx-4,46],[sx,180+j%3*25],[sx+2,224+j%3*25]]);}
+    }
     if(v.human){
       c.save();c.beginPath();c.rect(0,17,W,458);c.clip();
       rect(0,18,W,459,gradient(0,18,0,477,[[0,'#100d1cce'],[.45,'#24172583'],[.82,'#3013207a'],[1,'#110f1a88']]));
@@ -270,7 +294,7 @@ function theatre(canvas){
     if(v.act===3||v.human)master(x+4,v.human?53:4,t);
     const phase=v.phase,dist=1-phase;const lift=v.play?clamp((phase-.17)/.69,0,1)*clamp(dist/.095,0,1):.4+.30*Math.sin(t*1.65);
     const impact=v.play?Math.max(0,1-phase/.21):0;
-    conductor(x,ground-90+(v.human?Math.sin(t*4.2)*2:Math.sin(t*1.2)*1.1),1.23,t,{human:v.human,phase,lift,impact,hit:v.play?impact:0,color:v.color,pad:v.pad});
+    conductor(x,ground-90+(v.human?Math.sin(t*4.2)*2:Math.sin(t*1.2)*1.1),1.23,t,{human:v.human,phase,lift,impact,hit:v.play?impact:0,color:v.color,pad:v.pad,rest:v.rest,covered:v.covered});
     if(v.human){
       // A lit, vacant operator's chair waits just off stage, facing the new performer.
       const sx=x+(compact?-155:174);light(sx,455,44,'#e2b78835');line('#64504b',4,[[sx-13,462],[sx-15,487]]);line('#64504b',4,[[sx+14,461],[sx+17,487]]);
@@ -311,10 +335,20 @@ function orchestra(){
     g.gain.setValueAtTime(heavy?.60:.30,t);g.gain.exponentialRampToValueAtTime(.0001,t+.069);s.connect(f);f.connect(g);g.connect(master);play(s,[f,g],t,.08);
     voice(t,.096,heavy?.18:.105,'sine',heavy?420:660,heavy?150:320);}
   function stop(){if(!ctx)return;for(const n of playing)try{n.stop();}catch{}}
-  function beat(ms,act,i,pad,step){
-    if(!enabled||ctx?.state!=='running')return;const t=audioTime(ms);knock(t,i>=0);
+  function groan(t,step,root,act){
+    const len=3.5*step,o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+    o.type='sawtooth';o.frequency.setValueAtTime(root*.503,t);o.frequency.exponentialRampToValueAtTime(root*.485,t+len);
+    f.type='bandpass';f.Q.value=3.8;f.frequency.setValueAtTime(170+act*41,t);f.frequency.exponentialRampToValueAtTime(440+act*50,t+len*.62);f.frequency.exponentialRampToValueAtTime(154,t+len);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.067,t+len*.36);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    o.connect(f);f.connect(g);g.connect(master);play(o,[f,g],t,len);
+  }
+  function beat(ms,act,i,pad,step,rest=false){
+    if(!enabled||ctx?.state!=='running')return;const t=audioTime(ms);if(!rest)knock(t,i>=0);
     if(i<0)return;
     const root=[130.81,123.47,110,103.83][act],motif=[[0,7,3,6],[0,6,10,3],[0,1,7,6],[0,6,1,10]][act],pitch=root*2**(motif[pad]/12);
+    if(i%4===0){groan(t,step,root,act);voice(t+.07,step*3,.035,'sine',root*.711,root*.702);}
+    if(i%4===2){voice(t+step*.31,.82,.023,'sine',root*4.09,root*4.01);voice(t+step*.57,.75,.013,'sine',root*4.08,root*4);}
+    if(rest)return;
     voice(t+.006,.48,.09,'triangle',pitch*2);voice(t+.011,.67,.038,'sine',pitch*4.012);
     voice(t+step*.5,.32,.032,'sine',pitch*3.02);
     if(i%2===0){voice(t,step*1.85,.095,'sine',root/2);voice(t,step*1.6,.045,'triangle',root*.503);}
@@ -333,12 +367,15 @@ function orchestra(){
   'use strict';
   const $=id=>document.getElementById(id),art=theatre($('stage')),music=orchestra();
   const padEls=[...document.querySelectorAll('.pad')],keyMap=['KeyA','KeyS','KeyD','KeyF'];
-  const phases=['第一幕','第二幕','第三幕','第四幕'],lossText={wrong:'颜色按错了',early:'抢在落拍前按下了',late:'错过了落拍'};
+  let roomNumber=1,rule=0,upcoming=null;
+  const sceneryBag=[],ruleBag=[];
+  const lossText={wrong:'颜色按错了',early:'抢在落拍前按下了',late:'错过了落拍',rest:'休止拍发出了声音'};
   let mode='title',act=0,chart=[],first=0,next=0,schedule=0,firstPlayable=0;
   let perfect=0,landed=0,actPerfect=0,review=null,resumeMode='run',interEnd=0,pauseLeft=0;
   let cueKey='',nextEpilogue=0,endStamp=0,manualPreview=-1,previewUntil=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,stack=matchMedia('(max-width:560px) and (orientation:portrait)');
-  const period=()=>60000/ACTS[act].bpm,at=i=>first+i*period();
+  const expected=i=>rule===1?3-chart[i]:chart[i];
+  const period=()=>60000/roomTempo(roomNumber),at=i=>first+i*period();
   const perfNow=()=>performance.now(),frac=x=>x-Math.floor(x);
   function phase(m){mode=m;$('cabinet').dataset.mode=m;cueKey='';$('card').hidden=m==='run';$('hud').hidden=m!=='run';$('cue').hidden=m!=='run';
     $('pause').hidden=m!=='run'&&m!=='between';padEls.forEach(b=>b.disabled=m!=='run'&&m!=='title');}
@@ -351,28 +388,29 @@ function orchestra(){
   function rail(fraction,color){$('rail').style.setProperty('--note',color);$('dotL').style.left=(50-43*fraction)+'%';$('dotR').style.left=(50+43*fraction)+'%';}
   function restartCount(n,t){
     firstPlayable=next;schedule=next-n;first=t+(n+.17)*period()-next*period();
-    review=null;phase('run');message('预备');$('tempo').textContent=ACTS[act].bpm+' BPM';
-    $('actNum').textContent='ACT '+ACTS[act].number+'　／　'+phases[act];$('roomName').textContent=ACTS[act].name;
-    $('footerRight').textContent='木偶落手时，按下同形同色的按钮';
+    review=null;phase('run');message('预备');$('tempo').textContent=roomTempo(roomNumber)+' BPM';
+    $('actNum').textContent='第 '+roomNumber+' 间 · '+RULES[rule].name;$('roomName').textContent=ROOMS[act].name;
+    $('footerRight').textContent=RULES[rule].short;
   }
-  function begin(i,t){
-    music.stop();music.unlock();act=i;chart=compose(ACTS[i].count);next=0;actPerfect=0;
+  function begin(t){
+    music.stop();music.unlock();act=upcoming.scene;rule=upcoming.rule;roomNumber=upcoming.number;upcoming=null;
+    chart=challengeChart(Math.min(16,8+2*Math.floor(roomNumber/2)),rule);next=0;actPerfect=0;
     $('steps').textContent='0 / '+chart.length+' 拍';restartCount(3,t);
   }
-  function newShow(){perfect=0;landed=0;begin(0,perfNow());}
+  function newShow(){perfect=0;landed=0;sceneryBag.length=ruleBag.length=0;
+    ruleBag.push(1,2,3);upcoming={scene:nextChoice(sceneryBag,-1,ROOMS.length),rule:0,number:1};begin(perfNow());}
   function lose(reason,t,input){
     if(mode!=='run')return;phase('lose');music.stop();music.sting(false);endStamp=t;nextEpilogue=t+1380;
-    const target=PADS[chart[next]],detail=reason==='wrong'?'她示意'+target.name+'，你按了'+PADS[input].name+'。':reason==='early'?'两点还没合上，指挥棒也还悬着。':'木槌落下，台下少了一声回应。';
-    panel(phases[act]+' · '+lossText[reason],'轮到你了','你想松开手。帷幕上方，那只戴手套的手却先动了。',detail+' 丝线勒住了你的手腕。你穿着自己的外套，在台上替她领拍。台下的椅子空着，等下一个幸运儿。','重新入场','本场跟中 '+landed+' 拍　／　完美 '+perfect+' 拍');
+    const detail=reason==='rest'?'她举起了休止牌，你却敲响了按钮。':reason==='wrong'?'这一拍该按'+PADS[expected(next)].name+'，你按了'+PADS[input].name+'。':reason==='early'?'两点还没合上，指挥棒也还悬着。':'木槌落下，台下少了一声回应。';
+    panel('第 '+roomNumber+' 间 · '+lossText[reason],'轮到你了','你想松开手。帷幕上方，那只戴手套的手却先动了。',detail+' 丝线勒住了你的手腕。你穿着自己的外套，在台上替她领拍。台下的椅子空着，等下一个幸运儿。','重新入场','本场跟中 '+landed+' 拍　／　完美 '+perfect+' 拍');
     $('footerRight').textContent='演出仍在继续';message(lossText[reason]);rail(0,'#c18478');
   }
   function complete(t){
     music.stop();
-    if(act===ACTS.length-1){phase('won');music.sting(true);
-      panel('终幕 · 生还','谢幕之前','你按下最后一拍。木偶鞠躬时，自己的线先断了。','走出剧场时，你没有回头。门内，那张椅子终于空了下来。','再看一场','全场 '+landed+' 拍　／　完美 '+perfect+' 拍');
-      message('四幕通关');$('footerRight').textContent='剧终';}
-    else{phase('between');interEnd=t+4500;
-      panel(phases[act]+' · 落幕','换景中','幕布后，另一间房已经亮起了灯。','接下来是「'+ACTS[act+1].name+'」，速度升至 '+ACTS[act+1].bpm+' BPM。听完三声预备，再跟木偶落手。','立即进入下一幕','本幕完美 '+actPerfect+' / '+chart.length+' 拍');message('换景');}
+    upcoming??={scene:nextChoice(sceneryBag,act,ROOMS.length),rule:nextChoice(ruleBag,rule,RULES.length),number:roomNumber+1};
+    phase('between');interEnd=t+11000;
+    const r=RULES[upcoming.rule];
+    panel('已穿过 '+roomNumber+' 间剧场',r.name,'下一间是「'+ROOMS[upcoming.scene].name+'」，节拍为 '+roomTempo(upcoming.number)+' BPM。',r.hint,'准备好了，入场','本房完美 '+actPerfect+' 拍');message('换景');
     rail(0,'#c5ac87');
   }
   function pause(){
@@ -388,7 +426,8 @@ function orchestra(){
     const target=at(next),p=period();
     // Ignore inputs during the numbered count-in. The first colour opens one beat before the strike.
     if(next===firstPlayable&&t<target-p)return;
-    flash(i);const result=verdict(chart[next],i,t-target,ACTS[act].window);
+    flash(i);if(chart[next]<0){lose('rest',t,i);return;}
+    const result=verdict(expected(next),i,t-target,roomWindow(roomNumber));
     if(result!=='perfect'&&result!=='good'){lose(result,t,i);return;}
     landed++;if(result==='perfect'){perfect++;actPerfect++;}
     review={index:next,time:t,judgment:result};next++;
@@ -398,7 +437,7 @@ function orchestra(){
     if(!music.ready())return;
     while(schedule<chart.length&&at(schedule)<=t+155){
       if(at(schedule)>t-70){const intro=schedule<firstPlayable;
-        music.beat(at(schedule),act,intro?-1:schedule,chart[schedule]??0,period()/1000);}
+        music.beat(at(schedule),act,intro?-1:schedule,Math.max(0,chart[schedule]??0),period()/1000,chart[schedule]===-1&&!intro);}
       schedule++;
     }
   }
@@ -406,7 +445,7 @@ function orchestra(){
     if(cueKey===tag)return;cueKey=tag;$('cueLabel').textContent=caption;$('cueShape').textContent=shape;$('cueName').textContent=name;$('cue').style.setProperty('--cue',color);
   }
   function tick(t){
-    if(mode==='between'){const remain=Math.ceil((interEnd-t)/1000);if(remain<=0)begin(act+1,t);else $('cardFoot').textContent='下一幕将于 '+remain+' 秒后开场';}
+    if(mode==='between'){const remain=Math.ceil((interEnd-t)/1000);if(remain<=0)begin(t);else $('cardFoot').textContent='下一间将于 '+remain+' 秒后开场';}
     if(mode==='lose'&&t+130>=nextEpilogue){
       if(nextEpilogue<t-70)nextEpilogue=endStamp+Math.ceil((t-endStamp)/690)*690;
       if(t+130>=nextEpilogue){music.epilogue(nextEpilogue);nextEpilogue+=690;}
@@ -414,14 +453,19 @@ function orchestra(){
     if(mode!=='run')return;
     scheduleNotes(t);
     if(next===chart.length){if(t>=at(next-1)+Math.max(220,period()*.37))complete(t);return;}
-    if(t>at(next)+ACTS[act].window+24){lose('late',t);return;}
+    if(t>at(next)+roomWindow(roomNumber)+24){
+      if(chart[next]!==-1){lose('late',t);return;}
+      next++;review=null;$('steps').textContent=next+' / '+chart.length+' 拍';message('休止通过');
+    }
     const pick=shown(t),p=period(),remaining=at(pick)-t;
     if(remaining>p){
       const n=Math.max(1,Math.min(3,Math.floor((remaining+1)/p)));
       cue('count'+n,'预备拍','',String(n),'#e2cba7');rail(Math.min(1,remaining/p-Math.floor(remaining/p)),'#d0b793');
     }else{
-      const pad=PADS[chart[pick]];cue('note'+pick,'木偶示意',pad.symbol,pad.name,pad.color);
-      rail(Math.min(1,Math.abs(remaining)/p),pad.color);
+      const raw=chart[pick],covered=rule===3&&remaining<p*.48,rest=raw===-1;
+      const pad=PADS[raw],color=covered||rest?'#c5b8b3':pad.color;
+      cue('note'+pick+(covered?'hidden':''),RULES[rule].name,rest?'×':covered?'◈':pad.symbol,rest?'停':covered?'回想':pad.name,color);
+      rail(Math.min(1,Math.abs(remaining)/p),color);
       if(review&&t-review.time>540)message('等落拍');
       else if(!review&&t>=at(next)-p)message('等落拍');
     }
@@ -431,13 +475,14 @@ function orchestra(){
     tick(t);
     const live=mode==='run',failed=mode==='lose',p=period();
     const pick=live?shown(t):-1;
-    const pad=live&&at(pick)-t<=p?chart[pick]:mode==='title'&&t<previewUntil?manualPreview:-1;
+    const concealed=live&&rule===3&&at(pick)-t<p*.48;
+    const pad=live&&at(pick)-t<=p&&!concealed?chart[pick]:mode==='title'&&t<previewUntil?manualPreview:-1;
     art.render({act,t:t/1000*(reduced?.64:1),side:!live,stack:stack.matches,human:failed,
       play:live||failed,phase:live?frac((t-first)/p):failed?frac((t-endStamp)/690):0,
-      pad,color:pad>=0?PADS[pad].color:null});
+      rest:live&&chart[pick]===-1&&at(pick)-t<=p,covered:concealed,pad,color:pad>=0?PADS[pad].color:null});
     requestAnimationFrame(frame);
   }
-  $('action').onclick=()=>{if(mode==='title'||mode==='lose'||mode==='won')newShow();else if(mode==='between')begin(act+1,perfNow());else if(mode==='paused')resume();};
+  $('action').onclick=()=>{if(mode==='title'||mode==='lose')newShow();else if(mode==='between')begin(perfNow());else if(mode==='paused')resume();};
   $('pause').onclick=pause;$('audio').onclick=()=>{const on=music.toggle();$('audio').textContent=on?'♪　声音开':'♪　静音';$('audio').setAttribute('aria-pressed',String(on));};
   padEls.forEach((el,i)=>{el.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();press(i,eventTime(e));});
     el.addEventListener('click',e=>{if(e.detail===0)press(i,eventTime(e));});});

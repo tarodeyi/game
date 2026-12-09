@@ -1,0 +1,5 @@
+请导入本压缩包里的游戏《诡幕之前：最后的演出 — 十二诡偶巡演》（Before the Curtain: The Last Performance）。项目入口：根目录 index.html；如果平台只支持一个文档，使用根目录 Play.html 作为独立 HTML 入口。
+
+按目录完整导入 CSS、JavaScript、Three.js 以及 assets/，保留相对路径与 index.html 内的脚本顺序。这个项目是已经完成的客户端游戏，请直接运行，不要根据截图重新生成，不要引用旧版婚房或八剧场资源，不要使用远程 iframe。
+
+保留十二座剧场、对应的十二个木偶、刚性节拍动作、手边实线/虚线色牌、主题合成音乐、环境预告、恐惧与连击、双段变奏、每十幕 Boss、第一人称终幕及图鉴排练。保留 A/S/D/F、触屏按住和松开、Web Audio、Canvas、WebGL 和 localStorage。让游戏在首次玩家点击时激活音频，并支持手机触屏。请不要修改原有判定时钟、音高映射或合点窗口。

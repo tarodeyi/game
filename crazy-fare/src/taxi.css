@@ -1,0 +1,355 @@
+.taxi {
+  --bg: #19182e;
+  --ink: #17152b;
+  --gold: #ffda20;
+  color: white;
+}
+.taxi main {
+  background: linear-gradient(#ff7a89, #ffd8a2 49%, #57518d);
+}
+.taxi aside button {
+  border: 0.45cqw solid #ffffffa1;
+  background: var(--ink);
+  border-radius: 50%;
+  color: #ffdf41;
+}
+.strip {
+  height: 3.25cqw;
+  background: repeating-conic-gradient(#151427 0% 25%, #ffdd28 0% 50%) 0
+    0/3.25cqw 3.25cqw;
+}
+.street {
+  position: absolute;
+  top: 2.7%;
+  left: 5%;
+  font-size: 3.6cqw;
+  background: var(--ink);
+  padding: 1.36cqw 3cqw;
+  color: var(--gold);
+  transform: skew(-8deg);
+}
+.tlogo {
+  position: absolute;
+  top: 10%;
+  width: 100%;
+  text-align: center;
+  line-height: 1;
+  transform: rotate(-6deg) skewX(-10deg);
+  text-shadow: 0.8cqw 2cqw var(--ink);
+  -webkit-text-stroke: 1.8cqw var(--ink);
+  paint-order: stroke fill;
+  font-size: 10.5cqw;
+  letter-spacing: -0.32cqw;
+}
+.tlogo strong {
+  display: block;
+  font-size: 19.3cqw;
+  letter-spacing: -1cqw;
+  color: var(--gold);
+  margin: 0.8cqh 0 1cqh;
+}
+.tlogo span {
+  font: 1000 5.1cqw Arial;
+  letter-spacing: 0.5cqw;
+  background: var(--ink);
+  padding: 0.32cqw 3cqw;
+  color: #65f9dd;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+.desk {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0 5% max(3.2cqh, env(safe-area-inset-bottom));
+  background: linear-gradient(#19173100, #191731e6 34%, #161529 100%);
+}
+.desk .row {
+  font-size: 4cqw;
+}
+.desk .row:last-child button {
+  width: 47%;
+  height: 10cqw;
+  color: white;
+  border-bottom: 0.5cqw solid #74658f;
+}
+.stamp {
+  font: bold italic 4.3cqw Arial;
+  color: #49ffde;
+  letter-spacing: 0.23cqw;
+}
+.primary {
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 5.8cqw;
+  width: 100%;
+  padding: 2.65cqw 4.6cqw;
+  box-shadow: 0 1cqw #e88414;
+  transform: skewX(-5deg);
+}
+.desk .primary {
+  margin: 2cqh 0 1.3cqh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.desk .primary b {
+  font: 1000 7cqw Arial;
+  letter-spacing: -0.9cqw;
+}
+.taxi .panel {
+  background: #201e37;
+  border: 0.54cqw solid #5a557d;
+  border-radius: 2.2cqw;
+  text-align: left;
+}
+.panel h2 {
+  color: var(--gold);
+  transform: skewX(-6deg);
+}
+.panel p {
+  color: #ece9f7;
+}
+.panel .stamp {
+  display: block;
+  margin-bottom: 1.5cqw;
+}
+.job {
+  display: block;
+  background: #343351;
+  border: 0.38cqw solid #7f77a2;
+  text-align: left;
+  width: 100%;
+  margin: 3cqw auto;
+  padding: 2.7cqw;
+  border-radius: 2cqw;
+}
+.job span {
+  font-size: 3.5cqw;
+  color: #63ffe0;
+}
+.job b {
+  font-size: 4.6cqw;
+  display: block;
+  color: #ffdb28;
+}
+.job canvas {
+  width: 29cqw;
+  border-radius: 1cqw;
+}
+.job .row {
+  margin-bottom: 2cqw;
+}
+.job .row div {
+  width: 42cqw;
+}
+.job small {
+  font-size: 3.45cqw;
+}
+#mirror {
+  width: 37%;
+  height: auto;
+  border: 0.86cqw solid #151329;
+  border-radius: 3cqw;
+  box-shadow: 0 0.6cqw 0 #08072365;
+}
+#fare {
+  position: absolute;
+  top: max(1.9cqh, env(safe-area-inset-top));
+  left: 4%;
+  width: 92%;
+}
+#fare > .row {
+  width: 71%;
+  background: #1b1a31f6;
+  border-radius: 2cqw;
+  overflow: hidden;
+  justify-content: start;
+  gap: 2cqw;
+}
+#fare #mirror {
+  width: 48%;
+}
+#clock {
+  font: bold italic 6.3cqw Arial;
+  color: var(--gold);
+  line-height: 1;
+}
+#mood {
+  color: #6dffdc;
+  font-size: 3.4cqw;
+}
+#bubble {
+  margin-top: 0.7cqh;
+  max-width: 100%;
+  background: white;
+  color: var(--ink);
+  border: 0.47cqw solid var(--ink);
+  border-radius: 0 3cqw 3cqw 3cqw;
+  display: inline-block;
+  padding: 1.45cqw 2.25cqw;
+  font-size: 3.4cqw;
+}
+.gps {
+  position: absolute;
+  left: 4%;
+  top: calc(3.5cqh + 24cqw);
+  background: #15152beb;
+  border-left: 1.3cqw solid var(--gold);
+  padding: 1.8cqw 2.65cqw;
+  max-width: 60%;
+}
+.gps #where {
+  color: #ffdd28;
+  font-size: 4.25cqw;
+}
+#task {
+  font-size: 3.1cqw;
+  color: #c8faff;
+}
+#map {
+  position: absolute;
+  right: 4%;
+  top: calc(3.5cqh + 24cqw);
+  border: 0.55cqw solid white;
+  width: 26cqw;
+  height: 26cqw;
+  background: #19162be6;
+  border-radius: 2cqw;
+}
+#call {
+  position: absolute;
+  top: 32%;
+  right: 5%;
+  padding: 2cqw 3cqw;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 3.6cqw;
+}
+#message {
+  top: 66%;
+  border-radius: 1cqw;
+  background: #100e24eb;
+  color: #fff;
+  padding: 1.75cqw 3.6cqw;
+  font-size: 3.65cqw;
+  border-bottom: 0.7cqw solid #5affdf;
+}
+#stick {
+  width: 33cqw;
+  height: 33cqw;
+  border: 1cqw solid #d2d4e4;
+  border-radius: 50%;
+  background: radial-gradient(#394363e3, #151429df);
+  box-shadow:
+    inset 0 0 0 1cqw #211c40,
+    0 0.95cqw #161327;
+  position: relative;
+}
+#stick:before {
+  content: "✦";
+  position: absolute;
+  inset: 0;
+  line-height: 30cqw;
+  text-align: center;
+  color: #b0aadd;
+  transform: scale(1.7);
+  font-size: 16cqw;
+}
+#knob {
+  position: absolute;
+  left: 32%;
+  top: 32%;
+  width: 36%;
+  height: 36%;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1cqw solid #fffaec;
+  box-shadow: 0 0.76cqw #816834;
+}
+.taxi .drive button {
+  border: 0.55cqw solid #17162a;
+  border-radius: 4cqw;
+  color: var(--ink);
+  font-size: 4.3cqw;
+  font-weight: 900;
+  box-shadow:
+    inset 0 -1.7cqw #0002,
+    0 0.8cqw #17162a;
+}
+#gas {
+  background: var(--gold);
+  height: 26cqw;
+  width: 20cqw;
+}
+#brake {
+  background: #ff625e;
+  height: 19cqw;
+  width: 18cqw;
+}
+.taxi #horn {
+  position: absolute;
+  right: 23cqw;
+  bottom: 21cqw;
+  background: white;
+  width: 18cqw;
+  height: 10cqw;
+  font-size: 3.6cqw;
+}
+#meter {
+  position: absolute;
+  right: 1cqw;
+  bottom: 28cqw;
+  background: #14132b;
+  border-radius: 1cqw;
+  padding: 1.2cqw 2cqw;
+  font: bold italic 4cqw Arial;
+}
+#rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    111deg,
+    transparent 0 43px,
+    #d3f2ff3b 43px 44px,
+    transparent 45px 135px
+  );
+  animation: shower 0.55s linear infinite;
+}
+@keyframes shower {
+  to {
+    background-position: -145px 0;
+  }
+}
+.taxi .panel .car {
+  padding: 2cqw 0;
+  border-top: 1px solid #7869a5;
+  width: 100%;
+  text-align: left;
+}
+.car small {
+  color: #b7bbdc;
+}
+#profile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw;
+  margin-bottom: 3cqw;
+}
+#profile div {
+  background: #322e50;
+  padding: 1.6cqw;
+  font-size: 3.3cqw;
+}
+#profile canvas {
+  width: 100%;
+}
+#dayOrder {
+  font-size: 2.9cqw;
+  color: #d7d2ff;
+}
+#layer.collision {
+  box-shadow: inset 0 0 12cqw #ff385b;
+}

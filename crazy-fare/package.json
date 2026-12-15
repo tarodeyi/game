@@ -1,0 +1,20 @@
+{
+  "name": "crazy-fare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "最后一辆出租车",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node tests/verify.mjs"
+  },
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

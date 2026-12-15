@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>冲破云霄 · 空域争霸</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas><canvas id="fx"></canvas>
+    <div id="app">
+      <header>
+        <div id="logo">
+          <svg viewBox="0 0 44 36" fill="currentColor">
+            <path
+              d="M0 5h33l-4 6H6zm7 9h20l-5 6h-9zm16 9L36 5h8L24 32h-3l-6-9z"
+            /></svg
+          ><b>SKYBREAK</b>
+        </div>
+        <div id="icons">
+          <button id="music" aria-label="开关声音"></button
+          ><button id="help" aria-label="玩法说明">?</button
+          ><button id="pause" hidden aria-label="暂停">Ⅱ</button>
+        </div>
+      </header>
+      <section id="home">
+        <div id="brand">
+          <h1>冲破云霄</h1>
+          <div class="line"><i></i> A I R　 R I V A L S <i></i></div>
+        </div>
+        <div id="dock">
+          <div class="record">
+            <button id="paint">◈　涂装　<span id="color"></span>　›</button
+            ><button id="seed"></button><span id="pb"></span>
+          </div>
+          <div class="rules">
+            <button id="rule0">空域争霸</button
+            ><button id="rule1">风暴突围</button
+            ><button id="rule2">逐风滑翔</button>
+          </div>
+          <div id="course">
+            <button id="prev" aria-label="上一条航线">‹</button>
+            <div>
+              <small id="region"></small>
+              <h2 id="courseName"></h2>
+              <span id="details"></span>
+            </div>
+            <button id="next" aria-label="下一条航线">›</button>
+          </div>
+          <div id="dots"></div>
+          <button class="cta" id="start">起飞参赛　<span>❯❯</span></button>
+          <div class="tools">
+            <button id="level"></button
+            ><button id="stats">航图与纪录　↗</button>
+          </div>
+        </div>
+      </section>
+      <section id="flight" hidden>
+        <div id="hud">
+          <div class="info">
+            <div class="place"><b id="rank">8</b><em> / 8</em></div>
+            <div class="meters">
+              <span
+                >机体 <i><u id="hp"></u></i> <strong id="health"></strong></span
+              ><span
+                >动力 <i><u id="energy"></u></i> <strong id="power"></strong
+              ></span>
+            </div>
+          </div>
+          <div id="track">
+            <div id="fill"></div>
+            <div id="pack"></div>
+          </div>
+          <div class="row">
+            <span id="remain"></span><span id="timer"></span
+            ><span id="delta"></span>
+          </div>
+        </div>
+        <div id="call"></div>
+        <div id="sky"></div>
+        <div id="countdown"></div>
+        <div class="message" hidden></div>
+        <div id="lower">
+          <div id="tip"></div>
+          <canvas id="pad" width="320" height="268"></canvas>
+          <div id="speedometer">
+            <b id="speed">0</b> KM/H <span id="combo"></span>
+          </div>
+          <button id="use">
+            <b id="glyph">◇</b><span id="item">道具</span>
+          </button>
+          <button id="roll"><b>⟳</b><span>翻滚</span></button>
+          <button id="brake"><b>⌄</b><span>减速</span></button>
+          <button id="boost">
+            <svg viewBox="0 0 48 40">
+              <path
+                fill="currentColor"
+                d="M3 37 24 22 45 37V26L24 11 3 26ZM3 20 24 6 45 20V14L24 0 3 14Z"
+              /></svg
+            >加速
+          </button>
+        </div>
+      </section>
+    </div>
+    <div id="cover" hidden><article></article></div>
+    <script>
+      /*JS*/
+    </script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "skybreak",
+  "version": "3.0.0",
+  "private": true,
+  "description": "冲破云霄 · 空域争霸",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node tests/verify.mjs"
+  },
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

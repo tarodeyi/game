@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.otf binary
+*.mp3 binary
+docs/index.html linguist-generated=true -diff
+src/assets/sprites-data.js linguist-generated=true -diff
+src/sprites-data.js linguist-generated=true -diff

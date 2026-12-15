@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>英雄降临 · 复仇者联盟 | 怪潮突围 · 重击版</title>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <canvas id="scene"></canvas><canvas id="fx"></canvas>
+    <section id="home">
+      <div id="top">
+        <button id="rep"></button>
+        <div>
+          <button id="help" aria-label="帮助">?</button
+          ><button class="audio"></button>
+        </div>
+      </div>
+      <div id="title">
+        <div>复仇者联盟　/　HERO DROP</div>
+        <h1>英雄降临</h1>
+        <b>怪 潮 突 围</b>
+      </div>
+      <div id="info">
+        <div id="heroName"></div>
+        <div id="skillInfo"></div>
+      </div>
+      <div id="deck">
+        <div id="deckTitle"></div>
+        <div id="heroes"></div>
+      </div>
+      <div id="playPanel">
+        <div><button id="mode"></button><button id="stage"></button></div>
+        <button id="start" class="yellow"></button>
+      </div>
+    </section>
+    <section id="play" hidden>
+      <div id="hud">
+        <div id="readout">
+          <div id="wave"></div>
+          <div id="kills"></div>
+          <div id="topBtns">
+            <button class="audio"></button
+            ><button id="pause" aria-label="暂停">Ⅱ</button>
+          </div>
+        </div>
+        <div id="life"><i></i><strong></strong></div>
+        <div id="xp"><i></i></div>
+        <div id="hudLower">
+          <div id="team"></div>
+          <div id="lv"></div>
+        </div>
+        <div id="bossbar" hidden></div>
+      </div>
+      <div id="note"></div>
+      <div id="hint"></div>
+      <div id="stick"><i></i></div>
+      <div id="controls">
+        <button id="heavy" aria-label="重击，长按蓄力"></button
+        ><button id="dash"><i>»</i><span>闪避</span></button
+        ><button id="ult"><i>✦</i><span>终极</span></button
+        ><button id="skill"><i>ϟ</i><span>技能</span></button>
+      </div>
+    </section>
+    <section id="shade" hidden><article id="panel"></article></section>
+    <script>
+      /*JS*/
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "wasteland-rally",
+  "version": "1.0.0",
+  "private": true,
+  "description": "末日拉力 · 移动堡垒",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node tests/verify.mjs"
+  }
+}

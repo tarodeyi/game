@@ -1,0 +1,2541 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>末日拉力 · 移动堡垒</title>
+    <style>
+      @font-face {
+        font-family: storm;
+        src: url(data:font/otf;base64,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ngoOX2lba2FxxfsOGMC3ubG2sss+3233EIYLdzt5Thm3Zb5evF5kSVVNP1SkebJlnHILFZSTqZGgG8gGb/saUyg5UqJ7s2GccwuRrp3Dmaf7GoD7dYj7CJEkj0CnY84IC6FzpmCYbveRzPdi9xfi95k8IQoLZI5x90eO92yZ9yyrCAvEmcyV01CgQR1ZBgsAAAEAAAACAQZXK2WYXw889QADA+gAAAAA3LCQEgAAAADcsJAS/Av76gtuBw4AAQADAAIAAAAAAAAD6ABkACYACwAUABAAHgAbAGUAVQAsABoAMAATAEcARwAoABcAFwAXAB0AJAAdABcANgA7ADsAFQArABkASQAYABQAHAAcABYAIQAYABcAFwAgAB8AmgAYABwAHAArACEANwBOABQAEwAeACwAJgAfACQAHQAXABUAMAAZABUAEAAWABMAEgARABYAGQAVAB4AIQAWABUAGQAWABYAAQAABIj+4AAAC7j8C/24C24AAQAAAAAAAAAAAAAAAAAAAAEAAwPTArwABQAAAooCWAAAAEsCigJYAAABXgAyAUUAAAILCAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAR09PRwAgTgCQHwNw/4gAAASIASAAAAABAAAAAAIfAt0AAAAgAAYAAAAHAFoAAwABBAkAAABUAAAAAwABBAkAAQAgAFQAAwABBAkAAgAIAHQAAwABBAkAAwBGAHwAAwABBAkABAAqAMIAAwABBAkABQBkAOwAAwABBAkABgAkAVAAqQAgADIAMAAxADQALQAyADAAMgAxACAAQQBkAG8AYgBlACAAKABoAHQAdABwADoALwAvAHcAdwB3AC4AYQBkAG8AYgBlAC4AYwBvAG0ALwApAC4ATgBvAHQAbwAgAFMAYQBuAHMAIABDAEoASwAgAFMAQwBCAG8AbABkADIALgAwADAANAA7AEcATwBPAEcAOwBOAG8AdABvAFMAYQBuAHMAQwBKAEsAcwBjAC0AQgBvAGwAZAA7AEEARABPAEIARQBOAG8AdABvACAAUwBhAG4AcwAgAEMASgBLACAAUwBDACAAQgBvAGwAZABWAGUAcgBzAGkAbwBuACAAMgAuADAAMAA0ADsAaABvAHQAYwBvAG4AdgAgADEALgAwAC4AMQAxADgAOwBtAGEAawBlAG8AdABmAGUAeABlACAAMgAuADUALgA2ADUANgAwADMATgBvAHQAbwBTAGEAbgBzAEMASgBLAHMAYwAtAEIAbwBsAGQAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQBaAAAAFYAQAAFABZOAE8RUWhRjVGyUfpSm1KfUqhT0VbeVvRXklghWTFZy1uJXpNfAGIQYhhipWK1Yslj9GVRZXRl5WcrayFr1Hn7eoF63n6/jSWNW43Rj2aPvo/UkB///wAATgBPEVFoUY1RslH6UptSn1KoU9FW3lb0V5JYIVkxWctbiV6TXwBiEGIYYqVitWLJY/RlUWV0ZeVnK2sha9R5+3qBet5+v40ljVuN0Y9mj76P1JAf//+yAbDxrpyueK5Urg6tbq1rrWOsO6kvqRqofafvpuKmSqSPoYehG54MngWdeZ1rnVqcMJrVmrSaRJj/lQuUW4Y3hbOFWIF4cxNy3nJpcNVwf3BscCUAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAD/gwAyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAgAaABkAAQAB0RGTFQALGN5cmwAPmdyZWsAPmhhbmcALGhhbmkALGthbmEALGxhdG4APgAGAAAAAAACAAQAHgAiACYAmAAGAAAAAAADAAQADAAQABQAhgAB/6sAAQNNAAH/iAAEABYABGljZmJpY2Z0aWRlb3JvbW4AB0RGTFQALGN5cmwAPmdyZWsAPmhhbmcALGhhbmkALGthbmEALGxhdG4APgAGAAAAAAACAAQAHgAiACYAKgAGAAAAAAADAAQADAAQABQAGAABACMAAQPFAAEAAAABAHgAAAABAAAACgAcAB4AAURGTFQACAAEAAAAAP//AAAAAAAAAAEAAAAKAHwArgAHREZMVAAsY3lybAA2Z3JlawA2aGFuZwA2aGFuaQA2a2FuYQA2bGF0bgA2AAQAAAAA//8AAAAAAARKQU4gABxLT1IgACRaSEggACxaSFQgADQAAP//AAEAAAAA//8AAQABAAD//wABAAIAAP//AAEAAwAEbG9jbAAabG9jbAAgbG9jbAAmbG9jbAAsAAAAAQAAAAAAAQABAAAAAQADAAAAAQACAAQACgAaACoAOgAHAAAAAQAIAAEAAQAAADgABwAAAAEACAABAAEAAABQAAcAAAABAAgAAQABAAAAjgAHAAAAAQAIAAEAAQAAALgAAQAG//8AAQAPAAQACAAVABgAIAAjACYAKAAsAC8AMgA0AD0AQABEAAIAKAARAEgARwAHABQAFwAfACIASQAlACcASgAuADEARgA8AEsATAABABEABAAFAAgAFQAYACAAIwAkACYAKAAsAC8AMgA0AD0AQABEAAIAHgAMAEgAEQAWABkAIQAtADAAMQA1AD4AQQBFAAEADAAEABAAFQAYACAALAAvADIANAA9AEAARAACAB4ADABIABIAFgAZACEAJQAwADEANQA+AEIARQABAAwABAAQABUAGAAgACYALwAyADQAPQBAAEQAAAABAAADcAAAA+gAAAGpACQAGwAVAFQAHwApAB8AIAAuADAAFwBAAEAAHQAaABoAGgAeAB4AHwAfAB4AGwAUABoAWAAVACYAHgAeAB8AHgAeABAAHwAeAB4AHgAeAFsAHgAiAB4AHgAqACgAHgAfAB4AHgAXABEAGQAbACkAEQAgABUAIQAhACEANgAmACAAHwAgACAAHgAeAFQAPQAfACIAJAAgAAEQAAH0/gwAAAu4/wT9PgtuAAAAAQAAAAAAAAAAAAAAAAAB);
+        font-weight: 900;
+      }
+      * {
+        box-sizing: border-box;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0;
+        background: #111718;
+        color: #fff5d9;
+        font:
+          700 15px Arial,
+          "Noto Sans CJK SC",
+          sans-serif;
+        overflow: hidden;
+      }
+      body:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          repeating-linear-gradient(
+            123deg,
+            transparent 0 14px,
+            #10151725 14px 28px
+          ),
+          radial-gradient(ellipse at 50% 30%, #91492f, #251e1c 55%, #0b1113 90%);
+      }
+      #app {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: min(100vw, 61vh);
+        height: 100%;
+        overflow: hidden;
+        background: #181e20;
+        box-shadow: 0 0 80px #05070999;
+        container-type: inline-size;
+      }
+      canvas {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        outline-offset: -4px;
+        border: none;
+        padding: 0;
+        background: transparent;
+      }
+      button:active,
+      .held {
+        filter: brightness(1.25);
+        translate: 0 2px;
+      }
+      .screen {
+        position: absolute;
+        inset: 0;
+      }
+      #menu {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: max(env(safe-area-inset-top), 4vh) 6%
+          max(env(safe-area-inset-bottom), 3.7vh);
+        background: linear-gradient(
+          180deg,
+          #120b0555,
+          transparent 25%,
+          transparent 58%,
+          #10171af7 76%,
+          #10171a
+        );
+      }
+      #logo {
+        width: 100%;
+        text-align: center;
+        transform: rotate(-4deg) skew(-9deg);
+        padding-top: 2vh;
+        pointer-events: none;
+      }
+      .label {
+        font: 900 3.1cqw/1.4 monospace;
+        letter-spacing: 0.21em;
+        color: #ffda93;
+        text-shadow: 1px 1px #61321b;
+      }
+      h1 {
+        font:
+          900 19.2cqw/1.1 storm,
+          sans-serif;
+        margin: 0.7vh 0 1.8vh;
+        letter-spacing: -1.25cqw;
+        -webkit-text-stroke: 0.35cqw #fff2ca;
+        color: #fff2ca;
+        text-shadow:
+          -0.65cqw 1.2cqw #331b18,
+          -1.2cqw 1.7cqw #ce3b1a;
+      }
+      #logo strong {
+        background: #1c2020;
+        color: #ffc04c;
+        letter-spacing: 1.5cqw;
+        font-size: 4.6cqw;
+        padding: 0.5cqw 3.5cqw 0.6cqw 5cqw;
+        box-shadow:
+          -2cqw 0 #fd5234,
+          2cqw 0 #fd5234;
+      }
+      #bottom {
+        width: 100%;
+        text-align: center;
+      }
+      #route {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 2vh 0;
+        color: white;
+      }
+      #route button,
+      .icon {
+        display: grid;
+        place-items: center;
+        width: 10cqw;
+        height: 10cqw;
+        border: 1px solid #fff4d659;
+        border-radius: 3px;
+        background: #121918a6;
+        font: 900 7cqw/1 monospace;
+      }
+      #route b {
+        font-size: 5.4cqw;
+        letter-spacing: 0.1em;
+      }
+      small {
+        display: block;
+        font-size: 3.2cqw;
+        color: #c2cac4;
+        margin-top: 1.2cqw;
+      }
+      .cta {
+        display: block;
+        width: 100%;
+        color: #1a1e1c;
+        background: linear-gradient(108deg, #ffd25e, #ffa321);
+        font:
+          900 6.2cqw storm,
+          sans-serif;
+        position: relative;
+        padding: 1.38vh;
+        border-top: 2px solid #ffe48c;
+        box-shadow: 0 4px #b74a19;
+        transform: skew(-6deg);
+      }
+      .cta:after {
+        content: "❯❯";
+        position: absolute;
+        right: 5%;
+        color: #54271194;
+      }
+      #foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 2.8vh;
+        font-size: 3.35cqw;
+      }
+      #foot button {
+        padding: 1.3cqw 0;
+        color: #f4e6c5;
+      }
+      #foot span {
+        color: #83e2d0;
+      }
+      #hud {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          #0c1216db,
+          transparent 19%,
+          transparent 74%,
+          #10141699
+        );
+      }
+      #dash {
+        position: absolute;
+        top: max(2vh, env(safe-area-inset-top));
+        left: 4%;
+        right: 4%;
+        display: flex;
+        align-items: center;
+        gap: 3cqw;
+      }
+      #rank {
+        font: italic 900 9cqw/0.95 Arial;
+        color: #ffc14c;
+        text-shadow: 0 2px #171a19;
+      }
+      #rank i {
+        font-size: 4cqw;
+        color: #fff;
+      }
+      #progress {
+        flex: 1;
+        font: 800 3.3cqw/1.3 monospace;
+        text-shadow: 0 1px 2px #161614;
+      }
+      #progress span {
+        float: right;
+        color: #ffe2aa;
+      }
+      .track {
+        height: 1.5cqw;
+        background: #0008;
+        margin-top: 1.7cqw;
+        position: relative;
+        border-radius: 4px;
+      }
+      .track i {
+        width: 2cqw;
+        height: 2cqw;
+        background: #e9785d;
+        position: absolute;
+        top: -0.25cqw;
+        border-radius: 50%;
+        border: 1px solid #fff;
+      }
+      #meter {
+        background: #ffc14c;
+        height: 100%;
+      }
+      #pause {
+        pointer-events: auto;
+        font-size: 4cqw;
+      }
+      #state {
+        position: absolute;
+        top: calc(max(2vh, env(safe-area-inset-top)) + 12cqw);
+        left: 4%;
+        right: 4%;
+        display: flex;
+        justify-content: space-between;
+        font-size: 3.1cqw;
+      }
+      #state div {
+        padding: 1.3cqw 2cqw;
+        transform: skew(-5deg);
+        background: #12191dd9;
+        border-left: 3px solid #8ae4c7;
+      }
+      #state div:last-child {
+        border-color: #ffc34d;
+      }
+      #note {
+        position: absolute;
+        top: max(15.7%, calc(3vh + 19cqw));
+        width: 100%;
+        text-align: center;
+      }
+      #note b,
+      #report {
+        display: inline-block;
+        background: #141c20e6;
+        color: #ffdc8b;
+        border-bottom: 2px solid currentColor;
+        padding: 1.5cqw 3cqw;
+        font-size: 3.8cqw;
+        transform: skew(-6deg);
+      }
+      #count {
+        position: absolute;
+        top: 33%;
+        text-align: center;
+        width: 100%;
+        font: italic 900 18cqw Arial;
+        color: #ffcd55;
+        text-shadow: 0 4px #321d1e;
+      }
+      #reportBox {
+        position: absolute;
+        bottom: 26%;
+        width: 100%;
+        text-align: center;
+      }
+      #report {
+        font-size: 3.2cqw;
+        color: #cbffe9;
+      }
+      #controls {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: max(3.2vh, env(safe-area-inset-bottom));
+        height: 26cqw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+      }
+      #steer,
+      #brake {
+        pointer-events: auto;
+        background: #111b20c4;
+        border: 2px solid #fff7d888;
+        box-shadow:
+          inset 0 0 0 4px #1117,
+          0 3px 3px #0003;
+      }
+      #steer {
+        position: relative;
+        width: 43cqw;
+        height: 17.5cqw;
+        border-radius: 20cqw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 3cqw;
+        font: 900 7cqw Arial;
+        color: #fff4cf;
+      }
+      #knob {
+        border-radius: 50%;
+        width: 14.5cqw;
+        height: 14.5cqw;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #293538;
+        border: 1cqw solid #ffbe42;
+        display: grid;
+        place-items: center;
+      }
+      #knob svg {
+        width: 100%;
+      }
+      #brake {
+        border-radius: 50%;
+        border-color: #ffcb5e;
+        width: 23cqw;
+        height: 23cqw;
+        font-size: 4.4cqw;
+        color: #ffeec6;
+      }
+      #brake small {
+        font-size: 2.6cqw;
+        color: #ffbe56;
+      }
+      #speed {
+        font: italic 900 6.8cqw/1 Arial;
+        text-align: center;
+        text-shadow: 0 2px 4px #000;
+      }
+      #speed small {
+        font-size: 2.8cqw;
+        margin: 0;
+        color: white;
+      }
+      #modal {
+        background: #0d1316aa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      #card {
+        width: 86%;
+        background: #192124;
+        color: #fff5d9;
+        box-shadow: 0 15px 45px #0006;
+        padding: 6cqw;
+        border-top: 1.4cqw solid #ffb937;
+      }
+      h2 {
+        font:
+          900 8cqw/1.2 storm,
+          sans-serif;
+        color: #ffca64;
+        margin: 0 0 4cqw;
+      }
+      p {
+        font-size: 3.65cqw;
+        color: #e9e6d9;
+        line-height: 1.65;
+        margin: 2.5cqw 0;
+      }
+      p b {
+        color: #7ceccd;
+      }
+      #card .cta {
+        margin-top: 5cqw;
+      }
+      #extra {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 4.5cqw;
+      }
+      #extra button {
+        padding: 2cqw;
+        font-size: 3.7cqw;
+      }
+      @media (min-aspect-ratio: 1/1) {
+        #app.active {
+          width: min(100vw, 200vh);
+        }
+        #app.active #hud,
+        #app.active #modal {
+          width: min(100%, 66vh);
+          margin: auto;
+          container-type: inline-size;
+        }
+        #app.active #controls {
+          width: min(96vw, 185vh);
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+          padding: 0;
+        }
+        #app.active #speed {
+          position: absolute;
+          left: 50%;
+          bottom: 0;
+          transform: translateX(-50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="world"></canvas>
+      <section id="menu" class="screen">
+        <div id="logo">
+          <div class="label">DEADLINE &nbsp; // &nbsp; RALLY</div>
+          <h1>末日拉力</h1>
+          <strong>移动堡垒</strong>
+        </div>
+        <div id="bottom">
+          <div class="label" id="sector"></div>
+          <div id="route">
+            <button id="prev" aria-label="上一赛区">‹</button>
+            <div><b id="name"></b><small id="info"></small></div>
+            <button id="next" aria-label="下一赛区">›</button>
+          </div>
+          <button class="cta" id="start">出 发</button>
+          <div id="foot">
+            <button id="help">驾驶手册</button><span id="record"></span
+            ><button id="sound">声音 · 开</button>
+          </div>
+        </div>
+      </section>
+      <section hidden id="hud">
+        <div id="dash">
+          <div id="rank"></div>
+          <div id="progress">
+            <span id="distance"></span><b id="clock"></b>
+            <div class="track">
+              <div id="meter"></div>
+              <i></i><i></i><i></i>
+            </div>
+          </div>
+          <button class="icon" id="pause" aria-label="暂停">Ⅱ</button>
+        </div>
+        <div id="state">
+          <div id="health"></div>
+          <div id="crew"></div>
+          <div id="rig"></div>
+        </div>
+        <div id="note"><b id="message"></b></div>
+        <div id="count"></div>
+        <div id="reportBox"><b id="report"></b></div>
+        <div id="controls">
+          <div id="steer" role="slider" aria-label="方向盘">
+            <span>‹</span>
+            <div id="knob">
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                stroke="#ffe5a5"
+                stroke-width="5"
+              >
+                <circle cx="32" cy="32" r="23" />
+                <path d="M10 28Q32 23 54 28 M32 32V55" />
+                <circle cx="32" cy="30" r="6" fill="#ffe5a5" />
+              </svg>
+            </div>
+            <span>›</span>
+          </div>
+          <div id="speed">
+            <div id="km"></div>
+            <small>KM/H</small>
+          </div>
+          <button id="brake">手刹<small>按住过弯</small></button>
+        </div>
+      </section>
+      <section id="modal" hidden class="screen"><div id="card"></div></section>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        canvas = $("world"),
+        c = canvas.getContext("2d"),
+        pi = Math.PI,
+        sin = Math.sin,
+        cos = Math.cos,
+        clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
+        mix = (a, b, u) => a + (b - a) * u;
+      function dice(n) {
+        return () => {
+          n = (Math.imul(1664525, n) + 1013904223) >>> 0;
+          return n / 4294967296;
+        };
+      }
+      function rect(x, y, w, h, col) {
+        c.fillStyle = col;
+        c.fillRect(x, y, w, h);
+      }
+      function shape(col, ...pts) {
+        c.beginPath();
+        c.moveTo(...pts.slice(0, 2));
+        for (let i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]);
+        c.closePath();
+        c.fillStyle = col;
+        c.fill();
+      }
+      function line(col, w, ...pts) {
+        c.beginPath();
+        c.moveTo(...pts.slice(0, 2));
+        for (let i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]);
+        c.lineWidth = w;
+        c.strokeStyle = col;
+        c.stroke();
+      }
+      function oval(x, y, a, b, col) {
+        c.beginPath();
+        c.ellipse(x, y, a, b, 0, 0, pi * 2);
+        c.fillStyle = col;
+        c.fill();
+      }
+      function ring(x, y, r, col, w) {
+        c.beginPath();
+        c.arc(x, y, r, 0, pi * 2);
+        c.strokeStyle = col;
+        c.lineWidth = w;
+        c.stroke();
+      }
+      function label(str, x, y, size, col, font = "Arial,sans-serif") {
+        c.fillStyle = col;
+        c.font = "900 " + size + "px " + font;
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText(str, x, y);
+      }
+      function gradient(y, h, colors) {
+        let g = c.createLinearGradient(0, y, 0, y + h);
+        colors.forEach((v, i) => g.addColorStop(i / (colors.length - 1), v));
+        return g;
+      }
+      function at(x, y, rot = 0, s = 1) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot);
+        c.scale(s, s);
+      }
+      // Layered screen-printed rally poster. The origin is the middle of the truck.
+function poster() {
+  const r = dice(47),
+    ink = "#191f22",
+    rubber = "#101719",
+    steel = "#394044",
+    sand = "#ffd477";
+  const palette = [
+    ["#591f22", "#c23b20", "#ff8b37", "#ffd783", "#a13a20"],
+    ["#141d38", "#5b425d", "#da6950", "#ffc478", "#743741"],
+    ["#101e24", "#285459", "#49a49d", "#ffcc6b", "#525049"],
+  ][zone];
+  at(W / 2, H * 0.466, 0, W / 420);
+  const h = (H * 420) / W;
+  rect(-212, -h * 0.5, 424, h + 4, gradient(-h * 0.46, h * 0.65, palette));
+  oval(38, -75, 112, 112, "#ffe19a");
+  for (let i = 0; i < 50; i++) {
+    let x = r() * 530 - 265,
+      y = -r() * 195 - 20;
+    shape(
+      "#ffb9586b",
+      x,
+      y,
+      x + 100 * r(),
+      y + 3,
+      x + 138,
+      y + 4,
+      x + 12,
+      y + 6,
+    );
+  }
+  for (let j = 0; j < 3; j++) {
+    const col = ["#ba512baa", "#7c3b2f", "#46292a"][j];
+    for (let x = -220; x < 216; ) {
+      const w = 14 + 35 * r(),
+        y = 12 + 30 * j - r() * 95 - Math.abs(x) * 0.45;
+      shape(
+        col,
+        x,
+        y,
+        x + w * 0.36,
+        y + 4,
+        x + w * 0.48,
+        y - 4,
+        x + w,
+        y + 2,
+        x + w,
+        150,
+        x,
+        150,
+      );
+      for (let i = 0; i < 6; i++) rect(x + w * r(), y - 23 * r(), 2, 40, col);
+      for (let b = 0; b < 12; b++)
+        rect(
+          x + w * r(),
+          y + 10 + 75 * r(),
+          3,
+          5,
+          r() < 0.22 ? "#ffab45" : "#381e263d",
+        );
+      x += w + 3;
+    }
+  }
+  for (let k of [-1, 1]) {
+    at(k * 168, -102 + k * 20, k * 0.12);
+    rect(-4, -44, 8, 204, ink);
+    for (let y of [-36, -18]) {
+      rect(-29, y, 58, 4, ink);
+      for (let x of [-24, 24]) rect(x, y - 6, 4, 8, ink);
+    }
+    for (let j = 0; j < 3; j++) {
+      c.beginPath();
+      c.moveTo(-25, -39 + j * 12);
+      c.quadraticCurveTo(-k * 80, 30, -k * 250, 40 + j * 5);
+      c.strokeStyle = ink;
+      c.lineWidth = 1.3;
+      c.stroke();
+    }
+    c.restore();
+  }
+  for (let j = 0; j < 9; j++) {
+    let x = r() * 180 - 108,
+      y = -170 + 70 * r();
+    line("#421f20", 1.6, x - 5, y - 2, x, y + 1, x + 4, y - 3);
+  }
+  shape("#542f21", -220, 72, 80, 5, 220, 30, 220, h, -220, h);
+  for (let i = 0; i < 220; i++) {
+    let x = r() * 460 - 230,
+      y = r() * 142 + 31;
+    shape(
+      r() < 0.45 ? "#261c1b" : "#e78536a1",
+      x,
+      y,
+      x + 4,
+      y - 4,
+      x + 8 + r() * 22,
+      y - 2,
+      x + 2,
+      y + 3,
+    );
+  }
+  for (let i = 0; i < 38; i++) {
+    let x = 97 + r() * 153,
+      y = r() * 59 - 5;
+    oval(
+      x,
+      y,
+      9 + 25 * r(),
+      5 + 23 * r(),
+      r() < 0.5 ? "#ffab4baa" : "#e56726aa",
+    );
+  }
+  for (let i = 0; i < 8; i++) {
+    let dir = i % 2 ? 1 : -1,
+      x = dir * (165 + r() * 50),
+      y = 10 + r() * 80;
+    at(x, y, dir * 0.2, 0.65 + r() * 0.55);
+    oval(0, -25, 8, 11, ink);
+    shape(ink, -11, -15, 10, -17, 18, 43, -9, 45);
+    line(ink, 7, -7, 0, -dir * 21, -11, -dir * 34, -27);
+    rect(-dir * 4 - 3, -27, 5, 2, "#e5ed69");
+    c.restore();
+  }
+  at(-3, 8, -0.1, 1.07);
+  oval(0, 70, 176, 27, "#1a1515aa");
+  function wheel(x, y, s) {
+    at(x, y, 0.06, s);
+    oval(-9, 0, 30, 40, rubber);
+    oval(0, 0, 29, 40, ink);
+    for (let j = 0; j < 16; j++) {
+      let a = (j * pi) / 8;
+      line(
+        "#403e37",
+        4,
+        24 * sin(a) - 5,
+        34 * cos(a),
+        28 * sin(a) + 3,
+        39 * cos(a),
+      );
+    }
+    oval(1, 0, 21, 31, rubber);
+    oval(3, -1, 16, 24, "#675342");
+    oval(5, 1, 12, 19, steel);
+    oval(7, 0, 6, 11, "#15191b");
+    for (let j = 0; j < 6; j++)
+      oval(
+        6 + 9 * sin((j * pi) / 3),
+        15 * cos((j * pi) / 3),
+        1.7,
+        2.4,
+        "#d49b57",
+      );
+    c.restore();
+  }
+  wheel(-115, 49, 0.94);
+  wheel(132, 30, 0.88);
+  wheel(77, 38, 0.95);
+  wheel(-18, 55, 1.12);
+  // Cargo, patched armour and roof rack
+  shape(ink, 32, -48, 152, -52, 165, 23, 47, 38);
+  shape("#714036", 41, -39, 150, -46, 155, -6, 47, 6);
+  for (let i = 0; i < 6; i++) {
+    let x = 42 + i * 19;
+    shape(
+      "#a45024",
+      x,
+      -38 - i,
+      x + 14,
+      -39 - i,
+      x + 17,
+      -6 - i,
+      x + 4,
+      -5 - i,
+    );
+    line("#ffb448", 2, x, -38 - i, x + 15, -39 - i);
+  }
+  for (let i = 0; i < 2; i++) {
+    at(88 + i * 40, -64, -0.06);
+    rect(-23, -19, 43, 41, ink);
+    rect(-20, -16, 36, 35, "#67613e");
+    rect(-20, -16, 36, 4, "#d6aa58");
+    for (let a of [-15, 7]) rect(a, -16, 5, 36, ink);
+    c.restore();
+  }
+  line(ink, 5, 134, -49, 137, -109);
+  shape("#fa461e", 138, -107, 176, -98, 138, -87);
+  shape(ink, -109, -20, -78, -83, 30, -86, 64, -69, 70, 10, 45, 39, -100, 36);
+  shape(
+    "#e56621",
+    -105,
+    -23,
+    -74,
+    -78,
+    27,
+    -81,
+    59,
+    -66,
+    65,
+    9,
+    39,
+    30,
+    -100,
+    22,
+  );
+  shape(sand, -74, -78, -54, -88, 34, -85, 59, -66, 27, -75);
+  shape(ink, -97, -27, -74, -72, 14, -71, 6, -22);
+  shape("#31414a", -90, -31, -70, -67, -33, -66, -48, -29);
+  shape("#455357", -41, -29, -27, -67, 7, -66, 1, -26);
+  shape("#a3a492", -71, -66, -40, -66, -83, -48);
+  shape(ink, 24, -67, 52, -59, 57, -25, 23, -23);
+  shape("#566064", 30, -62, 48, -55, 52, -32, 28, -30);
+  line(rubber, 4, -68, -41, -15, -36);
+  line(rubber, 4, -24, -37, 1, -31);
+  rect(-80, -89, 104, 9, ink);
+  for (let i = 0; i < 5; i++) {
+    rect(-75 + i * 20, -94, 15, 12, ink);
+    rect(-73 + i * 20, -92, 11, 8, "#fff8c7");
+  }
+  rect(26, -94, 14, 10, "#ed4220");
+  rect(26, -95, 12, 4, "#ffb739");
+  line(rubber, 4, 44, -37, 71, -49, 70, -34);
+  rect(65, -51, 10, 20, ink);
+  shape("#a53e1e", 22, -18, 59, -21, 62, 9, 22, 18);
+  label("07", 42, -1, 19, "#ffe5a5");
+  shape(ink, -155, 3, -102, -31, 12, -26, 23, 13, -9, 23, -34, 66, -162, 55);
+  shape("#ffb42d", -150, -1, -98, -26, 6, -22, -45, 5);
+  shape("#ce511b", -43, 4, 11, -19, 17, 2, -29, 19);
+  shape("#ffc654", -149, 0, -51, 4, -54, 46, -154, 39);
+  shape(ink, -128, 3, -72, 6, -74, 41, -133, 37);
+  for (let j = 0; j < 6; j++)
+    line("#646055", 2, -124 + j * 9, 8, -126 + j * 9, 35);
+  for (let x of [-144, -64]) {
+    oval(x, 21, 13, 14, rubber);
+    oval(x, 21, 9, 10, "#ffa826");
+    oval(x, 20, 7, 8, "#fff5cc");
+    rect(x - 7, 33, 13, 4, "#e73d12");
+  }
+  shape(steel, -168, 39, -45, 46, -44, 65, -168, 56);
+  line("#958067", 3, -167, 40, -46, 48);
+  for (let j = 0; j < 7; j++)
+    shape(
+      "#e5a32c",
+      -166 + 16 * j,
+      55,
+      -156 + 16 * j,
+      44,
+      -149 + 16 * j,
+      45,
+      -159 + 16 * j,
+      56,
+    );
+  shape(ink, -54, 30, -23, 1, 16, 1, 30, 27, 16, 32, 8, 15, -20, 16, -42, 40);
+  line("#ee8428", 5, -49, 31, -21, 6, 13, 7, 26, 28);
+  line("#938469", 5, 32, 26, 54, 23, 69, 6, 142, 0, 156, 16);
+  for (let i = 0; i < 100; i++) {
+    let x = r() * 295 - 145,
+      y = r() * 66 - 33;
+    rect(x, y, 1 + r() * 3, 1, "#31191877");
+  }
+  c.restore();
+  for (let j = 0; j < 170; j++) {
+    let x = r() * 450 - 225,
+      y = r() * 150 + 65;
+    shape(
+      r() < 0.4 ? "#fa9938" : ink,
+      x,
+      y,
+      x + 4 * r(),
+      y - 5 * r(),
+      x + 9 * r(),
+      y,
+    );
+  }
+  c.restore();
+}
+
+      const maps = [
+  {
+    name: "锈港封锁区",
+    grade: "入门",
+    turn: 140,
+    seed: 461,
+    ground: "#ae6846",
+    asphalt: "#484644",
+    roof: "#6a4637",
+    accent: "#ed9c4d",
+    threat: 1,
+  },
+  {
+    name: "余烬旧城",
+    grade: "进阶",
+    turn: 187,
+    seed: 837,
+    ground: "#885049",
+    asphalt: "#413f49",
+    roof: "#59414a",
+    accent: "#ff9755",
+    threat: 1.25,
+  },
+  {
+    name: "雾湾工业带",
+    grade: "挑战",
+    turn: 210,
+    seed: 122,
+    ground: "#5a7069",
+    asphalt: "#303e42",
+    roof: "#405255",
+    accent: "#ecc46c",
+    threat: 1.48,
+  },
+];
+const stage = 2700,
+  finish = 11250,
+  metre = 0.15,
+  carColors = ["#ff9d21", "#72bedb", "#e16253", "#c99fe7"],
+  bots = ["你", "蓝鲸", "野火", "幽灵"];
+let zone = 0,
+  map,
+  legs,
+  things,
+  scenery,
+  trucks,
+  me,
+  clock,
+  fx,
+  skids,
+  result;
+function smooth(t) {
+  return 0.5 - 0.5 * cos(pi * clamp(t, 0, 1));
+}
+function road(y) {
+  const j = clamp(Math.floor(y / stage), 0, 3),
+    k = legs[j],
+    d = y - j * stage;
+  const x =
+    mix(k.from, k.x, smooth((d - 245) / 620)) +
+    k.dog * smooth((d - 2060) / 600);
+  const u = smooth((d - 790) / 465) * smooth((2150 - d) / 465);
+  return {
+    x,
+    b: x + k.side * 220 * u,
+    w: 118 - u * 39,
+    v: 64,
+    side: k.side,
+    j,
+    d,
+    u,
+  };
+}
+function limit(x, a, b) {
+  return clamp(x, a - b, a + b);
+}
+function route(x, y, space = 0) {
+  const { x: a, b, w, v } = road(y),
+    p = limit(x, a, w - space),
+    q = limit(x, b, v - space);
+  return Math.abs(x - p) < Math.abs(x - q) ? p : q;
+}
+function build() {
+  map = maps[zone];
+  legs = [];
+  things = [];
+  scenery = [];
+  fx = [];
+  skids = [];
+  result = null;
+  let rand = dice(map.seed),
+    dir = zone === 1 ? -1 : 1,
+    from = 0;
+  function add(type, x, y, opt = {}) {
+    things.push({ type, x, y, used: 0, phase: rand() * 6, ...opt });
+  }
+  for (let j = 0; j < 4; j++) {
+    let side = [-1, 1, 1, -1][(j + zone) % 4],
+      x = from + dir * map.turn * (0.85 + rand() * 0.32),
+      dog = dir * (j === 3 ? 0 : map.turn * (j === 1 ? 0.6 : -0.87));
+    legs.push({ from, x, dog, side });
+    from = x + dog;
+    dir *= -1;
+  }
+  for (let j = 0; j < 4; j++) {
+    const y = j * stage,
+      { side, x } = legs[j];
+    let crate = (d, f) => add("crate", road(y + d).x + f, y + d);
+    crate(330, j ? side * 30 : -24);
+    crate(715, 0);
+    add("crew", x + side * 220, y + 1420, { role: j });
+    for (let d of [1200, 1655]) add("crate", road(y + d).b, y + d);
+    crate(1910, -side * 25);
+    crate(2480, side * 35);
+    for (let d of [510, 2230])
+      add("wreck", road(y + d).x + (d === 510 ? -1 : 1) * side * 64, y + d);
+    for (let k = 0; k < 3; k++) {
+      const cy = y + [932, 1440, 2400][k];
+      for (let i = 0; i < (k === 1 ? 10 : 5) * map.threat; i++) {
+        let s = cy + rand() * 236 - 80;
+        add("swarm", road(s).x + (rand() - 0.5) * (k === 1 ? 128 : 181), s);
+      }
+    }
+    if (j > 0 || zone > 0) add("giant", x, y + 1735, { side });
+    if (zone > 0) add("wreck", x + side * 40, y + 1250);
+  }
+  for (let y = -900; y < finish + 960; y += 95) {
+    for (let sign of [-1, 1]) {
+      const r = road(y),
+        x =
+          (sign < 0
+            ? Math.min(r.x - r.w, r.b - r.v)
+            : Math.max(r.x + r.w, r.b + r.v)) +
+          sign * (68 + rand() * 75);
+      scenery.push({
+        x,
+        y,
+        sign,
+        kind: Math.floor(rand() * 6),
+        seed: rand() * 1e6,
+        w: 63 + rand() * 80,
+      });
+    }
+  }
+  trucks = carColors.map((col, i) => ({
+    x: [-26, 31, -81, 84][i],
+    y: i === 0 ? 0 : [0, 42, 47, -13][i],
+    a: 0,
+    v: 0,
+    slip: 0,
+    i,
+    col,
+    hp: 100,
+    boxes: 0,
+    crew: 0,
+    roles: 0,
+    level: 0,
+    boost: 0,
+    immune: 0,
+    pulse: 0,
+    cd: 0,
+    charge: 0,
+    drifting: false,
+    done: 0,
+    hit: 0,
+    braking: false,
+    off: false,
+    repelled: 0,
+  }));
+  me = trucks[0];
+  clock = -2.8;
+}
+const roles = ["修理工", "电气师", "领航员", "急救员"],
+  bonuses = [
+    "修复 35 · 持续维护",
+    "脉冲范围扩大",
+    "极速提升 8%",
+    "装甲修复 55",
+  ];
+const levels = ["旧卡车", "扩建车厢", "加固装甲", "脉冲塔"];
+function pickup(p, o) {
+  const i = p.i;
+  if (o.type === "crew") {
+    p.crew++;
+    p.roles |= 1 << o.role;
+    p.hp = Math.min(100, p.hp + [35, 10, 10, 55][o.role]);
+    if (!i) notify(roles[o.role] + "上车 · " + bonuses[o.role], 2);
+  } else {
+    p.boxes++;
+    const stage = p.boxes >= 6 ? 3 : p.boxes >= 3 ? 2 : 1;
+    const upgrade = stage > p.level;
+    if (upgrade) {
+      p.level = stage;
+      p.hp = Math.min(100, p.hp + 12);
+    } else if (p.level === 3) {
+      p.boost = 1.25;
+      p.hp = Math.min(100, p.hp + 5);
+    } else p.hp = Math.min(100, p.hp + 4);
+    if (!i)
+      notify(
+        upgrade
+          ? "改装完成 · " + levels[stage]
+          : stage === 3
+            ? "物资 · 提速修复"
+            : "物资 +1 · " + p.boxes + " / " + (stage === 1 ? 3 : 6),
+        upgrade ? 1.5 : 0.85,
+      );
+  }
+  if (!i) {
+    burst(p.x, p.y, "#7dffdf", 14);
+    sound("supply");
+  }
+}
+function burst(x, y, color, n) {
+  for (let i = 0; i < n; i++) {
+    let a = Math.random() * pi * 2,
+      s = 30 + Math.random() * 75;
+    fx.push({
+      x,
+      y,
+      vx: s * cos(a),
+      vy: s * sin(a),
+      color,
+      t: 0.45,
+      life: 0.45,
+      size: 1 + 3 * Math.random(),
+    });
+  }
+}
+function harm(p, amount, factor) {
+  if (p.immune > 0 || p.hp <= 0) return;
+  p.hp = Math.max(0, p.hp - Math.ceil(amount * (p.level >= 2 ? 0.6 : 1)));
+  p.immune = 0.6;
+  p.v *= factor;
+  p.hit = 0.34;
+  if (!p.i) {
+    sound("crash");
+    burst(p.x, p.y, "#ff8042", 9);
+    notify("装甲受损  −" + Math.ceil(amount * (p.level >= 2 ? 0.6 : 1)), 0.67);
+  }
+}
+function enemyX(o) {
+  if (o.type === "giant") return o.x + 51 * sin(clock * 2.5 + o.phase);
+  if (o.type === "swarm") return o.x + 16 * sin(clock * 3.9 + o.phase);
+  return o.x;
+}
+function contact(p) {
+  const mask = 1 << p.i,
+    range = p.roles & 2 ? 152 : 106;
+  let fire = false;
+  for (let o of things) {
+    let dy = o.y - p.y;
+    if (dy < -42 || dy > range || o.used & mask) continue;
+    let dx = Math.abs(enemyX(o) - p.x);
+    if (
+      o.type === "swarm" &&
+      p.level >= 3 &&
+      p.pulse <= 0 &&
+      dx * dx + dy * dy < range * range
+    ) {
+      fire = true;
+      break;
+    }
+  }
+  if (fire) {
+    p.pulse = p.roles & 2 ? 1.1 : 1.75;
+    for (let o of things)
+      if (
+        o.type === "swarm" &&
+        !(o.used & mask) &&
+        Math.abs(o.y - p.y) < range &&
+        Math.hypot(o.y - p.y, enemyX(o) - p.x) < range
+      ) {
+        o.used |= mask;
+        p.repelled++;
+        if (!p.i) burst(o.x, o.y, "#b0f26a", 4);
+      }
+    if (!p.i) {
+      fx.push({ x: p.x, y: p.y, t: 0.4, life: 0.4, ring: range });
+      sound("pulse");
+    }
+  }
+  for (let o of things) {
+    if (Math.abs(o.y - p.y) > 31 || o.used & mask) continue;
+    if (p.hp <= 0) break;
+    let dx = Math.abs(enemyX(o) - p.x);
+    if (o.type === "crew" || o.type === "crate") {
+      if (dx < (o.type === "crew" ? 59 : 40)) {
+        o.used |= mask;
+        pickup(p, o);
+      }
+    } else if (o.type === "swarm" && dx < 20) {
+      o.used |= mask;
+      harm(p, 6, 0.83);
+    } else if (o.type === "wreck" && dx < 32) {
+      o.used |= mask;
+      harm(p, 14, 0.54);
+    } else if (o.type === "giant" && dx < 43) {
+      o.used |= mask;
+      harm(p, 24, 0.38);
+    }
+  }
+}
+function computer(p) {
+  const next = road(p.y + 108),
+    k = next.j;
+  const detour = (p.i + k + zone) % 3 === 0 || p.hp < 30;
+  let target = detour ? next.b : next.x + (p.i - 2) * 31;
+  for (let o of things) {
+    if (o.y < p.y || o.y > p.y + 139 || o.used & (1 << p.i)) continue;
+    if (o.type === "crate" && Math.abs(target - o.x) < 46) target = o.x;
+    if (o.type === "wreck" && Math.abs(target - o.x) < 42)
+      target += target > o.x ? 47 : -47;
+  }
+  for (let q of trucks) {
+    if (
+      q === p ||
+      q.done ||
+      q.hp <= 0 ||
+      q.y < p.y ||
+      q.y - p.y > 77 ||
+      Math.abs(q.x - p.x) > 38
+    )
+      continue;
+    let side = q.x > p.x ? -1 : 1;
+    if (Math.abs(route(q.x + side * 41, p.y + 62, 17) - q.x) < 29) side = -side;
+    target = mix(target, q.x + side * 40, 0.45);
+    break;
+  }
+  return clamp(Math.atan2(target - p.x, 92) / 0.94, -1, 1);
+}
+function drive(p, dt, steer, brake) {
+  if (p.done || p.hp <= 0) return;
+  for (let key of ["boost", "immune", "hit", "pulse", "cd"])
+    p[key] = Math.max(0, p[key] - dt);
+  if (p.roles & 1) p.hp = Math.min(100, p.hp + dt * 0.85);
+  if (brake && Math.abs(steer) > 0.32 && p.v > 94 && !p.cd)
+    p.charge = Math.min(0.7, p.charge + dt);
+  if (!brake) {
+    if (p.charge >= 0.22) {
+      p.boost = 1.12;
+      p.cd = 2.35;
+      if (!p.i) {
+        notify("甩尾出弯 · 提速", 0.92);
+        sound("drift");
+      }
+    }
+    p.charge = 0;
+  }
+  p.braking = brake;
+  const angle = steer * (brake ? 1.21 : 0.96);
+  p.a = mix(p.a, angle, 1 - Math.exp(-dt * (brake ? 12 : 7)));
+  p.slip = mix(p.slip, p.a, 1 - Math.exp(-dt * (brake ? 6 : 12)));
+  const top = p.i ? [0, 218, 228, 237][p.i] + zone * 6 : 252;
+  let target =
+    top * (p.boost ? 1.29 : 1) * (p.roles & 4 ? 1.08 : 1) * (brake ? 0.57 : 1);
+  const r = road(p.y);
+  if (r.u > 0.6 && Math.abs(p.x - r.b) < r.v) target *= 0.87;
+  if (p.i)
+    target *=
+      1 +
+      clamp((me.y - p.y - 115) / 3400, 0, 0.14) *
+        clamp((finish - p.y) / 1450, 0, 1);
+  if (p.off) target *= 0.55;
+  p.v = mix(p.v, target, 1 - Math.exp(-dt * (brake ? 5 : 2)));
+  const prev = p.y;
+  p.x += dt * sin(p.slip) * p.v;
+  p.y += dt * cos(p.slip) * p.v;
+  const boundary = route(p.x, p.y, 15),
+    penalty = Math.abs(p.x - boundary);
+  if (penalty > 0.01) {
+    if (!p.off && p.v > 165) {
+      p.v *= 0.71;
+      if (!p.i) {
+        burst(p.x, p.y, "#f5c282", 5);
+        sound("bump");
+      }
+    }
+    p.x = boundary;
+    p.off = true;
+  } else p.off = false;
+  contact(p);
+  if (p.y >= finish && p.hp > 0)
+    p.done = clock - (dt * (p.y - finish)) / (p.y - prev);
+}
+function rank() {
+  return (
+    1 +
+    trucks
+      .slice(1)
+      .filter(
+        (p) =>
+          p.hp > 0 &&
+          (p.done ? !me.done || p.done < me.done : !me.done && p.y > me.y),
+      ).length
+  );
+}
+function step(dt, steer, brake) {
+  clock += dt;
+  if (clock < 0) return;
+  for (let p of trucks) drive(p, dt, p.i ? computer(p) : steer, !p.i && brake);
+  // Separate adjacent trucks on the road, with less lateral kick for the player.
+  for (let pass = 0; pass < 2; pass++)
+    for (let p of trucks)
+      for (let q of trucks) {
+        if (q.i <= p.i || p.done || q.done || p.hp <= 0 || q.hp <= 0) continue;
+        const dy = p.y - q.y;
+        if (Math.abs(dy) >= 50) continue;
+        const dx = p.x - q.x;
+        let gap = 32 * Math.sqrt(1 - (dy * dy) / 2500);
+        if (Math.abs(dx) >= gap) continue;
+        const push = (dx < 0 ? -1 : 1) * (gap - Math.abs(dx));
+        const part = push * (p.i ? 0.5 : 0.17);
+        const ax = route(p.x + part, p.y, 15);
+        const bx = route(q.x - push + (ax - p.x), q.y, 15);
+        p.x = route(p.x + push + (bx - q.x), p.y, 15);
+        q.x = bx;
+      }
+  for (let f of fx) {
+    f.t -= dt;
+    if (!f.ring) {
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+    }
+  }
+  fx = fx.filter((f) => f.t > 0);
+  if (me.done || me.hp <= 0)
+    result = { rank: rank(), success: !!me.done && rank() === 1 };
+}
+
+      const dark = "#151d21",
+  mint = "#74ffcf",
+  amber = "#ffc04c";
+function building(obj) {
+  const { x, y, kind, w, seed, sign } = obj,
+    r = dice(seed);
+  at(x, -y, 0);
+  let h = 62 + r() * 62;
+  if (kind < 4) {
+    rect(-w / 2 + 13, -h / 2 + 19, w + 5, h, "#241f2580");
+    rect(-w / 2, -h / 2, w, h + 13, "#312c2b");
+    rect(-w / 2, -h / 2, w, h, map.roof);
+    rect(-w / 2 + 5, -h / 2 + 5, w - 10, h - 10, "#19191947");
+    rect(-w / 2, -h / 2, w, 3, "#f9b7788a");
+    rect(-w / 2, -h / 2, 3, h, "#eac28966");
+    for (let i = -w / 2 + 5; i < w / 2 - 9; i += 15) {
+      rect(i, h / 2 + 3, 9, 6, r() > 0.76 ? "#ffba54" : dark);
+    }
+    if (kind === 0) {
+      for (let i = -18; i < 21; i += 36) {
+        rect(i - 13, -17, 28, 34, dark);
+        rect(i - 13, -19, 27, 29, "#786757");
+        oval(i, -5, 11, 11, "#2c2e2c");
+        for (let j = 0; j < 8; j++)
+          line(
+            "#94826a",
+            2,
+            i,
+            -5,
+            i + 10 * cos(j * 0.78),
+            -5 + 10 * sin(j * 0.78),
+          );
+      }
+    } else if (kind === 1) {
+      for (let i = -h / 2 + 11; i < h / 2 - 3; i += 7)
+        rect(-w / 2 + 7, i, w - 14, 2, "#e4c89b29");
+      label("0" + (zone + 1), 0, -3, 32, "#fde2bf70");
+    } else {
+      shape(
+        "#342f2e",
+        -w / 2,
+        -h / 2,
+        0,
+        -h / 2,
+        -9,
+        -9,
+        w / 3,
+        10,
+        -w / 2,
+        24,
+      );
+      for (let j = 0; j < 20; j++)
+        rect(
+          (r() - 0.5) * w,
+          (r() - 0.5) * h,
+          r() * 9,
+          r() * 7,
+          r() > 0.5 ? "#85624a" : "#252325",
+        );
+      line("#281e1a", 3, 0, -h / 2, -8, -20, 5, -10, -15, 7);
+    }
+  } else if (kind === 4) {
+    for (let i = -1; i <= 1; i++) {
+      let x = i * 30;
+      rect(x - 10, -28, 29, 73, dark);
+      rect(x - 13, -34, 28, 71, i === 0 ? "#9c482a" : "#5b6864");
+      for (let j = -27; j < 34; j += 7) rect(x - 11, j, 24, 3, "#211b1e4d");
+    }
+  } else {
+    for (let j = 0; j < 6; j++) {
+      let tx = (r() - 0.5) * w,
+        ty = (r() - 0.5) * h;
+      oval(tx + 5, ty + 7, 11, 12, "#2a1e1b8a");
+      oval(tx, ty, 11, 11, "#413829");
+      oval(tx - 2, ty - 3, 8, 8, "#797036");
+    }
+  }
+  c.restore();
+}
+function roadBand(rows, alt, delta, col) {
+  let path = [];
+  for (let t of rows) path.push((alt ? t.b - t.v : t.x - t.w) - delta, -t.y);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    let t = rows[i];
+    path.push((alt ? t.b + t.v : t.x + t.w) + delta, -t.y);
+  }
+  shape(col, ...path);
+}
+function lines(rows, key, offset, width, col) {
+  let path = [];
+  for (let t of rows) path.push(t[key] + offset(t), -t.y);
+  line(col, width, ...path);
+}
+function tag(x, y, text, color, size = 12) {
+  const w = (text.length + 0.9) * size;
+  rect(x - w / 2, y - size * 0.77, w, size * 1.65, "#0d181af0");
+  rect(x - w / 2, y + size * 0.78, w, 2, color);
+  label(text, x, y, size, color);
+}
+function ground(lo, hi) {
+  for (let i = Math.floor(lo / 80); i <= hi / 80; i++) {
+    const random = dice(353 + i);
+    for (let j = 0; j < 24; j++) {
+      let x = random() * 1150 - 575,
+        y = -i * 80 - random() * 80;
+      shape("#32181530", x, y, x + 6, y - 2, x + 12, y + 2, x - 3, y + 2);
+    }
+  }
+  for (let o of scenery)
+    if (o.y >= lo - 150 && o.y <= hi + 150) {
+      building(o);
+      if (W > H)
+        for (let j = 1; j < 7; j++)
+          building({
+            ...o,
+            x: o.x + j * o.sign * 135,
+            y: o.y + 14 * (j % 3),
+            seed: o.seed + 718 * j,
+            kind: (o.kind + j) % 6,
+          });
+    }
+  const rows = [];
+  for (let s = lo; s < hi + 16; s += 12) rows.push({ ...road(s), y: s });
+  for (let [d, color] of [
+    [16, "#241e1fa6"],
+    [11, "#96836d"],
+    [6, "#353339"],
+    [2, map.asphalt],
+  ]) {
+    for (let isBranch of [true, false]) roadBand(rows, isBranch, d, color);
+  }
+  const mid = rows.filter((r) => r.u > 0.26);
+  if (mid.length > 1) {
+    roadBand(mid, true, -3, "#745442");
+    c.setLineDash([11, 8]);
+    lines(mid, "b", () => 0, 3, "#79ffd764");
+    c.setLineDash([]);
+  }
+  roadBand(rows, false, 0, map.asphalt);
+  for (let i of [-1, 1]) {
+    lines(rows, "x", (t) => i * (t.w - 7), 2, "#ffe7b167");
+    lines(rows, "x", () => i * 3, 1.8, "#f9b64e95");
+    if (mid.length > 1) lines(mid, "b", () => i * 57, 2, "#f1d59161");
+  }
+  const a = Math.floor(lo / 48),
+    b = Math.ceil(hi / 48);
+  for (let k = a; k <= b; k++) {
+    let y = k * 48,
+      t = road(y),
+      x = t.x,
+      r = dice(k * 342);
+    for (let j = 0; j < 20; j++) {
+      let v = x + (r() - 0.5) * t.w * 1.95,
+        h = -y + 48 * r();
+      rect(
+        v,
+        h,
+        0.7 + r() * 3,
+        1 + r() * 3,
+        r() > 0.65 ? "#efe6b81e" : "#180d0c30",
+      );
+    }
+    if (k % 4 === 0) {
+      const z = x + (r() - 0.5) * 80;
+      line(
+        "#201f223f",
+        1.6,
+        z,
+        -y,
+        z - 20,
+        -y - 6,
+        z - 15,
+        -y - 8,
+        z - 29,
+        -y - 16,
+      );
+      for (let m of [-1, 1])
+        line(
+          "#201c213d",
+          4,
+          z + m * 10,
+          -y + 83,
+          z + m * 10,
+          -y + 58,
+          z + m * 10 + 12,
+          -y + 25,
+        );
+    }
+    for (let i of [-1, 1]) {
+      if (t.side === i && t.u > 0.06 && t.u < 0.78) continue;
+      at(
+        x + i * (t.w + 5),
+        -y,
+        Math.atan2(road(y + 11).x - road(y - 11).x, 22),
+      );
+      rect(-4, -16, 8, 32, dark);
+      rect(-4, -16, 8, 15, k % 2 ? "#ed6334" : "#fff0c2");
+      c.restore();
+    }
+    if (k % 3 === 0 && t.u < 0.07 && y > 120 && y < finish - 100) {
+      at(x, -y, Math.atan2(road(y + 25).x - road(y - 25).x, 50));
+      line("#ffdb855c", 4, -15, 8, 0, -5, 15, 8);
+      c.restore();
+    }
+  }
+  // Burn barrels, abandoned checkpoints and faded quarantine marks.
+  for (let k = Math.floor(lo / 320); k <= hi / 320; k++) {
+    let y = k * 320 + 30,
+      t = road(y),
+      side = -t.side;
+    at(t.x + (t.w + 36) * side, -y);
+    if (k % 2) {
+      for (let j = 0; j < 6; j++) {
+        const q = (clock * 0.65 + j / 6 + 30) % 1;
+        oval(
+          q * 23,
+          -12 - q * 68,
+          6 + 10 * q,
+          6 + 12 * q,
+          "rgba(35,28,28," + (0.52 - q * 0.5) + ")",
+        );
+      }
+      rect(-9, -6, 19, 19, "#352a27");
+      rect(-9, 3, 19, 4, "#df6234");
+      oval(0, -6, 10, 7, "#201c1a");
+      oval(0, -7, 24, 24, "#ff701d33");
+      for (let i = -1; i < 2; i++) {
+        let v = i * 4;
+        shape(
+          "#ff7824",
+          v - 5,
+          -6,
+          v + sin(clock * 9 + i) * 4,
+          -20 - 8 * cos(clock * 12 + i * 2),
+          v + 5,
+          -6,
+        );
+        shape(
+          "#ffd643",
+          v - 3,
+          -5,
+          v,
+          -15 + 3 * sin(clock * 12 + i),
+          v + 3,
+          -5,
+        );
+      }
+    } else {
+      rect(-14, -14, 28, 31, "#201d1b");
+      rect(-12, -12, 24, 24, "#dd9333");
+      label("!", 0, 1, 23, dark);
+      for (let i = 0; i < 4; i++) rect(-13 + i * 7, 16, 4, 5, "#e3b462");
+    }
+    c.restore();
+  }
+  for (let j = 0; j < 4; j++) {
+    let s = j * stage + 1055,
+      { x, b, side } = road(s);
+    if (s > lo - 120 && s < hi + 120) {
+      for (let k = 0; k < 3; k++) {
+        let u = s - 135 + k * 41,
+          v = road(u);
+        at(v.b + side * 5, -u, side * 0.57);
+        line("#78f7c9ab", 5, -15, 7, 0, -5, 15, 7);
+        c.restore();
+      }
+      tag(b + side * 10, -s, "救援", mint, 15);
+      tag(x, -s, "近路", amber, 15);
+    }
+  }
+  for (let s of [85, finish]) {
+    if (s > hi + 100 || s < lo - 100) continue;
+    let { x } = road(s);
+    for (let i = 0; i < 22; i++)
+      for (let j = 0; j < 2; j++)
+        rect(
+          x - 110 + 10 * i,
+          -s + 10 * j,
+          10.5,
+          10.5,
+          (i + j) % 2 ? "#151d20" : "#fff6db",
+        );
+    if (s === finish) {
+      rect(x - 118, -s - 140, 236, 140, "#315e5088");
+      for (let l of [-1, 1]) {
+        rect(x + l * 126 - 19, -s - 50, 38, 60, dark);
+        rect(x + l * 126 - 15, -s - 50, 30, 12, mint);
+      }
+      tag(x, -s - 42, "安全基地", mint, 23);
+    }
+  }
+}
+function truck(p) {
+  const { col, i, level: l } = p;
+  at(p.x, -p.y, p.a);
+  if (p.hit > 0) c.translate(sin(clock * 63) * 2, 0);
+  if (p.boost)
+    for (let k of [-1, 1])
+      shape(
+        "#ffd45a",
+        k * 8 - 3,
+        19,
+        k * 8 + 3,
+        19,
+        k * 8,
+        36 + sin(clock * 59) * 6,
+      );
+  if (!i) {
+    shape("#ffefb13b", -12, -22, -26, -85, -5, -85, -6, -22);
+    shape("#ffefb13b", 12, -22, 26, -85, 5, -85, 6, -22);
+  }
+  let end = l ? 29 : 21;
+  rect(-12, -19, 33, 27 + end, "#17151585");
+  for (let d of [-1, 1]) {
+    for (let y of l ? [17, 5, -17] : [11, -17]) {
+      rect(d * 14 - 3, y - 5, 7, 12, "#101417");
+      rect(d * 14 - 3, y - 3, 7, 2, "#383939");
+    }
+    rect(d * 16 - 2, -11, 5, 6, "#192126");
+    if (l >= 2) {
+      rect(d * 15 - 2, 0, 5, 26, "#839194");
+      rect(d * 15 - 2, 4, 5, 4, "#33383c");
+    }
+  }
+  rect(-14, -26, 28, end + 28, dark);
+  rect(-12, -24, 24, l ? 52 : 44, col);
+  rect(-13, -27, 26, 3, "#a3a193");
+  for (let d of [-1, 1]) {
+    rect(d * 9 - 3, -26, 6, 3, "#fff0ad");
+    rect(d * 9 - 3, end - 2, 6, 3, p.braking ? "#fffab1" : "#ff5b2c");
+  }
+  rect(-5, -22, 10, 5, "#47382c");
+  shape("#19272c", -11, -15, 11, -15, 13, -6, -13, -6);
+  shape("#82999d", -10, -14, 4, -14, -7, -9, -11, -9);
+  rect(-10, -6, 20, 10, col);
+  line("#ffe6ad", 1.5, -10, -6, 10, -6);
+  rect(-12, 4, 24, end - 9, "#413733");
+  if (l < 3) {
+    for (let v = -9; v <= 9; v += 6) rect(v - 1, 5, 2, end - 11, "#80705e");
+    if (l) {
+      rect(-10, 6, 20, 16, "#827455");
+      for (let d of [-1, 1]) rect(d * 6 - 1, 6, 2, 16, dark);
+    }
+  } else {
+    rect(-10, 5, 20, 19, "#465659");
+    oval(0, 14, 9, 9, dark);
+    ring(0, 14, 7, mint, 1.6);
+    oval(0, 14, 4, 4, p.pulse > 0 ? "#416565" : mint);
+  }
+  if (!i) {
+    shape(amber, -8, -32, 0, -41, 8, -32, 0, -35);
+    rect(-3, -5, 6, 7, "#ffe492");
+  }
+  c.restore();
+}
+function creature(big) {
+  let a = sin(clock * 11);
+  oval(3, 5, 10, 7, "#1e141666");
+  for (let k of [-1, 1]) {
+    rect(k * 3 - 1, 2 + k * a, 3, 6, dark);
+    line(
+      big ? "#d65540" : "#8da045",
+      3.4,
+      k * 4,
+      0,
+      k * 8,
+      2,
+      k * 8 + a,
+      7 + k * a,
+    );
+  }
+  oval(0, 0, 7, 5, big ? "#832f2a" : "#414835");
+  oval(0, -2, 5, 5, dark);
+  oval(0, -1, 4, 4, big ? "#ed694b" : "#a6ba55");
+  rect(-3, 0, 6, 2, dark);
+  for (let i of [-2, 1]) rect(i, 0, 1.5, 1.5, "#ffed78");
+}
+function object(o) {
+  if (o.used & 1 && o.type !== "wreck") return;
+  const x = enemyX(o),
+    y = -o.y;
+  at(x, y);
+  switch (o.type) {
+    case "crew":
+      ring(0, 0, 39 + sin(clock * 6) * 4, mint, 2);
+      oval(0, 0, 32, 32, "#61ffcf4a");
+      rect(-13, -14, 26, 28, "#183832");
+      rect(-10, -12, 20, 24, mint);
+      rect(-3, -8, 6, 16, dark);
+      rect(-8, -3, 16, 6, dark);
+      at(23, 5, sin(clock * 4) * 0.28);
+      line(dark, 4, -4, 0, -10, -4, -11, -10 + sin(clock * 9) * 3);
+      line(dark, 4, 4, 0, 10, -4, 11, -10 + cos(clock * 9) * 3);
+      oval(0, 2, 7, 8, dark);
+      oval(0, 2, 6, 6, "#218b80");
+      oval(0, -3, 5, 6, "#ffca84");
+      rect(-6, -8, 12, 4, "#fff4da");
+      rect(-2, -10, 4, 6, "#de5337");
+      c.restore();
+      tag(0, -52, roles[o.role], mint, 14);
+      break;
+    case "crate":
+      c.rotate(0.04 * sin(clock * 5));
+      oval(0, 0, 21 + sin(clock * 4) * 2, 21 + sin(clock * 4) * 2, "#ffb50024");
+      rect(-13, -12, 26, 26, "#38251a");
+      rect(-12, -12, 24, 22, "#ffb12e");
+      rect(-10, -10, 20, 17, "#7b461d");
+      line(amber, 3, -9, -9, 9, 7);
+      line(amber, 3, -9, 7, 9, -9);
+      rect(-11, -12, 22, 3, "#ffe69c");
+      break;
+    case "wreck":
+      c.rotate(0.6);
+      rect(-17, -28, 35, 62, "#24191c84");
+      rect(-16, -29, 32, 57, dark);
+      rect(-14, -27, 28, 54, "#7d4d36");
+      rect(-12, -17, 24, 28, "#2b2b29");
+      rect(-13, -10, 26, 14, "#68534c");
+      for (let k = -2; k <= 2; k++)
+        line("#e8ab59", 3, k * 5 - 1, 24, k * 5 + 3, 17);
+      for (let i = 0; i < 4; i++) {
+        let v = (i / 4 + clock * 0.95) % 1;
+        oval(
+          4 + v * 13,
+          -21 - 35 * v,
+          5 + 4 * v,
+          7 + 6 * v,
+          "rgba(37,29,27," + (1 - v) * 0.85 + ")",
+        );
+      }
+      break;
+    case "swarm":
+      c.rotate(sin(o.phase + clock * 4) * 0.3);
+      creature(false);
+      break;
+    case "giant":
+      oval(0, 0, 43, 43, "#ff291f40");
+      ring(0, 0, 44 + sin(clock * 9) * 3, "#ff6b4a", 2);
+      tag(0, -60, "巨怪", "#ff9977", 14);
+      c.scale(4, 4);
+      creature(true);
+      break;
+  }
+  c.restore();
+}
+function render() {
+  const scale = Math.min(W / 425, H / (W > H ? 615 : 775));
+  const offset = H * 0.663;
+  const r = road(me.y + 148);
+  const focus = mix(me.x, mix(r.x, r.b, 0.42), 0.31);
+  rect(0, 0, W, H, map.ground);
+  at(W / 2 + (me.hit > 0 ? sin(clock * 120) * 4 : 0), offset, 0, scale);
+  c.translate(-focus, me.y);
+  let lo = Math.floor((me.y - (H - offset) / scale - 60) / 12) * 12,
+    hi = Math.ceil(me.y + offset / scale + 70);
+  ground(lo, hi);
+  for (let o of things) if (o.y >= lo && o.y <= hi) object(o);
+  for (let s of skids)
+    for (let i of [-1, 1])
+      line("#16141670", 3, s.x + i * 12, -s.y, s.u + i * 12, -s.v);
+  for (let p of [...trucks].reverse())
+    if (p.hp > 0 && p.y > lo && p.y < hi) truck(p);
+  for (let f of fx) {
+    c.globalAlpha = f.t / f.life;
+    if (f.ring) ring(f.x, -f.y, (1 - f.t / f.life) * f.ring, mint, 5);
+    else rect(f.x, -f.y, f.size, f.size, f.color);
+  }
+  c.restore();
+  // Show the closest rival behind the camera while racing.
+  const tail = trucks
+    .slice(1)
+    .filter(
+      (p) => !p.done && p.hp > 0 && p.y < me.y - (H - offset) / scale + 38,
+    )
+    .sort((a, b) => b.y - a.y)[0];
+  if (tail && me.y > 400) {
+    const k = Math.min(W, H * 0.6) / 420;
+    at(W * 0.5, H * 0.79, 0, k);
+    tag(
+      0,
+      0,
+      "▼ " + bots[tail.i] + "  " + Math.round((me.y - tail.y) * metre) + "m",
+      tail.col,
+      11,
+    );
+    c.restore();
+  }
+  if (me.hit > 0) rect(0, 0, W, H, "rgba(246,65,24," + me.hit * 0.55 + ")");
+  hud();
+}
+
+      let mode = "home",
+  W,
+  H,
+  scalePx,
+  steering = 0,
+  wheel = null,
+  braking = null,
+  keys = new Set(),
+  last = 0,
+  lag = 0,
+  message = "",
+  until = 0,
+  lastTick = 0,
+  historyData = {};
+try {
+  historyData = JSON.parse(localStorage.getItem("duskRally1")) || {};
+} catch {}
+let ac,
+  motor,
+  gain,
+  enabled = historyData.audio !== false;
+function save() {
+  try {
+    localStorage.setItem("duskRally1", JSON.stringify(historyData));
+  } catch {}
+}
+function initAudio() {
+  if (!enabled) return;
+  try {
+    if (!ac) {
+      ac = new AudioContext();
+      motor = ac.createOscillator();
+      gain = ac.createGain();
+      motor.type = "triangle";
+      motor.connect(gain);
+      gain.gain.value = 0;
+      gain.connect(ac.destination);
+      motor.start();
+    }
+    ac.resume();
+  } catch {}
+}
+function tone(f, t, end = f, vol = 0.055, type = "triangle") {
+  if (!enabled || !ac) return;
+  const g = ac.createGain(),
+    o = ac.createOscillator(),
+    a = ac.currentTime;
+  o.type = type;
+  o.frequency.setValueAtTime(f, a);
+  o.frequency.exponentialRampToValueAtTime(end, a + t);
+  g.gain.setValueAtTime(vol, a);
+  g.gain.exponentialRampToValueAtTime(0.0001, a + t);
+  o.connect(g);
+  g.connect(ac.destination);
+  o.start();
+  o.stop(a + t);
+}
+function sound(s) {
+  if (s === "supply") {
+    tone(525, 0.38, 1050);
+    tone(789, 0.29, 1578);
+  }
+  if (s === "pulse") tone(970, 0.43, 93, 0.07, "sine");
+  if (s === "bump") tone(92, 0.2, 43, 0.05, "sawtooth");
+  if (s === "drift") tone(110, 0.52, 550, 0.07);
+  if (s === "crash") tone(131, 0.33, 24, 0.12, "sawtooth");
+}
+function music() {
+  if (!enabled || !ac) return;
+  const a = ac.currentTime;
+  motor.frequency.setTargetAtTime(35 + me.v * 0.26, a, 0.06);
+  gain.gain.setTargetAtTime(0.065, a, 0.11);
+  const t = Math.floor(clock * 4);
+  if (t === lastTick) return;
+  lastTick = t;
+  if (t <= 0) {
+    if (t % 4 === 0) tone(t ? 420 : 840, 0.35);
+    return;
+  }
+  let b = [55, 55, 65.4, 49][(t >> 3) % 4];
+  if (t % 2 === 0) tone(b * (t % 8 === 6 ? 2 : 1), 0.35, b, 0.08);
+  if (t % 4 === 0) tone(145, 0.22, 30, 0.13, "sine");
+  if (t % 4 === 2) tone(321, 0.09, 75, 0.028, "sawtooth");
+  if ([1, 6, 9, 11, 14].includes(t % 16))
+    tone(
+      b * [4, 6, 8, 6, 4][[1, 6, 9, 11, 14].indexOf(t % 16)],
+      0.42,
+      2 * b,
+      0.028,
+    );
+}
+function quiet() {
+  if (gain) gain.gain.setTargetAtTime(0, ac.currentTime, 0.03);
+}
+function swapSound() {
+  enabled = !enabled;
+  historyData.audio = enabled;
+  save();
+  if (!enabled) quiet();
+  else {
+    initAudio();
+    tone(495, 0.21, 660);
+  }
+  $("sound").textContent = audioText();
+  if ($("toggle")) $("toggle").textContent = audioText();
+}
+function audioText() {
+  return "声音 · " + (enabled ? "开" : "关");
+}
+function size() {
+  W = $("app").clientWidth;
+  H = $("app").clientHeight;
+  scalePx = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = W * scalePx;
+  canvas.height = H * scalePx;
+  c.setTransform(scalePx, 0, 0, scalePx, 0, 0);
+  if (mode === "home") poster();
+  else render();
+}
+function format(t) {
+  const val = Math.round(Math.max(0, t) * 100);
+  return [Math.floor(val / 6000), Math.floor(val / 100) % 60, val % 100]
+    .map((v) => String(v).padStart(2, "0"))
+    .join(":")
+    .replace(/:(\d\d)$/, ".$1");
+}
+function home() {
+  mode = "home";
+  quiet();
+  release();
+  $("app").classList.remove("active");
+  $("menu").hidden = false;
+  $("hud").hidden = true;
+  $("modal").hidden = true;
+  $("sector").textContent = "SECTOR  0" + (zone + 1) + "    /    03";
+  $("name").textContent = maps[zone].name;
+  $("info").textContent = maps[zone].grade + "   ·   1.69 KM   ·   4 车拉力";
+  $("record").textContent = historyData[zone]
+    ? "最佳 " + format(historyData[zone])
+    : "抢先抵达安全基地";
+  $("sound").textContent = audioText();
+  size();
+}
+function dialog(title, body, action, callback, more = []) {
+  const card = $("card");
+  card.innerHTML =
+    "<h2>" +
+    title +
+    "</h2>" +
+    body +
+    '<button class="cta" id="confirm">' +
+    action +
+    '</button><div id="extra"></div>';
+  $("confirm").onclick = callback;
+  for (let [id, txt, call] of more) {
+    let b = document.createElement("button");
+    b.id = id;
+    b.textContent = txt;
+    b.onclick = call;
+    $("extra").appendChild(b);
+  }
+  $("modal").hidden = false;
+}
+function help() {
+  dialog(
+    "驾驶手册",
+    "<p><b>第一个进基地就赢。</b>卡车自动给油，拖动左下方向盘或按住两侧转向。松开回正，蹭到路肩会掉速。</p><p><b>手刹甩尾</b>　转弯时按住手刹，看到“松开提速”就松手。电脑用 A / D 或左右键，空格拉手刹，Esc 暂停。</p><p><b>岔路选择</b>　黄线近路有尸群，绿线土路较慢，驶过十字标志就能救人。别撞上废车和巨怪。</p><p><b>收集黄箱</b>　1 箱扩车厢，3 箱加装甲，6 箱获得自动驱散尸群的脉冲塔。装甲耗尽即退赛。</p>",
+    "出 发",
+    start,
+    [["back", "返回", home]],
+  );
+}
+function start() {
+  initAudio();
+  build();
+  release();
+  mode = "play";
+  lag = 0;
+  last = performance.now();
+  lastTick = -13;
+  until = -10;
+  $("app").classList.add("active");
+  $("menu").hidden = true;
+  $("hud").hidden = false;
+  $("modal").hidden = true;
+  size();
+}
+function pause() {
+  if (mode !== "play") return;
+  quiet();
+  release();
+  mode = "pause";
+  dialog(
+    "休整",
+    "<p>" +
+      map.name +
+      "　·　距基地 " +
+      Math.ceil((finish - me.y) * metre) +
+      " 米</p><p>拖动方向盘控制转向，转弯拉手刹后松开可提速。绿线救人，黄线抄近路。</p>",
+    "继续比赛",
+    resume,
+    [
+      ["retry", "重跑", start],
+      ["toggle", audioText(), swapSound],
+      ["quit", "主菜单", home],
+    ],
+  );
+}
+function resume() {
+  initAudio();
+  last = performance.now();
+  lag = 0;
+  mode = "play";
+  $("modal").hidden = true;
+}
+function finishRace() {
+  quiet();
+  release();
+  mode = "finish";
+  let best = me.done && (!historyData[zone] || me.done < historyData[zone]);
+  if (best) {
+    historyData[zone] = me.done;
+    save();
+  }
+  if (result.success) {
+    tone(330, 0.8, 660);
+    tone(495, 0.9, 990);
+  } else tone(360, 0.6, 80);
+  const title = result.success ? "突围成功" : me.done ? "抵达基地" : "救援失败";
+  let line = me.done
+    ? "第 " +
+      result.rank +
+      " 名　·　" +
+      format(me.done) +
+      (best ? "　新纪录" : "")
+    : "装甲耗尽，距基地 " + Math.ceil((finish - me.y) * metre) + " 米";
+  let text =
+    "<p><b>" +
+    map.name +
+    "　" +
+    line +
+    "</b></p><p>救援 " +
+    me.crew +
+    " 人　 /　物资 " +
+    me.boxes +
+    " 箱　 /　驱散 " +
+    me.repelled +
+    " 只</p><p>" +
+    (result.success
+      ? "你率先冲进基地，赢下这场拉力赛。"
+      : me.done
+        ? "成功撤离。试试在弯中拉手刹，松开提速争第一。"
+        : "沿绿线接上修理工，收集黄箱加固装甲。") +
+    "</p>";
+  dialog(title, text, "再跑一次", start, [
+    ["back", "主菜单", home],
+    [
+      "another",
+      "下一赛区",
+      () => {
+        zone = (zone + 1) % 3;
+        start();
+      },
+    ],
+  ]);
+}
+function notify(s, life = 1) {
+  message = s;
+  until = clock + life;
+}
+function hud() {
+  const pos = rank(),
+    r = road(me.y),
+    speed = Math.round(me.v * metre * 3.6);
+  $("rank").innerHTML = pos + "<i> /4</i>";
+  $("clock").textContent = format(clock);
+  $("distance").textContent =
+    "基地 " + Math.max(0, Math.ceil((finish - me.y) * metre)) + " m";
+  $("meter").style.width = clamp((me.y / finish) * 100, 0, 100) + "%";
+  document.querySelectorAll(".track i").forEach((el, i) => {
+    el.style.left = clamp((trucks[i + 1].y / finish) * 100, 0, 99) + "%";
+    el.style.background = trucks[i + 1].col;
+    el.hidden = trucks[i + 1].hp <= 0;
+  });
+  $("health").textContent = "装甲  " + Math.ceil(me.hp);
+  $("health").style.color = me.hp < 35 ? "#ff7657" : mint;
+  $("crew").textContent = "获救 " + me.crew + " 人";
+  $("rig").textContent = levels[me.level] + " · " + me.boxes + " 箱";
+  $("km").textContent = speed;
+  $("knob").style.left = 50 + steering * 29 + "%";
+  $("knob").style.transform =
+    "translateX(-50%) rotate(" + steering * 92 + "deg)";
+  $("brake").classList.toggle("held", me.braking);
+  $("brake").lastElementChild.textContent =
+    me.charge >= 0.22
+      ? "松开提速"
+      : me.cd > 0
+        ? me.cd.toFixed(1) + " s"
+        : "按住过弯";
+  let hint = "";
+  if (clock < 0) hint = "率先进基地 · 赢得比赛";
+  else if (me.y < 272) hint = "拖动左下方向盘 · 对准黄箱";
+  else if (me.y > finish - 500) hint = "安全基地 · 最后冲刺";
+  else if (r.d > 488 && r.d < 1090)
+    hint = (r.side < 0 ? "‹ 左侧救援" : "右侧救援 ›") + "  ·  " + roles[r.j];
+  else if (
+    r.d > 1240 &&
+    r.d < 1680 &&
+    (zone || r.j) &&
+    Math.abs(me.x - r.x) < 90
+  )
+    hint = "巨怪横穿 · 注意避让";
+  else if (me.off) hint = "擦到路肩 · 向路中转";
+  else if (me.y < 3250 && r.d > 2040 && r.d < 2500)
+    hint = "转弯拉手刹 · 松开提速";
+  $("message").textContent = hint;
+  $("message").hidden = !hint;
+  $("report").hidden = clock > until;
+  $("report").textContent = message;
+  $("count").textContent =
+    clock < 0 ? Math.ceil(-clock) : clock < 0.55 ? "GO!" : "";
+}
+function release() {
+  keys.clear();
+  steering = 0;
+  wheel = null;
+  braking = null;
+}
+function turn(e) {
+  const box = $("steer").getBoundingClientRect();
+  steering = clamp(
+    (e.clientX - box.left - box.width / 2) / (box.width * 0.29),
+    -1,
+    1,
+  );
+}
+$("steer").onpointerdown = (e) => {
+  if (mode === "play" && wheel === null) {
+    wheel = e.pointerId;
+    e.currentTarget.setPointerCapture(wheel);
+    turn(e);
+  }
+};
+$("steer").onpointermove = (e) => {
+  if (wheel === e.pointerId) turn(e);
+};
+$("brake").onpointerdown = (e) => {
+  if (mode === "play" && braking === null) {
+    braking = e.pointerId;
+    e.currentTarget.setPointerCapture(braking);
+  }
+};
+for (let event of ["pointerup", "pointercancel", "lostpointercapture"])
+  window.addEventListener(event, (e) => {
+    if (e.pointerId === wheel) {
+      wheel = null;
+      steering = 0;
+    }
+    if (e.pointerId === braking) braking = null;
+  });
+window.addEventListener("keydown", (e) => {
+  let k = e.key.toLowerCase();
+  if (k === "escape" && !e.repeat) {
+    if (mode === "pause") resume();
+    else pause();
+  }
+  if (
+    mode === "play" &&
+    [" ", "a", "d", "arrowleft", "arrowright"].includes(k)
+  ) {
+    e.preventDefault();
+    keys.add(k);
+  }
+});
+window.addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+window.addEventListener("blur", pause);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pause();
+});
+window.addEventListener("resize", size);
+window.addEventListener("contextmenu", (e) => e.preventDefault());
+$("next").onclick = () => {
+  zone = (zone + 1) % 3;
+  home();
+};
+$("prev").onclick = () => {
+  zone = (zone + 2) % 3;
+  home();
+};
+$("start").onclick = start;
+$("help").onclick = help;
+$("pause").onclick = pause;
+$("sound").onclick = swapSound;
+function frame(now) {
+  if (mode === "play") {
+    const elapsed = clamp((now - last) / 1000, 0, 0.12);
+    last = now;
+    lag += elapsed;
+    if (wheel === null) {
+      let right = keys.has("d") || keys.has("arrowright"),
+        left = keys.has("a") || keys.has("arrowleft");
+      steering = Number(right) - Number(left);
+    }
+    let prevX = me.x,
+      prevY = me.y;
+    while (lag >= 1 / 90 && !result) {
+      step(1 / 90, steering, braking !== null || keys.has(" "));
+      lag -= 1 / 90;
+    }
+    if (me.braking && me.v > 76)
+      skids.push({ x: prevX, y: prevY, u: me.x, v: me.y });
+    if (skids.length && skids[0].y < me.y - 640)
+      skids = skids.filter((s) => s.y > me.y - 640);
+    music();
+    render();
+    if (result) finishRace();
+  }
+  requestAnimationFrame(frame);
+}
+home();
+requestAnimationFrame(frame);
+
+    </script>
+  </body>
+</html>
+<!--
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: noto-cjk
+Upstream-Contact: https://github.com/notofonts/noto-cjk/issues
+Source: https://github.com/notofonts/noto-cjk
+Files-Excluded:
+ .gitattributes
+ .gitignore
+ Sans/Mono/NotoSansMonoCJKhk-Bold.otf
+ Sans/Mono/NotoSansMonoCJKhk-Regular.otf
+ Sans/Mono/NotoSansMonoCJKjp-Bold.otf
+ Sans/Mono/NotoSansMonoCJKjp-Regular.otf
+ Sans/Mono/NotoSansMonoCJKkr-Bold.otf
+ Sans/Mono/NotoSansMonoCJKkr-Regular.otf
+ Sans/Mono/NotoSansMonoCJKsc-Bold.otf
+ Sans/Mono/NotoSansMonoCJKsc-Regular.otf
+ Sans/Mono/NotoSansMonoCJKtc-Bold.otf
+ Sans/Mono/NotoSansMonoCJKtc-Regular.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Black.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Bold.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-DemiLight.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Light.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Medium.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Thin.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Black.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Bold.otf
+ Sans/OTF/Korean/NotoSansCJKkr-DemiLight.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Light.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Medium.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Regular.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Thin.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Black.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Bold.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-DemiLight.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Light.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Medium.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Thin.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Black.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Bold.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-DemiLight.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Light.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Medium.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Regular.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Thin.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Black.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Bold.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-DemiLight.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Light.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Medium.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Regular.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Thin.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Black.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Bold.otf
+ Sans/SubsetOTF/HK/NotoSansHK-DemiLight.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Light.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Medium.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Regular.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Thin.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Black.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Bold.otf
+ Sans/SubsetOTF/JP/NotoSansJP-DemiLight.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Light.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Medium.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Regular.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Thin.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Black.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Bold.otf
+ Sans/SubsetOTF/KR/NotoSansKR-DemiLight.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Light.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Medium.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Regular.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Thin.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Black.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Bold.otf
+ Sans/SubsetOTF/SC/NotoSansSC-DemiLight.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Light.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Medium.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Regular.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Thin.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Black.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Bold.otf
+ Sans/SubsetOTF/TC/NotoSansTC-DemiLight.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Light.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Medium.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Regular.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Thin.otf
+ Sans/SuperOTC/NotoSansCJK.ttc.zip
+ Sans/Variable/OTC/NotoSansCJK-VF.ttf.ttc
+ Sans/Variable/OTC/NotoSansMonoCJK-VF.ttf.ttc
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKhk-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKjp-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKkr-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKsc-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKtc-VF.otf
+ Sans/Variable/OTF/NotoSansCJKhk-VF.otf
+ Sans/Variable/OTF/NotoSansCJKjp-VF.otf
+ Sans/Variable/OTF/NotoSansCJKkr-VF.otf
+ Sans/Variable/OTF/NotoSansCJKsc-VF.otf
+ Sans/Variable/OTF/NotoSansCJKtc-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansHK-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansJP-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansKR-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansSC-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansTC-VF.otf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKhk-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKjp-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKkr-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKsc-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKtc-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKhk-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKjp-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKkr-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKsc-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKtc-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansHK-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansJP-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansTC-VF.ttf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Black.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Bold.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-ExtraLight.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Light.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Medium.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Regular.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-SemiBold.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Black.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Bold.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-ExtraLight.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Light.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Medium.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Regular.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-SemiBold.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Black.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Bold.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-ExtraLight.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Light.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Medium.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-SemiBold.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Black.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Bold.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-ExtraLight.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Light.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Medium.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Regular.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-SemiBold.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Black.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Bold.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-ExtraLight.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Light.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Medium.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Regular.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-SemiBold.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Black.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Bold.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-ExtraLight.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Light.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Medium.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Regular.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-SemiBold.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Black.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Bold.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-ExtraLight.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Light.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Medium.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-SemiBold.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Black.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Bold.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-ExtraLight.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Light.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Medium.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Regular.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-SemiBold.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Black.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Bold.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-ExtraLight.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Light.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Medium.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-SemiBold.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Black.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Bold.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-ExtraLight.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Light.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Medium.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Regular.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-SemiBold.otf
+ Serif/Variable/OTC/NotoSerifCJK-VF.ttf.ttc
+ Serif/Variable/OTF/NotoSerifCJKhk-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKjp-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKkr-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKsc-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKtc-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifHK-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifJP-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifKR-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifSC-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifTC-VF.otf
+ Serif/Variable/TTF/NotoSerifCJKhk-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKjp-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKkr-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKsc-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKtc-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifHK-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifJP-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifKR-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifSC-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifTC-VF.ttf
+
+Files: *
+Copyright: 2010-2012, Google Corporation
+License: SIL-1.1
+
+Files: debian/*
+Copyright: 2013, Vasudev Kamath <kamathvasudev@gmail.com>
+           2013-2015, Jonas Smedegaard <dr@jones.dk>
+           2015-2022, ChangZhuo Chen (陳昌倬) <czchen@debian.org>
+License: GPL-3+
+
+License: SIL-1.1
+ - -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ - -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+ .
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate worldwide
+ development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to provide
+ a free and open framework in which fonts may be shared and improved in
+ partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves. The
+ fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works. The fonts and derivatives,
+ however, cannot be released under any other type of license. The
+ requirement for fonts to remain under this license does not apply to
+ any document created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such. This may
+ include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such after the
+ copyright statement(s).
+ .
+ "Original Version" refers to the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative made by adding to,
+ deleting, or substituting - - in part or in whole - - any of the
+ components of the Original Version, by changing formats or by porting
+ the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components, in
+ Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+ redistributed and/or sold with any software, provided that each copy
+ contains the above copyright notice and this license. These can be
+ included either as stand-alone text files, human-readable headers or
+ in the appropriate machine-readable metadata fields within text or
+ binary files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+ Name(s) unless explicit written permission is granted by the
+ corresponding Copyright Holder. This restriction only applies to the
+ primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+ Software shall not be used to promote, endorse or advertise any
+ Modified Version, except to acknowledge the contribution(s) of the
+ Copyright Holder(s) and the Author(s) or with their explicit written
+ permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole, must
+ be distributed entirely under this license, and must not be distributed
+ under any other license. The requirement for fonts to remain under this
+ license does not apply to any document created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void if any of the above conditions are
+ not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+ OTHER DEALINGS IN THE FONT SOFTWARE.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+-->

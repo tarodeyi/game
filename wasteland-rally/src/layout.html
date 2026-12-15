@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>末日拉力 · 移动堡垒</title>
+    <style>
+      @font-face {
+        font-family: storm;
+        src: url(data:font/otf;base64,/*FONT*/);
+        font-weight: 900;
+      }
+      * {
+        box-sizing: border-box;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0;
+        background: #111718;
+        color: #fff5d9;
+        font:
+          700 15px Arial,
+          "Noto Sans CJK SC",
+          sans-serif;
+        overflow: hidden;
+      }
+      body:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          repeating-linear-gradient(
+            123deg,
+            transparent 0 14px,
+            #10151725 14px 28px
+          ),
+          radial-gradient(ellipse at 50% 30%, #91492f, #251e1c 55%, #0b1113 90%);
+      }
+      #app {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: min(100vw, 61vh);
+        height: 100%;
+        overflow: hidden;
+        background: #181e20;
+        box-shadow: 0 0 80px #05070999;
+        container-type: inline-size;
+      }
+      canvas {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        outline-offset: -4px;
+        border: none;
+        padding: 0;
+        background: transparent;
+      }
+      button:active,
+      .held {
+        filter: brightness(1.25);
+        translate: 0 2px;
+      }
+      .screen {
+        position: absolute;
+        inset: 0;
+      }
+      #menu {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: max(env(safe-area-inset-top), 4vh) 6%
+          max(env(safe-area-inset-bottom), 3.7vh);
+        background: linear-gradient(
+          180deg,
+          #120b0555,
+          transparent 25%,
+          transparent 58%,
+          #10171af7 76%,
+          #10171a
+        );
+      }
+      #logo {
+        width: 100%;
+        text-align: center;
+        transform: rotate(-4deg) skew(-9deg);
+        padding-top: 2vh;
+        pointer-events: none;
+      }
+      .label {
+        font: 900 3.1cqw/1.4 monospace;
+        letter-spacing: 0.21em;
+        color: #ffda93;
+        text-shadow: 1px 1px #61321b;
+      }
+      h1 {
+        font:
+          900 19.2cqw/1.1 storm,
+          sans-serif;
+        margin: 0.7vh 0 1.8vh;
+        letter-spacing: -1.25cqw;
+        -webkit-text-stroke: 0.35cqw #fff2ca;
+        color: #fff2ca;
+        text-shadow:
+          -0.65cqw 1.2cqw #331b18,
+          -1.2cqw 1.7cqw #ce3b1a;
+      }
+      #logo strong {
+        background: #1c2020;
+        color: #ffc04c;
+        letter-spacing: 1.5cqw;
+        font-size: 4.6cqw;
+        padding: 0.5cqw 3.5cqw 0.6cqw 5cqw;
+        box-shadow:
+          -2cqw 0 #fd5234,
+          2cqw 0 #fd5234;
+      }
+      #bottom {
+        width: 100%;
+        text-align: center;
+      }
+      #route {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 2vh 0;
+        color: white;
+      }
+      #route button,
+      .icon {
+        display: grid;
+        place-items: center;
+        width: 10cqw;
+        height: 10cqw;
+        border: 1px solid #fff4d659;
+        border-radius: 3px;
+        background: #121918a6;
+        font: 900 7cqw/1 monospace;
+      }
+      #route b {
+        font-size: 5.4cqw;
+        letter-spacing: 0.1em;
+      }
+      small {
+        display: block;
+        font-size: 3.2cqw;
+        color: #c2cac4;
+        margin-top: 1.2cqw;
+      }
+      .cta {
+        display: block;
+        width: 100%;
+        color: #1a1e1c;
+        background: linear-gradient(108deg, #ffd25e, #ffa321);
+        font:
+          900 6.2cqw storm,
+          sans-serif;
+        position: relative;
+        padding: 1.38vh;
+        border-top: 2px solid #ffe48c;
+        box-shadow: 0 4px #b74a19;
+        transform: skew(-6deg);
+      }
+      .cta:after {
+        content: "❯❯";
+        position: absolute;
+        right: 5%;
+        color: #54271194;
+      }
+      #foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 2.8vh;
+        font-size: 3.35cqw;
+      }
+      #foot button {
+        padding: 1.3cqw 0;
+        color: #f4e6c5;
+      }
+      #foot span {
+        color: #83e2d0;
+      }
+      #hud {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          #0c1216db,
+          transparent 19%,
+          transparent 74%,
+          #10141699
+        );
+      }
+      #dash {
+        position: absolute;
+        top: max(2vh, env(safe-area-inset-top));
+        left: 4%;
+        right: 4%;
+        display: flex;
+        align-items: center;
+        gap: 3cqw;
+      }
+      #rank {
+        font: italic 900 9cqw/0.95 Arial;
+        color: #ffc14c;
+        text-shadow: 0 2px #171a19;
+      }
+      #rank i {
+        font-size: 4cqw;
+        color: #fff;
+      }
+      #progress {
+        flex: 1;
+        font: 800 3.3cqw/1.3 monospace;
+        text-shadow: 0 1px 2px #161614;
+      }
+      #progress span {
+        float: right;
+        color: #ffe2aa;
+      }
+      .track {
+        height: 1.5cqw;
+        background: #0008;
+        margin-top: 1.7cqw;
+        position: relative;
+        border-radius: 4px;
+      }
+      .track i {
+        width: 2cqw;
+        height: 2cqw;
+        background: #e9785d;
+        position: absolute;
+        top: -0.25cqw;
+        border-radius: 50%;
+        border: 1px solid #fff;
+      }
+      #meter {
+        background: #ffc14c;
+        height: 100%;
+      }
+      #pause {
+        pointer-events: auto;
+        font-size: 4cqw;
+      }
+      #state {
+        position: absolute;
+        top: calc(max(2vh, env(safe-area-inset-top)) + 12cqw);
+        left: 4%;
+        right: 4%;
+        display: flex;
+        justify-content: space-between;
+        font-size: 3.1cqw;
+      }
+      #state div {
+        padding: 1.3cqw 2cqw;
+        transform: skew(-5deg);
+        background: #12191dd9;
+        border-left: 3px solid #8ae4c7;
+      }
+      #state div:last-child {
+        border-color: #ffc34d;
+      }
+      #note {
+        position: absolute;
+        top: max(15.7%, calc(3vh + 19cqw));
+        width: 100%;
+        text-align: center;
+      }
+      #note b,
+      #report {
+        display: inline-block;
+        background: #141c20e6;
+        color: #ffdc8b;
+        border-bottom: 2px solid currentColor;
+        padding: 1.5cqw 3cqw;
+        font-size: 3.8cqw;
+        transform: skew(-6deg);
+      }
+      #count {
+        position: absolute;
+        top: 33%;
+        text-align: center;
+        width: 100%;
+        font: italic 900 18cqw Arial;
+        color: #ffcd55;
+        text-shadow: 0 4px #321d1e;
+      }
+      #reportBox {
+        position: absolute;
+        bottom: 26%;
+        width: 100%;
+        text-align: center;
+      }
+      #report {
+        font-size: 3.2cqw;
+        color: #cbffe9;
+      }
+      #controls {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: max(3.2vh, env(safe-area-inset-bottom));
+        height: 26cqw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+      }
+      #steer,
+      #brake {
+        pointer-events: auto;
+        background: #111b20c4;
+        border: 2px solid #fff7d888;
+        box-shadow:
+          inset 0 0 0 4px #1117,
+          0 3px 3px #0003;
+      }
+      #steer {
+        position: relative;
+        width: 43cqw;
+        height: 17.5cqw;
+        border-radius: 20cqw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 3cqw;
+        font: 900 7cqw Arial;
+        color: #fff4cf;
+      }
+      #knob {
+        border-radius: 50%;
+        width: 14.5cqw;
+        height: 14.5cqw;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #293538;
+        border: 1cqw solid #ffbe42;
+        display: grid;
+        place-items: center;
+      }
+      #knob svg {
+        width: 100%;
+      }
+      #brake {
+        border-radius: 50%;
+        border-color: #ffcb5e;
+        width: 23cqw;
+        height: 23cqw;
+        font-size: 4.4cqw;
+        color: #ffeec6;
+      }
+      #brake small {
+        font-size: 2.6cqw;
+        color: #ffbe56;
+      }
+      #speed {
+        font: italic 900 6.8cqw/1 Arial;
+        text-align: center;
+        text-shadow: 0 2px 4px #000;
+      }
+      #speed small {
+        font-size: 2.8cqw;
+        margin: 0;
+        color: white;
+      }
+      #modal {
+        background: #0d1316aa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      #card {
+        width: 86%;
+        background: #192124;
+        color: #fff5d9;
+        box-shadow: 0 15px 45px #0006;
+        padding: 6cqw;
+        border-top: 1.4cqw solid #ffb937;
+      }
+      h2 {
+        font:
+          900 8cqw/1.2 storm,
+          sans-serif;
+        color: #ffca64;
+        margin: 0 0 4cqw;
+      }
+      p {
+        font-size: 3.65cqw;
+        color: #e9e6d9;
+        line-height: 1.65;
+        margin: 2.5cqw 0;
+      }
+      p b {
+        color: #7ceccd;
+      }
+      #card .cta {
+        margin-top: 5cqw;
+      }
+      #extra {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 4.5cqw;
+      }
+      #extra button {
+        padding: 2cqw;
+        font-size: 3.7cqw;
+      }
+      @media (min-aspect-ratio: 1/1) {
+        #app.active {
+          width: min(100vw, 200vh);
+        }
+        #app.active #hud,
+        #app.active #modal {
+          width: min(100%, 66vh);
+          margin: auto;
+          container-type: inline-size;
+        }
+        #app.active #controls {
+          width: min(96vw, 185vh);
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+          padding: 0;
+        }
+        #app.active #speed {
+          position: absolute;
+          left: 50%;
+          bottom: 0;
+          transform: translateX(-50%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="world"></canvas>
+      <section id="menu" class="screen">
+        <div id="logo">
+          <div class="label">DEADLINE &nbsp; // &nbsp; RALLY</div>
+          <h1>末日拉力</h1>
+          <strong>移动堡垒</strong>
+        </div>
+        <div id="bottom">
+          <div class="label" id="sector"></div>
+          <div id="route">
+            <button id="prev" aria-label="上一赛区">‹</button>
+            <div><b id="name"></b><small id="info"></small></div>
+            <button id="next" aria-label="下一赛区">›</button>
+          </div>
+          <button class="cta" id="start">出 发</button>
+          <div id="foot">
+            <button id="help">驾驶手册</button><span id="record"></span
+            ><button id="sound">声音 · 开</button>
+          </div>
+        </div>
+      </section>
+      <section hidden id="hud">
+        <div id="dash">
+          <div id="rank"></div>
+          <div id="progress">
+            <span id="distance"></span><b id="clock"></b>
+            <div class="track">
+              <div id="meter"></div>
+              <i></i><i></i><i></i>
+            </div>
+          </div>
+          <button class="icon" id="pause" aria-label="暂停">Ⅱ</button>
+        </div>
+        <div id="state">
+          <div id="health"></div>
+          <div id="crew"></div>
+          <div id="rig"></div>
+        </div>
+        <div id="note"><b id="message"></b></div>
+        <div id="count"></div>
+        <div id="reportBox"><b id="report"></b></div>
+        <div id="controls">
+          <div id="steer" role="slider" aria-label="方向盘">
+            <span>‹</span>
+            <div id="knob">
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                stroke="#ffe5a5"
+                stroke-width="5"
+              >
+                <circle cx="32" cy="32" r="23" />
+                <path d="M10 28Q32 23 54 28 M32 32V55" />
+                <circle cx="32" cy="30" r="6" fill="#ffe5a5" />
+              </svg>
+            </div>
+            <span>›</span>
+          </div>
+          <div id="speed">
+            <div id="km"></div>
+            <small>KM/H</small>
+          </div>
+          <button id="brake">手刹<small>按住过弯</small></button>
+        </div>
+      </section>
+      <section id="modal" hidden class="screen"><div id="card"></div></section>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        canvas = $("world"),
+        c = canvas.getContext("2d"),
+        pi = Math.PI,
+        sin = Math.sin,
+        cos = Math.cos,
+        clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
+        mix = (a, b, u) => a + (b - a) * u;
+      function dice(n) {
+        return () => {
+          n = (Math.imul(1664525, n) + 1013904223) >>> 0;
+          return n / 4294967296;
+        };
+      }
+      function rect(x, y, w, h, col) {
+        c.fillStyle = col;
+        c.fillRect(x, y, w, h);
+      }
+      function shape(col, ...pts) {
+        c.beginPath();
+        c.moveTo(...pts.slice(0, 2));
+        for (let i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]);
+        c.closePath();
+        c.fillStyle = col;
+        c.fill();
+      }
+      function line(col, w, ...pts) {
+        c.beginPath();
+        c.moveTo(...pts.slice(0, 2));
+        for (let i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]);
+        c.lineWidth = w;
+        c.strokeStyle = col;
+        c.stroke();
+      }
+      function oval(x, y, a, b, col) {
+        c.beginPath();
+        c.ellipse(x, y, a, b, 0, 0, pi * 2);
+        c.fillStyle = col;
+        c.fill();
+      }
+      function ring(x, y, r, col, w) {
+        c.beginPath();
+        c.arc(x, y, r, 0, pi * 2);
+        c.strokeStyle = col;
+        c.lineWidth = w;
+        c.stroke();
+      }
+      function label(str, x, y, size, col, font = "Arial,sans-serif") {
+        c.fillStyle = col;
+        c.font = "900 " + size + "px " + font;
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText(str, x, y);
+      }
+      function gradient(y, h, colors) {
+        let g = c.createLinearGradient(0, y, 0, y + h);
+        colors.forEach((v, i) => g.addColorStop(i / (colors.length - 1), v));
+        return g;
+      }
+      function at(x, y, rot = 0, s = 1) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot);
+        c.scale(s, s);
+      }
+      /*poster*/
+      /*road*/
+      /*paint*/
+      /*play*/
+    </script>
+  </body>
+</html>
+<!--LICENSE-->

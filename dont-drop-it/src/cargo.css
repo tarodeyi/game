@@ -1,0 +1,236 @@
+.cargo {
+  --bg: #18455e;
+  --ink: #133755;
+  color: var(--ink);
+}
+.cargo main {
+  background: #9adeff;
+}
+.cargo button:not(.plain),
+.bubble,
+.tag,
+.panel {
+  background: #fff9df;
+  border: 0.73cqw solid var(--ink);
+  box-shadow: 0 0.85cqw var(--ink);
+  border-radius: 4.4cqw;
+}
+.cargo aside button {
+  border-radius: 50% !important;
+}
+.brand {
+  position: absolute;
+  top: 9.8%;
+  width: 100%;
+  text-align: center;
+  transform: rotate(-5deg);
+  line-height: 1.06;
+  font-size: 13.7cqw;
+  letter-spacing: -0.7cqw;
+  color: #fffbee;
+  -webkit-text-stroke: 2cqw var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0 1.5cqw var(--ink),
+    0.8cqw 2cqw var(--ink);
+}
+.brand b {
+  display: block;
+  color: #ffdc39;
+  font-size: 16.6cqw;
+}
+.brand small {
+  display: block;
+  font: 1000 4.6cqw Arial;
+  letter-spacing: 0.27cqw;
+  color: #fff;
+  -webkit-text-stroke: 1.48cqw var(--ink);
+  margin-top: 2.15cqw;
+  text-shadow: 0 0.7cqw var(--ink);
+}
+.coin {
+  position: absolute;
+  top: max(2.2cqh, env(safe-area-inset-top));
+  left: 4%;
+  padding: 1.6cqw 3cqw;
+  font-size: 4.3cqw;
+}
+.coin i {
+  background: #ffcc24;
+  border: 0.55cqw solid #e08a19;
+  border-radius: 50%;
+  display: inline-block;
+  width: 5.6cqw;
+  text-align: center;
+  color: #975519;
+  font: bold 4cqw/1.13 Arial;
+}
+.dock {
+  position: absolute;
+  bottom: max(3.6cqh, env(safe-area-inset-bottom));
+  left: 5%;
+  width: 90%;
+  text-align: center;
+}
+.cargo .primary {
+  background: #ffdf32 !important;
+  font-size: 6.4cqw;
+  padding: 2.35cqw 1cqw;
+  box-shadow:
+    inset 0 -1.4cqw #ffac1c,
+    0 1cqw var(--ink) !important;
+  letter-spacing: 0.15cqw;
+}
+.dock .primary {
+  width: 100%;
+  padding: 3cqw 0;
+  margin: 1.7cqh 0;
+}
+.dock .row button {
+  width: 48%;
+  font-size: 4.1cqw;
+  padding: 2cqw;
+}
+.tag {
+  display: inline-block;
+  background: #fff9e0;
+  padding: 1.65cqw 4.5cqw;
+  font-size: 3.65cqw;
+  transform: rotate(-2deg);
+}
+.list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3cqw;
+  margin: 4cqw 0;
+}
+.list button {
+  padding: 2.6cqw 0;
+}
+.list small,
+.fleet small {
+  display: block;
+  color: #477282;
+  font-size: 3.1cqw;
+}
+.list button.done {
+  background: #c1f4b4;
+}
+.list button.active {
+  background: #ffda56;
+}
+.fleet {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  padding: 2cqw;
+  margin: 3cqw 0;
+}
+.fleet i {
+  display: block;
+  width: 8cqw;
+  height: 8cqw;
+  border-radius: 2cqw;
+  border: 0.5cqw solid;
+}
+.fleet b {
+  flex: 1;
+  margin-left: 2cqw;
+}
+.bubble {
+  padding: 1.5cqw 3cqw;
+  font-size: 4.2cqw;
+}
+.tracking {
+  position: absolute;
+  top: max(2.2cqh, env(safe-area-inset-top));
+  left: 4%;
+  width: 66%;
+}
+.route {
+  position: absolute;
+  left: 4%;
+  width: 92%;
+  top: calc(max(2.2cqh, env(safe-area-inset-top)) + 13cqw);
+  font-size: 3.7cqw;
+  background: #fff9e6ec;
+  padding: 2cqw 3cqw;
+  border-radius: 3.6cqw;
+}
+.route > div:last-child {
+  height: 2.4cqw;
+  border-radius: 4cqw;
+  background: #d5caac;
+  margin-top: 1.6cqw;
+  overflow: hidden;
+}
+#bar {
+  height: 100%;
+  background: #1cba88;
+}
+#advice {
+  position: absolute;
+  left: 50%;
+  top: 21%;
+  white-space: nowrap;
+  translate: -50%;
+  font-size: 3.8cqw;
+}
+#toast {
+  bottom: 24%;
+  font-size: 4cqw;
+  background: #153756f2;
+  color: #fff9c2;
+  border: 0;
+}
+.drive .pedal {
+  height: 24cqw;
+  width: 28cqw;
+  color: white;
+  font-size: 5.4cqw;
+  text-shadow: 0 0.6cqw #142d5066;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5cqw;
+  box-shadow:
+    inset 0 -2cqw #0002,
+    0 1cqw var(--ink) !important;
+}
+.drive .pedal i {
+  width: 15cqw;
+  border-block: 1cqw solid #ffffffa6;
+  height: 3cqw;
+  border-radius: 0.5cqw;
+}
+.cargo #gas {
+  background: #13be81;
+}
+.cargo #brake {
+  background: #ff5846;
+}
+.gauge {
+  text-align: center;
+  padding: 2cqw;
+  width: 29cqw;
+  line-height: 1.08;
+}
+.gauge b {
+  display: block;
+  font: bold 10cqw/0.9 Arial;
+  letter-spacing: -0.35cqw;
+}
+.gauge small {
+  font-size: 3.3cqw;
+}
+.stars {
+  color: #ffbc10;
+  font-size: 9cqw;
+  -webkit-text-stroke: 0.35cqw #814912;
+}
+#layer.alarm {
+  box-shadow: inset 0 0 9cqw #ff3529;
+}

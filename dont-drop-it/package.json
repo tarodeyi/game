@@ -1,0 +1,21 @@
+{
+  "name": "dont-drop-it",
+  "version": "1.0.0",
+  "private": true,
+  "description": "我的货物不能掉！",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node tests/verify.mjs"
+  },
+  "dependencies": {
+    "cannon-es": "0.20.0",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

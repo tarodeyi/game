@@ -1,0 +1,156 @@
+* {
+  box-sizing: border-box;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  font:
+    700 16px Game,
+    sans-serif;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg);
+  background-image: radial-gradient(#ffffff13 1.4px, transparent 1.6px);
+  background-size: 20px 20px;
+}
+main {
+  position: relative;
+  overflow: hidden;
+  width: min(100vw, 62vh);
+  height: 100%;
+  container-type: size;
+  isolation: isolate;
+  box-shadow: 0 0 8vw #00132466;
+  background: #a6e5fd;
+}
+#view,
+#layer,
+#cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#layer {
+  font-size: 3.6cqw;
+}
+button {
+  font: inherit;
+  font-weight: 900;
+  border: 0;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  color: inherit;
+  transition: transform 0.1s;
+}
+button:active,
+button.held {
+  transform: translateY(3px) scale(0.96);
+  filter: brightness(0.91);
+}
+button svg {
+  width: 55%;
+  height: 55%;
+  fill: currentColor;
+  vertical-align: middle;
+}
+aside {
+  position: absolute;
+  top: max(2.2cqh, env(safe-area-inset-top));
+  right: 4%;
+  display: flex;
+  gap: 2.4cqw;
+}
+aside button {
+  width: 10.2cqw;
+  height: 10.2cqw;
+  display: grid;
+  place-items: center;
+}
+#cover {
+  display: grid;
+  place-items: center;
+  background: #09253799;
+  backdrop-filter: blur(4px);
+  font-size: 3.7cqw;
+}
+[hidden] {
+  display: none !important;
+}
+.panel {
+  position: relative;
+  width: 90%;
+  max-height: 91%;
+  padding: 5cqw;
+  overflow: auto;
+  text-align: center;
+  animation: in 0.22s ease-out;
+}
+.panel *,
+.panel {
+  touch-action: pan-y;
+}
+.panel h2 {
+  font-size: 7cqw;
+  margin: 0 0 2cqw;
+  line-height: 1.25;
+}
+.panel p {
+  line-height: 1.7;
+  margin: 2.4cqw 0;
+}
+.panel .primary {
+  width: 100%;
+  margin: 3cqw 0;
+}
+.panel button {
+  min-height: 10cqw;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: in2 0.15s ease-out;
+}
+.drive {
+  position: absolute;
+  bottom: max(3cqh, env(safe-area-inset-bottom));
+  width: 92%;
+  left: 4%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+@keyframes in {
+  from {
+    transform: translateY(8px) scale(0.93);
+    opacity: 0;
+  }
+}
+@keyframes in2 {
+  from {
+    transform: translate(-50%, 10px);
+    opacity: 0;
+  }
+}
+@keyframes bob {
+  50% {
+    translate: 0 -0.8cqh;
+  }
+}

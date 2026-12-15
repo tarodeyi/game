@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>末日狂途 · 破门远征</title>
+    <style>
+      @font-face {
+        font-family: Speed;
+        src: url(data:font/otf;base64,FONT_DATA);
+        font-weight: 900;
+      }
+      * {
+        box-sizing: border-box;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0;
+        background: #0e162a;
+        color: #ffffef;
+        font:
+          700 16px Arial,
+          "Noto Sans CJK SC",
+          sans-serif;
+        overflow: hidden;
+      }
+      button {
+        cursor: pointer;
+        position: relative;
+        color: inherit;
+        font: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+      button:active,
+      .held {
+        translate: 0 2px;
+        filter: brightness(1.3);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      canvas,
+      #mask,
+      #wind,
+      #base {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #mask {
+        background: radial-gradient(
+          ellipse at center,
+          transparent 44%,
+          #ff2025ce
+        );
+        opacity: 0;
+      }
+      #wind {
+        background: repeating-conic-gradient(
+          transparent 0 4deg,
+          #feffbd6e 4.05deg 4.25deg,
+          transparent 4.4deg 8deg,
+          #fff6 8.1deg 8.3deg,
+          transparent 8.36deg 14deg
+        );
+        mask-image: radial-gradient(ellipse, transparent 45%, black);
+        opacity: 0;
+      }
+      #base {
+        background: linear-gradient(
+          #06132b70,
+          transparent 20%,
+          transparent 59%,
+          #080f20f2 83%,
+          #080f20
+        );
+      }
+      #ui {
+        position: absolute;
+        inset: 0;
+        width: min(100%, 61vh);
+        margin: auto;
+        container-type: inline-size;
+      }
+      #menu,
+      #race,
+      #overlay {
+        position: absolute;
+        inset: 0;
+      }
+      #tools {
+        position: absolute;
+        top: max(2vh, env(safe-area-inset-top));
+        right: 4%;
+        z-index: 3;
+        display: flex;
+        gap: 1.4cqw;
+      }
+      .ico {
+        background: #111930d6;
+        border: 1px solid #fff6;
+        border-radius: 50%;
+        width: 9.8cqw;
+        height: 9.8cqw;
+        font-size: 4.3cqw;
+        display: grid;
+        place-items: center;
+      }
+      .ico svg {
+        width: 62%;
+        fill: currentColor;
+      }
+      #sound.off {
+        color: #9eabc2;
+      }
+      #sound.off:after {
+        content: "";
+        position: absolute;
+        width: 69%;
+        height: 2px;
+        background: #ff7042;
+        rotate: -45deg;
+      }
+      #brand {
+        position: absolute;
+        top: max(3.6vh, env(safe-area-inset-top));
+        left: 6%;
+        font: italic 1000 3.2cqw Arial;
+        letter-spacing: 0.18em;
+        text-shadow: 0 1px 3px #0006;
+      }
+      #brand b {
+        color: #e2ff4d;
+      }
+      #logo {
+        position: absolute;
+        top: 10%;
+        left: 2%;
+        width: 96%;
+        text-align: center;
+        transform: skew(-10deg) rotate(-5deg);
+      }
+      h1 {
+        margin: 0;
+        font:
+          900 21cqw/1.13 Speed,
+          sans-serif;
+        letter-spacing: -1.4cqw;
+        color: #fff9e6;
+        -webkit-text-stroke: 0.38cqw #fff9e6;
+        text-shadow:
+          0 1.1cqw #0d1829,
+          -1.2cqw 2cqw #0d1829,
+          -2cqw 2.6cqw #ff5012;
+      }
+      #logo div {
+        margin-top: 1.75vh;
+        display: inline-block;
+        font: 900 4.6cqw Speed;
+        color: #10162a;
+        letter-spacing: 1.15cqw;
+        background: #dbff41;
+        padding: 0.15cqw 3cqw 0.45cqw 4cqw;
+        box-shadow: 1.2cqw 0.75cqw #10162a;
+      }
+      #startBox {
+        position: absolute;
+        bottom: max(3.8vh, env(safe-area-inset-bottom));
+        left: 6%;
+        width: 88%;
+        text-align: center;
+      }
+      #pick {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 2vh auto;
+      }
+      #pick button {
+        width: 10.6cqw;
+        height: 11.5cqw;
+        font: 900 7cqw/1 Arial;
+        background: #0a112bd9;
+        border: 1px solid #90a5c399;
+        transform: skew(-7deg);
+      }
+      #theme {
+        font-size: 6.3cqw;
+        letter-spacing: 0.06em;
+        text-shadow: 0 2px 2px #020617;
+      }
+      #theme strong {
+        font: italic 900 4cqw Arial;
+        color: #dfff48;
+      }
+      #song {
+        letter-spacing: 0.09em;
+        color: #a1f3ff;
+        font-size: 3.3cqw;
+        margin-top: 0.7vh;
+      }
+      #tips {
+        display: flex;
+        justify-content: space-between;
+        font-size: 3.5cqw;
+        color: #d1e1fa;
+        margin-top: 2.8vh;
+      }
+      #best {
+        color: #dfff48;
+      }
+      .go {
+        display: block;
+        width: 100%;
+        font:
+          900 6.55cqw/1.12 Speed,
+          sans-serif;
+        color: #10172c;
+        transform: skew(-7deg);
+        padding: 1.85vh 0;
+        background: linear-gradient(110deg, #f2ff64, #beff2e);
+        box-shadow:
+          0 0.55vh #547422,
+          0 1.1vh #10152c;
+      }
+      .go:after,
+      .go:before {
+        content: "";
+        width: 10%;
+        height: 50%;
+        position: absolute;
+        top: 25%;
+        background: repeating-linear-gradient(
+          -58deg,
+          #13254c44 0 1.25cqw,
+          transparent 1.3cqw 2.3cqw
+        );
+      }
+      .go:before {
+        left: 3%;
+      }
+      .go:after {
+        right: 3%;
+      }
+      #race {
+        pointer-events: none;
+        text-shadow: 0 2px 3px #070c27b3;
+      }
+      #stats {
+        position: absolute;
+        left: 4%;
+        right: 4%;
+        top: max(2vh, env(safe-area-inset-top));
+      }
+      #clock {
+        display: inline-block;
+        color: #e2ff51;
+        font: italic 1000 8.1cqw/0.95 Arial;
+        letter-spacing: -0.04em;
+      }
+      #sector {
+        display: inline-block;
+        font-size: 3.2cqw;
+        line-height: 1.4;
+        margin-left: 2.3cqw;
+      }
+      #rest {
+        display: block;
+        color: #fff;
+        font: italic bold 4cqw Arial;
+      }
+      #track {
+        height: 0.82cqw;
+        margin: 1.9cqw 0;
+        background: #ffffff4f;
+      }
+      #progress {
+        height: 100%;
+        background: #d8ff47;
+      }
+      #row {
+        display: flex;
+        justify-content: space-between;
+        padding: 1.1cqw 2cqw;
+        transform: skew(-5deg);
+        font-size: 3.2cqw;
+        background: #10172cdb;
+      }
+      #hp {
+        color: #71ffbc;
+      }
+      #box {
+        color: #ffe058;
+      }
+      #people {
+        color: #8ef0ff;
+      }
+      #hint,
+      #pop {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        top: max(16.5vh, calc(3vh + 22cqw));
+      }
+      #hint b,
+      #pop b {
+        background: #0c1933e0;
+        padding: 1.2cqw 3cqw;
+        color: #e6ff6c;
+        display: inline-block;
+        transform: skew(-6deg);
+        font-size: 3.5cqw;
+      }
+      #pop {
+        top: auto;
+        bottom: 26%;
+      }
+      #pop b {
+        background: #10152bbf;
+        color: white;
+        font-size: 4cqw;
+      }
+      #count {
+        position: absolute;
+        top: 30%;
+        width: 100%;
+        text-align: center;
+        font: italic 1000 20cqw Arial;
+        color: #e2ff51;
+        text-shadow: 0 1.4cqw #071332;
+      }
+      #bottom {
+        position: absolute;
+        bottom: max(2.5vh, env(safe-area-inset-bottom));
+        left: 3%;
+        width: 94%;
+      }
+      #meters {
+        background: #081127d4;
+        display: flex;
+        align-items: center;
+        gap: 1.7cqw;
+        justify-content: space-between;
+        padding: 1.1cqw 2.2cqw;
+        margin-bottom: 1.75vh;
+        font-size: 3.1cqw;
+        transform: skew(-6deg);
+      }
+      #km {
+        font: 1000 6cqw/0.9 Arial;
+      }
+      #km:after {
+        content: " km/h";
+        font-size: 2.6cqw;
+      }
+      #charge {
+        flex: 1;
+        height: 1.6cqw;
+        background: #495168;
+      }
+      #fuel {
+        background: #38eaff;
+        height: 100%;
+      }
+      #gap {
+        color: #ffe582;
+      }
+      #controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5cqw;
+        pointer-events: auto;
+      }
+      #controls button {
+        background: linear-gradient(#324569dd, #101939ed);
+        border: 2px solid #dbeaffcf;
+        box-shadow:
+          inset 0 -1cqw #10153173,
+          0 0.45vh #06112d99;
+        border-radius: 4.7cqw;
+        font-size: 3.35cqw;
+        width: 17cqw;
+        height: 17.8cqw;
+        line-height: 1.05;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1cqw;
+      }
+      #controls svg {
+        height: 6.7cqw;
+        width: 7.2cqw;
+        fill: currentColor;
+      }
+      #controls #pulse {
+        border-color: #f59dfb;
+        background: linear-gradient(#c450fa, #4a249aba);
+      }
+      #controls #drift {
+        border-color: #ffdd87;
+        background: linear-gradient(#ff9b27, #cc3608e6);
+      }
+      #controls #boost {
+        border-color: #96ffff;
+        background: linear-gradient(#00cde9, #1052badb);
+        height: 19cqw;
+        width: 19cqw;
+        border-radius: 50%;
+      }
+      #controls #pulse.wait {
+        background: #141b36bb;
+        border-color: #9378bb;
+      }
+      #overlay {
+        display: grid;
+        place-items: center;
+        background: #081324ad;
+        box-shadow: 0 0 0 100vmax #08132488;
+        z-index: 6;
+      }
+      #card {
+        width: 88%;
+        padding: 5cqw;
+        background: linear-gradient(150deg, #1c304a, #0c1227);
+        border-top: 1.4cqw solid #dfff48;
+        box-shadow: 0 2vh 6vh #04081880;
+      }
+      #card h2 {
+        font:
+          900 7.3cqw/1.35 Speed,
+          sans-serif;
+        margin: 0.7vh 0 1.6vh;
+      }
+      #card p {
+        font-size: 3.65cqw;
+        line-height: 1.65;
+        margin: 1.5vh 0;
+        color: #e2eafa;
+      }
+      #card b {
+        color: #a1ffeb;
+      }
+      #card .go {
+        margin: 3vh 0 1vh;
+      }
+      .sub {
+        font: italic 900 3.4cqw Arial;
+        color: #dfff48;
+        letter-spacing: 0.08em;
+      }
+      #extra {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 2vh;
+      }
+      #extra button {
+        padding: 1vh 0;
+        font-size: 3.7cqw;
+        color: #bed0e2;
+      }
+      .choice {
+        width: 100%;
+        display: flex;
+        text-align: left;
+        align-items: center;
+        gap: 3cqw;
+        background: #243b54;
+        border-left: 1.3cqw solid var(--h);
+        padding: 2.5cqw;
+        margin: 1.2vh 0;
+      }
+      .choice strong {
+        color: var(--h);
+        font-size: 4.35cqw;
+      }
+      .choice small {
+        display: block;
+        font-size: 3.25cqw;
+        margin-top: 1cqw;
+      }
+      .choice:after {
+        content: "›";
+        font-size: 7cqw;
+        margin-left: auto;
+        color: var(--h);
+      }
+      @media (min-aspect-ratio: 1/1) {
+        #controls {
+          position: relative;
+          width: min(92vw, 165vh);
+          margin-left: 50%;
+          translate: -50% 0;
+          gap: 2cqw;
+        }
+        #controls #pulse {
+          margin-left: auto;
+        }
+        #bottom {
+          bottom: 4%;
+        }
+        #meters {
+          position: absolute;
+          bottom: 0;
+          width: 80%;
+          left: 0;
+        }
+        #controls button {
+          width: 15cqw;
+          height: 16cqw;
+        }
+        #controls #boost {
+          width: 17cqw;
+          height: 17cqw;
+        }
+        #pop {
+          bottom: 18%;
+        }
+      }
+
+      #mission {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #fff9db;
+        font-size: 3.3cqw;
+        text-shadow: 0 1px 3px #14132b;
+      }
+      #mission button {
+        background: #171f36d9;
+        border: 1px solid #dcff55;
+        border-radius: 1cqw;
+        padding: 1.35cqw 2.4cqw;
+        color: #dcff55;
+      }
+      #gallery {
+        position: absolute;
+        inset: 0;
+        text-align: center;
+        padding-top: 8vh;
+        text-shadow: 0 3px 5px #161933;
+      }
+      #gallery h2 {
+        font-size: 9cqw;
+        margin: 1vh 0;
+        transform: skew(-7deg);
+      }
+      #exitBook {
+        position: absolute;
+        right: 4%;
+        top: 4%;
+        font-size: 7cqw;
+      }
+      #lore {
+        position: absolute;
+        bottom: 7%;
+        width: 92%;
+        left: 4%;
+        background: #0e162ded;
+        border: 1px solid #bbd2dc85;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 3.8cqw;
+        padding: 2vh 0;
+        line-height: 1.6;
+      }
+      #lore button {
+        flex: 0 0 13cqw;
+        font: 900 9cqw Arial;
+        color: #deff57;
+      }
+      #road {
+        font-size: 2.95cqw;
+      }
+      #belt {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.2vh;
+      }
+      #meters {
+        margin: 0;
+        width: 42%;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1cqw;
+        position: relative;
+        padding: 1.25cqw 1.65cqw;
+        border-radius: 1.5cqw;
+      }
+      #km {
+        font-size: 5cqw;
+      }
+      #km:after {
+        font-size: 2.3cqw;
+      }
+      #guard {
+        color: #61ffc5;
+        font-size: 2.8cqw;
+      }
+      #gap {
+        font-size: 2.68cqw;
+      }
+      #charge {
+        height: 1.7cqw;
+      }
+      #spells {
+        display: flex;
+        justify-content: space-between;
+        pointer-events: auto;
+        gap: 1.6cqw;
+        width: 55%;
+      }
+      #spells button {
+        flex: 1;
+        background: linear-gradient(142deg, #212543ef, #0d172dfa);
+        border: 1.6px solid var(--a);
+        border-radius: 3cqw;
+        height: 15.2cqw;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        font-size: 3cqw;
+        color: var(--a);
+        padding: 0.6cqw 0;
+        box-shadow: 0 0.65cqw #080f2099;
+      }
+      #spells svg {
+        width: 100%;
+        height: 5.7cqw;
+        fill: currentColor;
+      }
+      #spells span {
+        width: 100%;
+        line-height: 1.05;
+      }
+      #spells small {
+        color: #ffe268;
+        font: 900 2.65cqw Arial;
+      }
+      #spells button.wait {
+        color: #a0abc1;
+        border-color: #7b899f;
+      }
+      #spells button.wait svg {
+        opacity: 0.4;
+      }
+      #spells button.hot {
+        box-shadow:
+          inset 0 0 10px var(--a),
+          0 0 7px #101222;
+      }
+      #controls button {
+        width: 20cqw;
+        height: 16.7cqw;
+      }
+      #controls #boost {
+        width: 18cqw;
+        height: 18cqw;
+      }
+      #opponent {
+        position: absolute;
+        top: calc(max(2vh, env(safe-area-inset-top)) + 21cqw);
+        width: 81%;
+        left: 9.5%;
+        padding: 1.1cqw 2cqw 1.6cqw;
+        background: #171229ed;
+        border-top: 2px solid #ff614b;
+        transform: skew(-5deg);
+        font-size: 3.3cqw;
+      }
+      #bosslabel {
+        color: #ffb794;
+      }
+      #bosslife {
+        float: right;
+      }
+      #bar {
+        height: 1.6cqw;
+        margin-top: 1cqw;
+        background: #572336;
+      }
+      #bar i {
+        background: linear-gradient(90deg, #ff3655, #ffa844);
+        display: block;
+        height: 100%;
+        transition: width 0.15s;
+      }
+      #opponent:not([hidden]) + #hint {
+        top: calc(max(2vh, env(safe-area-inset-top)) + 32cqw);
+      }
+      #pop {
+        bottom: max(23.5vh, 40cqw);
+      }
+      #card .sub {
+        font-size: 3.1cqw;
+      }
+      #card h2 {
+        font-size: 7cqw;
+      }
+      #card .choice {
+        border: 1px solid #5f7491;
+        border-left: 1.35cqw solid var(--h);
+        padding: 2.2cqw 2.6cqw;
+      }
+      .choice.selected {
+        background: #283d34 !important;
+        border-color: #dfff48 !important;
+      }
+      .choice.selected:after {
+        content: "✓";
+        font-size: 4cqw;
+      }
+      #card .go {
+        font-size: 5.2cqw;
+        margin-top: 2vh;
+        padding: 1.38vh 0;
+      }
+      #confirm:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #card {
+        max-height: 94vh;
+        overflow: auto;
+        touch-action: pan-y;
+      }
+      #card * {
+        touch-action: pan-y;
+      }
+      #card .status {
+        display: flex;
+        justify-content: space-between;
+        padding: 1.4cqw;
+        background: #0c1428;
+        color: #8bfaed;
+        font-size: 3.1cqw;
+      }
+      #card p {
+        margin: 1.05vh 0;
+      }
+      #extra {
+        margin-top: 1.35vh;
+      }
+      @media (min-aspect-ratio: 1/1) {
+        #belt {
+          width: min(92vw, 165vh);
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+          bottom: 16cqw;
+          margin-bottom: 2vh;
+        }
+        #meters {
+          width: 42cqw;
+        }
+        #spells {
+          width: 50cqw;
+        }
+        #controls #drift {
+          margin-left: auto;
+        }
+        #controls button,
+        #controls #boost {
+          width: 16cqw;
+          height: 16cqw;
+        }
+        #pop {
+          bottom: 15%;
+        }
+        #hint b {
+          font-size: 3cqw;
+        }
+        #opponent:not([hidden]) + #hint {
+          top: 26%;
+          left: -37%;
+          width: 72%;
+        }
+        #opponent:not([hidden]) + #hint b {
+          font-size: 3.9cqw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="screen"></canvas>
+    <div id="wind"></div>
+    <div id="mask"></div>
+    <div id="base"></div>
+    <div id="ui">
+      <div id="tools">
+        <button id="sound" class="ico" aria-label="音乐开关">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M3 9H7L13 4V20L7 15H3ZM15 8Q20 12 15 16V13Q16 12 15 11ZM18 4Q27 12 18 20L17 18Q24 12 17 6Z"
+            />
+          </svg></button
+        ><button class="ico" id="pause" hidden aria-label="暂停">Ⅱ</button>
+      </div>
+      <section id="menu">
+        <div id="brand">DUST <b>//</b> DRIVE</div>
+        <div id="logo">
+          <h1>末日狂途</h1>
+          <div>破门远征</div>
+        </div>
+        <div id="startBox">
+          <div id="mission">
+            <button id="book">怪物图鉴</button
+            ><span>每章 9 km　/　3 座安全区</span>
+          </div>
+          <div id="pick">
+            <button id="prev" aria-label="上一地形">‹</button>
+            <div>
+              <div id="theme"></div>
+              <div id="song"></div>
+            </div>
+            <button id="next" aria-label="下一地形">›</button>
+          </div>
+          <button class="go" id="start">开始狂飙</button>
+          <div id="tips">
+            <button id="help">驾驶手册</button><span id="best"></span
+            ><button id="listen">♫ 试听配乐</button>
+          </div>
+        </div>
+      </section>
+      <section id="race" hidden>
+        <div id="stats">
+          <div id="clock"></div>
+          <div id="sector"><span id="road"></span><span id="rest"></span></div>
+          <div id="track"><div id="progress"></div></div>
+          <div id="row">
+            <span id="hp"></span><span id="box"></span><span id="people"></span
+            ><span id="level"></span>
+          </div>
+        </div>
+        <div id="opponent" hidden>
+          <span id="bosslabel"></span><span id="bosslife"></span>
+          <div id="bar"><i></i></div>
+        </div>
+        <div id="hint"><b id="advice"></b></div>
+        <div id="count"></div>
+        <div id="pop"><b id="text"></b></div>
+        <div id="bottom">
+          <div id="belt">
+            <div id="meters">
+              <b id="km"></b>
+              <div id="guard">自动盾</div>
+              <div id="charge"><div id="fuel"></div></div>
+              <div id="gap"></div>
+            </div>
+            <div id="spells">
+              <button id="cast0" style="--a: #d098ff" aria-label="雷链">
+                <svg viewBox="0 0 32 32">
+                  <path d="M15 1H26L18 13H27L7 31L13 18H5Z" /></svg
+                ><span>雷链</span><small>◆ 2</small>
+              </button>
+              <button id="cast1" style="--a: #66faff" aria-label="霜锁">
+                <svg viewBox="0 0 32 32">
+                  <path
+                    d="M15 1H17V8L22 5L23 7L17 11V14L21 12L22 6H24V11L30 8L31 10L25 14L30 16L29 18L22 15L18 17L22 19L29 17L30 20L25 21L31 24L29 26L23 23L24 29H21L20 22L17 20V31H14V20L10 22L9 29H6L7 24L2 27L1 24L7 21L2 19L3 17L10 19L14 17L10 15L3 17L2 15L7 13L1 10L2 8L8 11L7 5H10L11 12L15 14V11L9 7L10 5L15 8Z"
+                  /></svg
+                ><span>霜锁</span><small>◆ 3</small>
+              </button>
+              <button id="cast2" style="--a: #ffa550" aria-label="星陨">
+                <svg viewBox="0 0 32 32">
+                  <path
+                    d="M30 2L18 5L20 7L5 13L2 19L4 26L11 30L18 28L25 14L27 16Z M11 14L18 19L16 25L10 26L6 22L7 17Z"
+                    fill-rule="evenodd"
+                  /></svg
+                ><span>星陨</span><small>◆ 5</small>
+              </button>
+            </div>
+          </div>
+          <div id="controls">
+            <button id="left">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 2H12L2 12L12 22H19L9 12Z" /></svg
+              >左转
+            </button>
+            <button id="right">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 2H12L22 12L12 22H5L15 12Z" /></svg
+              >右转
+            </button>
+            <button id="drift">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M10 2L23 8L21 14L18 13L19 11L9 7L8 9L5 8ZM7 11Q-1 14 7 17T6 23H1Q9 21 4 18T4 10ZM17 14Q10 16 16 19T15 24H11Q17 22 13 20T13 13Z"
+                /></svg
+              >漂移
+            </button>
+            <button id="boost">
+              <svg viewBox="0 0 24 24">
+                <path d="M11 1H21L14 10H21L6 24L10 14H3Z" /></svg
+              >加速
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="gallery" hidden>
+        <div class="sub" id="creatureIndex"></div>
+        <h2 id="creature"></h2>
+        <button id="exitBook" class="ico">×</button>
+        <div id="lore">
+          <button id="earlier">‹</button><span id="behavior"></span
+          ><button id="later">›</button>
+        </div>
+      </section>
+      <section id="overlay" hidden><div id="card"></div></section>
+    </div>
+    <script>
+      /*BUNDLE*/
+    </script>
+  </body>
+</html>

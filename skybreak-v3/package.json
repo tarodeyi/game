@@ -1,0 +1,21 @@
+{
+  "name": "skybreak",
+  "version": "3.0.0",
+  "private": true,
+  "description": "SKYBREAK • Air Rivals",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node tests/verify.mjs && node tests/arcade.mjs",
+    "review": "node checks/review-shots.mjs"
+  },
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

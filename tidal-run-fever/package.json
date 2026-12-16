@@ -1,0 +1,20 @@
+{
+  "name": "tidal-run",
+  "version": "3.0.0",
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node checks/sim.mjs && node checks/rush.mjs && node checks/course.mjs",
+    "review": "node checks/review-shots.mjs && node checks/play.mjs"
+  }
+}

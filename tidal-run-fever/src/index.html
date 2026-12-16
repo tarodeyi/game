@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Tidal Run • Outrun the wave</title><style>/*STYLE*/</style></head>
+<body><canvas id="ocean"></canvas><canvas id="sparks"></canvas>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="shell" viewBox="0 0 48 46"><path d="M17 39C5 30-4 19 6 16Q5 8 15 9Q25 -3 33 9Q43 8 42 17Q54 22 31 39L34 42H14Z" fill="#ffbb16" stroke="#9f500d" stroke-width="2"/><path d="M20 33 10 15 23 31 22 7 27 30 37 13 30 34 42 23 30 37H18L6 21" fill="#fff38b"/></symbol>
+<symbol id="arrow" viewBox="0 0 30 30"><path d="M10 6 20 15 10 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="sound" viewBox="0 0 28 28"><path fill="currentColor" d="M2 10H7L14 4V24L7 18H2Z"/><path d="M17 9Q22 14 17 19M20 5Q29 14 20 23" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="wave" viewBox="0 0 42 35"><path d="M0 31Q6 31 11 19C17 0 36-1 40 14Q33 8 27 16C24 23 32 29 42 31Z" fill="#16cad9" stroke="#fff" stroke-width="2.6"/><path d="M7 30Q14 26 17 20L20 17Q17 26 24 30" fill="#fff"/></symbol>
+</defs></svg>
+<main>
+<nav><button id="mute" aria-label="Toggle sound"><svg><use href="#sound"/></svg></button><button id="help" aria-label="How to play">?</button><button id="atlas" aria-label="Course log"><svg viewBox="0 0 28 28"><path d="M3 6L10 3L18 6L25 3V22L18 25L10 22L3 25ZM10 3V22M18 6V25" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></svg></button><button id="pause" aria-label="Pause" hidden><i></i><i></i></button></nav>
+<section id="home">
+<div id="brand">
+<svg viewBox="0 0 380 103" role="img" aria-label="Tidal Run">
+<defs><linearGradient id="light" x2="0" y2="1"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="#9bfaff"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff988"/><stop offset=".55" stop-color="#ffd329"/><stop offset="1" stop-color="#ff8f14"/></linearGradient>
+<g id="letters" fill-rule="evenodd">
+<path fill="url(#light)" d="M17 14H70L69 30H53V76H33V30H17ZM74 14H94V76H74ZM100 14H125Q151 14 151 44Q151 76 124 76H100ZM119 29V61H123Q132 61 132 45Q132 29 123 29ZM162 14H188L206 76H185L183 65H166L164 76H145ZM169 51H180L174 28ZM209 14H228V60H248V76H209Z" />
+<path fill="url(#gold)" d="M254 14H279Q305 14 305 35Q305 47 294 52L307 76H285L275 55H273V76H254ZM273 28V42H278Q286 42 286 35Q286 28 278 28ZM310 14H328V53Q328 62 335 62Q342 62 342 53V14H360V53Q360 78 334 78Q310 78 310 53ZM366 14H384L401 44V14H419V76H402L384 45V76H366Z"/></g></defs>
+<g transform="translate(4 14) skewX(-12) scale(.88 .94)" stroke-linejoin="round"><use href="#letters" stroke="#03244b" stroke-width="13" transform="translate(0 7)"/><use href="#letters" stroke="#093669" stroke-width="11"/><use href="#letters"/></g></svg>
+<div class="sub"><i></i>OUTRUN THE WAVE<i></i></div></div>
+<div id="dock"><div class="boardpick"><button id="prev" aria-label="Previous board"><svg><use href="#arrow"/></svg></button><span id="board"></span><button id="next" aria-label="Next board"><svg><use href="#arrow"/></svg></button></div>
+<button id="start" class="go">RIDE THE TIDE <svg><use href="#arrow"/></svg></button>
+<div id="best"></div></div></section>
+<section id="play" hidden><div id="heat"><b id="heatValue">FEVER</b><i><span></span></i></div>
+<div id="top"><div id="timeBox"><small>SURVIVED</small><b id="timer">0.0s</b></div><div id="route"><strong id="place"></strong><div id="line"><i></i></div><span id="meters"></span></div><div id="progress"><div class="count"><svg><use href="#shell"/></svg><span id="shells"></span></div><div class="pips"></div></div></div>
+<div id="banner"></div><div id="gift"></div><div id="event"></div>
+<div id="threat"><svg><use href="#wave"/></svg><div><strong id="gap"></strong><div class="bar"><i></i></div></div></div>
+<button id="jump"><svg viewBox="0 0 42 36"><path fill="currentColor" d="M1 26 21 13 41 26V36L21 23 1 36ZM1 13 21 0 41 13V20L21 7 1 20Z"/></svg>JUMP</button>
+<div id="laneGuide" hidden></div><div id="hint"></div></section>
+</main>
+<div id="veil" hidden><article><div id="small"></div><h2 id="title"></h2><div id="copy"></div><button id="primary" class="go"></button><div id="links"><button id="secondary"></button><button id="tertiary"></button></div></article></div>
+<script>/*SCRIPT*/</script></body></html>

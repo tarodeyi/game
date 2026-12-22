@@ -1,0 +1,7300 @@
+[
+  {
+    "name": "阳光小镇",
+    "bpm": 96,
+    "len": 48,
+    "bar": 4,
+    "genre": "直拍摇摆",
+    "tip": "黄点抬腿，蓝点扇翅。前四次免扣心。",
+    "sky": "#62d1ff",
+    "key": 0,
+    "mel": [
+      0,
+      4,
+      7,
+      9,
+      7,
+      4,
+      2,
+      4
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 21,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 26,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 29,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 33,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 34,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 37,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 38,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "红灯街口",
+    "bpm": 100,
+    "len": 60,
+    "bar": 4,
+    "genre": "反拍放克",
+    "tip": "注意半拍后的蓝点。红灯时双手离开屏幕。",
+    "sky": "#ffba74",
+    "key": -3,
+    "mel": [
+      7,
+      3,
+      5,
+      0,
+      10,
+      7,
+      5,
+      3
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6.5,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 9,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 11,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 19,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 26.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 31,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 35,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 37,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 38.5,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 41,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 50.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 53,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 55,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "海风栈道",
+    "bpm": 108,
+    "len": 72,
+    "bar": 4,
+    "genre": "海岛切分",
+    "tip": "跟着前一只鸟晚一拍。遇到 ↑ 上滑跳栏。",
+    "sky": "#48e0ce",
+    "key": 5,
+    "mel": [
+      0,
+      7,
+      9,
+      12,
+      9,
+      7,
+      4,
+      9
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4.5,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12.5,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 19,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 25,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 26,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 31,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32.5,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 34,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 38,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 42,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44.5,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 46,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 49,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 50,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 57,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 58,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 59,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60.5,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 62,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 64,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 65,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 67,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "橘猫快跑",
+    "bpm": 120,
+    "len": 88,
+    "bar": 4,
+    "genre": "追逐摇滚",
+    "tip": "猫追上时连续踩准 4 次甩开它，失误会被扑倒。",
+    "sky": "#ff9591",
+    "key": -5,
+    "mel": [
+      0,
+      0,
+      3,
+      5,
+      7,
+      10,
+      7,
+      3
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 7,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 11,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 13,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 21,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 25,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 29,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 34,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 35,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 38,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 41,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 42,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 45,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 46,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 49,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 50,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 51,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 53,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 55,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 57,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 58,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 59,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 62,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 63,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 64,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 65,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 66,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 70,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 71,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 73,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 74,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 75,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 76,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 77,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 78,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 79,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 80,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 82,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "回声花园",
+    "bpm": 96,
+    "len": 72,
+    "bar": 4,
+    "genre": "记忆问答",
+    "tip": "先看领队示范 3 个动作，再按原顺序重复。问号只提示时机。",
+    "sky": "#b8a1ff",
+    "key": 2,
+    "mel": [
+      12,
+      9,
+      4,
+      7,
+      2,
+      4,
+      0,
+      7
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 12,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 13,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 14,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 20,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 21,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 22,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 28,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 29,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 30,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 36,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 37,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 38,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 44,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 45,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 46,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 52,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 53,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 54,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 60,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 61,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 62,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false,
+        "memory": true
+      },
+      {
+        "beat": 64,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 65,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 66,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 67,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "大鹅码头",
+    "bpm": 120,
+    "len": 96,
+    "bar": 4,
+    "genre": "重拍电音",
+    "tip": "↓ 下滑低头。大鹅插队时，判定缩紧到 ±130 毫秒。",
+    "sky": "#68bdff",
+    "key": -2,
+    "mel": [
+      0,
+      12,
+      3,
+      10,
+      7,
+      3,
+      5,
+      7
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 19,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 21,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 25.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 31,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 33,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 34,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 37,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 38,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 42,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 46,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 49,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 50,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 53,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 57,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 58,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 59,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 62,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 63,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 64,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 65.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 67,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 70,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 73,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 74,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 75,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 76,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 77,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 78,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 79,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 80,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 81.5,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 83,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 84,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 85,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 86,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 87,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 88,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 90,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "雨夜圆舞",
+    "bpm": 126,
+    "len": 108,
+    "bar": 3,
+    "genre": "三拍圆舞曲",
+    "tip": "听「强、弱、弱」。长条从进圈按到尾端，左滑行，右飞行。",
+    "sky": "#8496ed",
+    "key": 3,
+    "mel": [
+      0,
+      3,
+      7,
+      12,
+      10,
+      7,
+      5,
+      3,
+      0
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 3,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 9,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 11,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 21,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 25,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 26,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 29,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 33,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 35,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 38,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 41,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 42,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 45,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 50,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 51,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 55,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 57,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 63,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 65,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 66,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 69,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 70,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 71,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 74,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 75,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 76,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 77,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 78,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 80,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 81,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 83,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 84,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 86,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 87,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 88,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 89,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 90,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 92,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 93,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 95,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 96,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 97,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 98,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 99,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 101,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 102,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 104,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "霓虹擂台",
+    "bpm": 128,
+    "len": 128,
+    "bar": 4,
+    "genre": "DJ 大鹅对决",
+    "tip": "混合切分、长按和上下滑。金边音符拿到 12 次 GREAT 或 PERFECT，击败 DJ。",
+    "sky": "#bf82f9",
+    "key": 7,
+    "mel": [
+      12,
+      7,
+      0,
+      4,
+      9,
+      7,
+      14,
+      12
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8.5,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 11,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 13,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16.5,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 19,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "D",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 25,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 29,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 31,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 34,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 35,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 38,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 42,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 45,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 49,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 51,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 53,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 55,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 57,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 58,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 59,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 61,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 62,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 63,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 64.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 66,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 67,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 70,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 71,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 74,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 75,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 76,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 78,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 79,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 80,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 81,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 82,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 83,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 84.5,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 86,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 87,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 88,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 89,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 90,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 91,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 92,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 93,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 94,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 95,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 96,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": true
+      },
+      {
+        "beat": 98,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 99,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 100,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": true
+      },
+      {
+        "beat": 102,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 103,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 104,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 105,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 106,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 107,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 108,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 109,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 110,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 111,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 112.5,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 114,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 115,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 116,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 117,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 118,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 119,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 120,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 122,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      },
+      {
+        "beat": 123,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": true
+      }
+    ]
+  },
+  {
+    "name": "椰林踢踏",
+    "bpm": 110,
+    "len": 80,
+    "bar": 4,
+    "genre": "拉丁踢踏",
+    "tip": "← 左滑或按 Q 侧踢，注意下一拍的落脚。",
+    "sky": "#54dfd7",
+    "key": -1,
+    "mel": [
+      0,
+      4,
+      7,
+      9,
+      12,
+      7,
+      4,
+      2
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 9,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 19,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 26,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 31,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 34,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 35,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 37,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 38,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 42,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 46,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 49,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 50,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 57,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 59,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 61,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 62,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 64,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 66,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 67,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 70,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 71,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 73,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 75,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "旋转乐园",
+    "bpm": 114,
+    "len": 88,
+    "bar": 4,
+    "genre": "摇摆爵士",
+    "tip": "→ 右滑或按 E 旋转，留意摇摆反拍。",
+    "sky": "#ffd28e",
+    "key": 4,
+    "mel": [
+      0,
+      7,
+      4,
+      2,
+      9,
+      7,
+      14,
+      12
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4.5,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6.5,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 9,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 11,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 17,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 25,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 31,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 33,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 35,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 37.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 41,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 45.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 49,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 50,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52.5,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54.5,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 57,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 58,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 62,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 63,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 64,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 65,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 67,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 69.5,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 71,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72.5,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 74,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 76.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 78,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 79,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 80,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 81,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 83,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "星光广场",
+    "bpm": 118,
+    "len": 96,
+    "bar": 4,
+    "genre": "星光迪斯科",
+    "tip": "★ 双指同时点，或按空格开合跳。",
+    "sky": "#d48dff",
+    "key": -4,
+    "mel": [
+      0,
+      3,
+      7,
+      12,
+      15,
+      7,
+      10,
+      5
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 11,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 13,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 19,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 26,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 34,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 35,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 37,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 42,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 45,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 50,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 51,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 55,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 58,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 59,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 61,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 63,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 64,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 66,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 67,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 69,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 71,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 74,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 76,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 78,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 79,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 80,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 81,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 83,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 84,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 85,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 87,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 88,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 90,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "海浪接力",
+    "bpm": 120,
+    "len": 102,
+    "bar": 6,
+    "genre": "六拍海岛舞",
+    "tip": "每组六拍，听两次强拍。跟着前一只鸟侧踢或旋转。",
+    "sky": "#73d5ff",
+    "key": 2,
+    "mel": [
+      0,
+      4,
+      7,
+      12,
+      9,
+      7,
+      2,
+      4,
+      9,
+      14,
+      12,
+      7
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 6.5,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 13,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 19.5,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 21,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 25,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 34,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 37,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 42,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 46.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 49,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 51,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54.5,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 58,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 59,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 61,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 63,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 65,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 66,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 70.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 73,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 75,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 77,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 78,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 79,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 81,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 82.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 84,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 85,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 87,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 88.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 90,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 92,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 94.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "五拍花园",
+    "bpm": 124,
+    "len": 110,
+    "bar": 5,
+    "genre": "五拍探戈",
+    "tip": "三拍加两拍。← 侧踢，→ 旋转，★ 开合跳。",
+    "sky": "#e5a1ec",
+    "key": -3,
+    "mel": [
+      0,
+      3,
+      7,
+      5,
+      3,
+      0,
+      7,
+      10,
+      12,
+      7
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 13,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 17,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 21,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 25,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 29,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 31,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 33,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 35,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 38,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 42,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 45,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 49,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 50,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 55,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 58,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 61,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 63,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 65,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 67,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 69,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 70,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 74,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 75,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 76,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 78,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 80,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 82,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 83,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 84,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 85,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 87,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 89,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 90,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 92,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 93,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 95,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 97,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 99,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 100,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 101,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 103,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "云端滑翔",
+    "bpm": 130,
+    "len": 120,
+    "bar": 4,
+    "genre": "合成器流行",
+    "tip": "长条持续按住。松手后接侧踢、旋转或开合跳。",
+    "sky": "#a4c8ff",
+    "key": 1,
+    "mel": [
+      12,
+      4,
+      7,
+      2,
+      9,
+      16,
+      14,
+      7
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 7,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 19,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 26,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 31,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 34,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 38,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 41,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 46,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 50,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 51,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 55,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 58,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 59,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 62,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 64,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 66,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 67,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 70,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 71,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 74,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 76,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 78,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 79,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 80,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 82,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 83,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 84,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 86,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 87,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 88,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 90,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 91,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 92,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 94,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 95,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 96,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 97,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 99,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 100,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 102,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 104,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 105,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 107,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 108,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 110,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 111,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 112,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 114,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 115,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "极光大道",
+    "bpm": 134,
+    "len": 132,
+    "bar": 4,
+    "genre": "切分鼓舞",
+    "tip": "接力和同步交替出现，注意领队的脚步。",
+    "sky": "#5a89ea",
+    "key": -2,
+    "mel": [
+      0,
+      5,
+      7,
+      10,
+      12,
+      3,
+      5,
+      7
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4.5,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "B",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 7,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 9.5,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 11,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 17,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 19,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20.5,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "D",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 25,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 31,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 33,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 35,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 38,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 41,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44.5,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 46,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "B",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 49,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 51,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 54,
+        "action": "D",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 55,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 57.5,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 59,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60.5,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 62,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 63,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 64,
+        "action": "B",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 65,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 67,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 69,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 71,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72.5,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 74,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 75,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 76,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 77,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 79,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 80.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 82,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 83,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 84,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 85,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 87,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 88,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 90,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 91,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 92,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 93,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 95,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 96,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 98,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 99,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 100,
+        "action": "B",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 101,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 103,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 104,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 105,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 107,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 108,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 110,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 111,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 112.5,
+        "action": "R",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 114,
+        "action": "K",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 115,
+        "action": "U",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 116,
+        "action": "T",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 118,
+        "action": "B",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 119,
+        "action": "L",
+        "wave": true,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 120,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 121,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 123,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 124,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 126,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 127,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  },
+  {
+    "name": "万鸟盛典",
+    "bpm": 140,
+    "len": 144,
+    "bar": 4,
+    "genre": "电音狂欢",
+    "tip": "九种动作综合挑战。留意长按结束后的下一拍。",
+    "sky": "#ff92db",
+    "key": 3,
+    "mel": [
+      0,
+      7,
+      3,
+      12,
+      7,
+      10,
+      15,
+      12
+    ],
+    "seed": 31272,
+    "notes": [
+      {
+        "beat": 4.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 6,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 7,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 8,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 10,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 11,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 12,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 13,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 14,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 15,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 16,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 18,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 19,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 20.5,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 22,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 23,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 24,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 25,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 27,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 28,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 30,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 31,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 32,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 34,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 35,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 36,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 37,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 39,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 40,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 41.5,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 43,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 44,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 45,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 46,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 47,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 48,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 50,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 51,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 52,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 53,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 55,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 56,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 57,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 58,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 60,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 62,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 63,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 64,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 65,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 66.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 68,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 70,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 71,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 72,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 74,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 75,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 76,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 78,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 79,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 80,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 82,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 83,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 84,
+        "action": "S",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 86,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 87,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 88,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 89,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 90.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 92,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 93,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 94,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 95,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 96.5,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 98,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 99,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 100,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 102,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 103,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 104,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 105,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 107,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 108,
+        "action": "D",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 109.5,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 111,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 112.5,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 114,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 115,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 116,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 117,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 118.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 120,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 121.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 123,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 124,
+        "action": "F",
+        "wave": false,
+        "duration": 1.55,
+        "boss": false
+      },
+      {
+        "beat": 126,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 127,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 128,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 130,
+        "action": "R",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 131,
+        "action": "U",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 132,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 133,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 135,
+        "action": "B",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 136,
+        "action": "T",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 137.5,
+        "action": "L",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      },
+      {
+        "beat": 139,
+        "action": "K",
+        "wave": false,
+        "duration": 0,
+        "boss": false
+      }
+    ]
+  }
+]

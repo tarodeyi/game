@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- 踏歌行 · 笛箫篇
+若看到代码，请在文件菜单选择“另存为”，将 index.html 保存到电脑后用 Edge 或 Chrome 打开。
+单文件离线游戏，图片、字体和八首曲目均已内嵌。
+-->
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><title>踏歌行 · 笛箫篇</title>
+<style>{{CSS}}</style>
+<body><canvas id=scene></canvas><canvas id=actors></canvas><canvas id=fx></canvas>
+<section id=menu><div class=bar><div id=chapter>笛箫篇 · 问剑</div><div class=row><button id=mixer>调音</button><button class=circle id=sound aria-label="切换声音"></button><button class=circle id=help aria-label="玩法说明">?</button></div></div>
+<div id=title class=mid><h1>踏<span>歌</span>行<i class=seal>剑<br>谱</i></h1><div class=en>BLADE OF RHYTHM</div></div>
+<div id=jukebox><button id=backSong aria-label="上一曲">‹</button><button id=songname aria-label="打开曲库"></button><button id=nextSong aria-label="下一曲">›</button><button id=preview>▶ 试听</button></div><div class="bottom mid"><button class=red id=go>踏入江湖</button><button id=select>选关 · 竹林初试</button></div></section>
+<section id=hud hidden><div class=bar><div id=life></div><div><div id=name></div><div id=meter><div id=fill></div></div></div><div class=row><div id=score></div><button class=circle id=pause aria-label="暂停"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5V19M16 5V19"/></svg></button></div></div>
+<div id=tip class=mid></div><div id=combo class=mid></div><div id=msg class=mid></div>
+<div id=pads class="mid row"><button id=L style="--c:#75fdee">左斩<small>A</small></button><button id=G style="--c:#ffdd82">格挡<small>S</small></button><button id=R style="--c:#ff9479">右斩<small>D</small></button><button id=F style="--c:#94dfff">突刺<small>F</small></button><button id=H style="--c:#f8a5e6">横扫<small>H</small></button><button id=J style="--c:#a1dbff">跃起<small>J</small></button><button id=E style="--c:#debaff">闪避<small>K</small></button><button id=C style="--c:#ffbc77">蓄力<small>L</small></button></div></section>
+<div id=dialog class=overlay hidden><article id=card></article></div>
+<script>{{ENGINE}}</script>
+<script>{{GAME}}</script><!--{{OFL}}{{MIT}}--></body></html>

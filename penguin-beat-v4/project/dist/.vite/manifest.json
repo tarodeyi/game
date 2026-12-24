@@ -1,0 +1,19 @@
+{
+  "index.html": {
+    "file": "assets/index-C_9CE5uP.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "assets": [
+      "assets/lilita-one-latin-400-normal-87r-Z-Re.woff2"
+    ]
+  },
+  "src/lilita-one-latin-400-normal.woff2": {
+    "file": "assets/lilita-one-latin-400-normal-87r-Z-Re.woff2",
+    "src": "src/lilita-one-latin-400-normal.woff2"
+  },
+  "style.css": {
+    "file": "assets/index-BUo0DFtE.css",
+    "src": "style.css"
+  }
+}

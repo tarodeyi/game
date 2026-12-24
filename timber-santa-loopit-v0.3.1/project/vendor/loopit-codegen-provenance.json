@@ -1,0 +1,191 @@
+{
+  "package": "@seedleap/loopit-codegen",
+  "version": "2.0.0",
+  "source": "ecr-image-repacked",
+  "cluster": "loopit-ops",
+  "namespace": "carmack-sandbox-test",
+  "template": "carmack-test",
+  "image": "829115578968.dkr.ecr.us-east-1.amazonaws.com/carmark/agent@sha256:da653933f951204f862eeb0d876794ecbd5d8bb07173ba9e2fee361f9d078748",
+  "platformManifestDigest": "sha256:1e10f421901361fce1399fcf0177d76c9f56e7a6f7bd6a7806164b0b9bdc6724",
+  "layerDigest": "sha256:5b3f2ac83f188058e745ef086f9fbb2cae366f5fd3b9ebd5a403f55650fa95ad",
+  "imagePackagePath": "app/node_modules/.pnpm/@seedleap+loopit-codegen@2.0.0_@seedleap+loopit-runtime@0.6.5_@arms+rum-browser@0.1.9_@_8412c8129aa8f03aff9250a9397fc7f6/node_modules/@seedleap/loopit-codegen",
+  "note": "Repacked installed package files from verified image layer. Not the original registry tarball; no node_modules or credentials included.",
+  "archiveSha256": "3ccafa2c40707f4dd909235e16b0a700ec404e020d871a90f6b440bef06bfdb8",
+  "files": [
+    {
+      "path": "dist/chunk-54DUI662.mjs",
+      "sha256": "8c2f9b29020d820292ffdd466e16b853701a64d26273a82a8f36e1b8e02f5729",
+      "bytes": 7514
+    },
+    {
+      "path": "dist/chunk-54DUI662.mjs.map",
+      "sha256": "9daf92607dd477360dddd4d6f071bb3e5406da79520182c29c1952f4b5fb88bb",
+      "bytes": 18391
+    },
+    {
+      "path": "dist/chunk-KT6IDHXL.mjs",
+      "sha256": "67a134416604c7e1835281fc7ff4d78eb29000e4779e2e9c9eedc9f158e88dca",
+      "bytes": 12508
+    },
+    {
+      "path": "dist/chunk-KT6IDHXL.mjs.map",
+      "sha256": "afa39af881d1de3a5b677c2bd1f67394f03fa483b9c2fc034648db87dc8870b8",
+      "bytes": 31936
+    },
+    {
+      "path": "dist/chunk-LRRZBYJF.mjs",
+      "sha256": "6d6589ada184c30bbc3ef046513f1fcb82d205dab3b29dda91a5e253e02430e3",
+      "bytes": 28526
+    },
+    {
+      "path": "dist/chunk-LRRZBYJF.mjs.map",
+      "sha256": "08c147feb065f84e25d322aa062f0c899ffcf42c6c4eed9219ae5c13b09a2a4f",
+      "bytes": 52639
+    },
+    {
+      "path": "dist/cli.d.mts",
+      "sha256": "a59c47872b71f12589942892464e764c0db350c20b72228645615cc36e0a0725",
+      "bytes": 20
+    },
+    {
+      "path": "dist/cli.d.ts",
+      "sha256": "a59c47872b71f12589942892464e764c0db350c20b72228645615cc36e0a0725",
+      "bytes": 20
+    },
+    {
+      "path": "dist/cli.js",
+      "sha256": "004c0eafabbb2642608e0d4b12443904669d9b6a15f1ea91d07b69e71ae599d9",
+      "bytes": 22961
+    },
+    {
+      "path": "dist/cli.js.map",
+      "sha256": "3cfd9700dd13dc9f3cd9cee1acdab4d5d8851058dab74aeb6c301cb6c1fa926b",
+      "bytes": 52148
+    },
+    {
+      "path": "dist/cli.mjs",
+      "sha256": "2cfe3b4614d365b3073340f085529642ab6d41acd4967d4e6d09b0489538e971",
+      "bytes": 1144
+    },
+    {
+      "path": "dist/cli.mjs.map",
+      "sha256": "3d2bbb4d193d91fd9d59b41897dd5723e186882dbf42a31c53a4b829cadfdb67",
+      "bytes": 2007
+    },
+    {
+      "path": "dist/extractCapabilityUsage-CzPwQOFY.d.mts",
+      "sha256": "f866a9f5d979880df907ab70ab2a4c9a476c3e64e831c3aa6af80a2857313a61",
+      "bytes": 3217
+    },
+    {
+      "path": "dist/extractCapabilityUsage-CzPwQOFY.d.ts",
+      "sha256": "f866a9f5d979880df907ab70ab2a4c9a476c3e64e831c3aa6af80a2857313a61",
+      "bytes": 3217
+    },
+    {
+      "path": "dist/generate-hwcgXbNv.d.mts",
+      "sha256": "dd04b42ceb685963d21d076252e5ea749ee73374323cb08e4d97d94e7fde8b5e",
+      "bytes": 1917
+    },
+    {
+      "path": "dist/generate-hwcgXbNv.d.ts",
+      "sha256": "dd04b42ceb685963d21d076252e5ea749ee73374323cb08e4d97d94e7fde8b5e",
+      "bytes": 1917
+    },
+    {
+      "path": "dist/index.d.mts",
+      "sha256": "fb1688cc6b0c183b20374de8aca8d3150630932f140502de5ef5d7c309abafbf",
+      "bytes": 4378
+    },
+    {
+      "path": "dist/index.d.ts",
+      "sha256": "674ba9d6fa77da04e8c21f26c10bec34a6ad7ce15aed8e02d31d3627c6a445ab",
+      "bytes": 4376
+    },
+    {
+      "path": "dist/index.js",
+      "sha256": "1ba356fcc0f6e928701c771d67449850ad9071ee01dd1e7d5b7f7b60308bdf57",
+      "bytes": 53267
+    },
+    {
+      "path": "dist/index.js.map",
+      "sha256": "1951678331f784bf5360517d493933ce67ede54fd8018cd0a5e43863fda55b6d",
+      "bytes": 103814
+    },
+    {
+      "path": "dist/index.mjs",
+      "sha256": "7263a04671ff9387982fa94d5e8bd25e2e6c64178e242ebbf2cb1bcc5bd154ab",
+      "bytes": 612
+    },
+    {
+      "path": "dist/index.mjs.map",
+      "sha256": "cba81f7ad4d5b1b629bf43823f1082e73a10d0c3114c937515e7f8c1047629b3",
+      "bytes": 71
+    },
+    {
+      "path": "dist/scan/index.d.mts",
+      "sha256": "8474bdf180a503f5fbb1b48f2e3615820f93ae6d306ad7743352e7cca35ddb24",
+      "bytes": 5806
+    },
+    {
+      "path": "dist/scan/index.d.ts",
+      "sha256": "7c0f886acf7448b13cc70be034e7863375bc1760370bb7c05a4aa7ad59d00e35",
+      "bytes": 5805
+    },
+    {
+      "path": "dist/scan/index.js",
+      "sha256": "e90163fed81fe5f76a5e4975654764d98a085928abc21e8e0edb255bfd4ecada",
+      "bytes": 45056
+    },
+    {
+      "path": "dist/scan/index.js.map",
+      "sha256": "f38bd6b413fdc1769627dd6ccc13ce445ed25523f07c6496d2bb1ddd2e1a63e3",
+      "bytes": 85742
+    },
+    {
+      "path": "dist/scan/index.mjs",
+      "sha256": "3b931b48568875004241019a7d0aa2bf2130f8f52f65ee1ad12a95638d850ade",
+      "bytes": 347
+    },
+    {
+      "path": "dist/scan/index.mjs.map",
+      "sha256": "cba81f7ad4d5b1b629bf43823f1082e73a10d0c3114c937515e7f8c1047629b3",
+      "bytes": 71
+    },
+    {
+      "path": "dist/vite.d.mts",
+      "sha256": "91ec932a1169da0ea466d8d9f534ad2cd71e5bc115583d363e4294a58cbe6075",
+      "bytes": 2746
+    },
+    {
+      "path": "dist/vite.d.ts",
+      "sha256": "bb2807c4384b0ff3e60dd226f4a8d802e55c0dfb1a4c6de45fe0e72668ee798c",
+      "bytes": 2745
+    },
+    {
+      "path": "dist/vite.js",
+      "sha256": "868b3bb32a0d3a3ddf799e5d41bf5ef337bb2850c6434ca364fae93b5d86d7e1",
+      "bytes": 25191
+    },
+    {
+      "path": "dist/vite.js.map",
+      "sha256": "515635e210d5269689ee06f043fb1b6b3abb3e54f8652c180571e3a656571188",
+      "bytes": 58264
+    },
+    {
+      "path": "dist/vite.mjs",
+      "sha256": "83f25f5986e17a20edfd637545d8900ddca410c54c57513cfdd6fc02c5cd7fa0",
+      "bytes": 2870
+    },
+    {
+      "path": "dist/vite.mjs.map",
+      "sha256": "17d983eb215ed783b570a75d376e6bc92a6f0e35ed017f5ed895682f71465699",
+      "bytes": 8078
+    },
+    {
+      "path": "package.json",
+      "sha256": "a183694ccbc385a18303ec5a67d1754fc7bc8aa730380afcf94ce472ea43495f",
+      "bytes": 1866
+    }
+  ]
+}

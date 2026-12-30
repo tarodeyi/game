@@ -92,7 +92,7 @@ function celebrate(){
  scrolls.forEach((a,i)=>a.visible=i===(boss?4:theme))
  end.querySelector('h2').textContent='第 '+level+' 关  ·  '+(boss?'年兽已降伏':titles[theme])
  end.querySelector('p').textContent='用时 '+Math.ceil(elapsed)+' 秒　·　红包 +'+roundMoney
- again.textContent='下一关  ›';play(music)
+ again.textContent='下一关  ›';playMusic()
 }
 function salute(dt){
  dance+=dt;stageEffects(dance);let t=dance,step=Math.min(1,t/1.4),bow=Math.sin(pi*ease((t-.65)/.88)),jump=Math.sin(pi*ease((t-1.4)/.85))
@@ -106,8 +106,8 @@ function salute(dt){
  lettuce.visible=t<1.5
  prize.visible=t>1.75;prize.position.set(0,3.46+hero.body.position.y*1.38,2.99)
  prize.scale.set(.88*ease((t-1.75)/.52),.94*ease((t-1.75)/.41),1)
- if(!cheered&&t>1.93){cheered=true;burst(new V(0,5,-4));fire.currentTime=0;play(fire)}
- if(t>4.1)music.pause()
+ if(!cheered&&t>1.93){cheered=true;burst(new V(0,5,-4));playFire()}
+ if(t>4.1&&wantMusic)pauseMusic()
  let h=cam.aspect;cam.position.set(.89*(1-step),4.58,Math.max(12.45,8.45/h)-5+1.25*(1-step));cam.lookAt(0,3.91,-5);scene.fog.near=16;scene.fog.far=35
 }
 

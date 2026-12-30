@@ -1,6 +1,6 @@
 {
   "name": "lantern2027",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "醒狮追岁 · 竖屏第三人称 3D 追逐小游戏",
   "scripts": { "build": "node build-loopit.cjs" },

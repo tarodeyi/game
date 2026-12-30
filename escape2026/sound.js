@@ -2,26 +2,54 @@ let samples,suite,pressureBus,orbit,pressure=1,clockNext=0,clockHit=0
 let audio,track,buffer,foley,volume,current,disabled=false,muted=false
 const $=id=>document.getElementById(id)
 const cues={home:[0,8],clean:[8,32],stage1:[0,24,.93],stage2:[24,48,.69],stage3:[48,72,.66],count:[72,82,.75],win:[82,104,.57]}
-function decode(bytes){
-  return audio.decodeAudioData(Uint8Array.from(atob(bytes),c=>c.charCodeAt(0)).buffer)
+let pausedAudio=false,media,waiting=false
+const native=new Set()
+function playMedia(){
+ if(!media||pausedAudio||disabled)return
+ const m=media
+ m.play().then(()=>{if(media===m)waiting=false}).catch(()=>{if(media===m)waiting=true})
+}
+function fallback(name){
+ const [from,to,gain=.62]=cues[name]
+ const m=media=new Audio()
+ m.volume=gain
+ m.onloadedmetadata=()=>{m.currentTime=from}
+ m.ontimeupdate=()=>{if(m.currentTime>=to){if(name==='count')m.pause();else m.currentTime=from}}
+ m.onended=()=>{if(name!=='count'&&m===media){m.currentTime=from;playMedia()}}
+ m.src='data:audio/mpeg;base64,'+(['home','clean'].includes(name)?themeTrack:yearTrack)
+ playMedia()
+}
+async function decode(bytes){
+ const data=Uint8Array.from(atob(bytes),c=>c.charCodeAt(0)).buffer
+ return new Promise((resolve,reject)=>audio.decodeAudioData(data,resolve,reject))
 }
 export function unlock(){
-  if(!window.AudioContext)return
-  if(!audio){
-    audio=new AudioContext()
-    decode(themeTrack).then(b=>{buffer=b;if(!current||current==='clean'||current==='home')cue(current||'home',true)})
-    decode(yearTrack).then(b=>{suite=b;if(current&&current!=='clean'&&current!=='home')cue(current,true)})
-    pressureBus=audio.createGain();orbit=audio.createStereoPanner()
-    pressureBus.connect(orbit);orbit.connect(audio.destination)
-    decode(skillTrack).then(b=>{samples=b})
-    decode(impactTrack).then(b=>{foley=b})
-  }
-  if(audio.state==='suspended')audio.resume()
+ if(pausedAudio)return
+ if(waiting)playMedia()
+ const Context=window.AudioContext||window.webkitAudioContext
+ if(!audio&&Context){try{audio=new Context()}catch{}}
+ if(!audio){if(!current)cue('home');return}
+ if(audio.state!=='running')audio.resume().catch(()=>{})
+ if(pressureBus)return
+ pressureBus=audio.createGain()
+ orbit=audio.createStereoPanner?.()||audio.createGain()
+ pressureBus.connect(orbit);orbit.connect(audio.destination)
+ function load(bytes,names,set){
+  decode(bytes).then(set).catch(()=>names.forEach(n=>native.add(n))).finally(()=>{
+   if(names.includes(current||'home'))cue(current||'home',true)
+  })
+ }
+ load(themeTrack,['home','clean'],b=>buffer=b)
+ load(yearTrack,['stage1','stage2','stage3','count','win'],b=>suite=b)
+ decode(skillTrack).then(b=>samples=b).catch(()=>{})
+ decode(impactTrack).then(b=>foley=b).catch(()=>{})
 }
+for(const event of ['pointerdown','touchend','keydown','click'])document.addEventListener(event,unlock,true)
 export function cue(name,force=false){
   if(current===name&&!force)return
   current=name
-  if(!audio)return
+  if(media){media.pause();media=null;waiting=false}
+  if(!audio){if(cues[name]&&!disabled)fallback(name);return}
   if(!name.startsWith('stage'))pressureBus.gain.setTargetAtTime(0,audio.currentTime,.04)
   const now=audio.currentTime
   if(track){
@@ -30,9 +58,9 @@ export function cue(name,force=false){
     track.stop(now+.29);track=null
   }
   if(!cues[name]||disabled)return
-  const [from,to,gain=.46]=cues[name]
+  const [from,to,gain=.62]=cues[name]
   const clip=name==='home'||name==='clean'?buffer:suite
-  if(!clip)return
+  if(!clip){if(native.has(name))fallback(name);return}
   track=audio.createBufferSource();volume=audio.createGain()
   track.buffer=clip;track.loop=name!=='count';track.loopStart=from;track.loopEnd=to
   volume.gain.setValueAtTime(0,now);volume.gain.linearRampToValueAtTime(gain,now+.145)
@@ -47,7 +75,7 @@ export function tension(level,ratio){
   if(t+.04<clockNext&&Math.abs(ratio-pressure)<.055)return
   const fade=.14+.86*ratio
   pressureBus.gain.setTargetAtTime(fade,t,.065)
-  orbit.pan.setTargetAtTime(.78*Math.sin(t*1.82),t,.15)
+  orbit.pan?.setTargetAtTime(.78*Math.sin(t*1.82),t,.15)
   pressure=ratio
   if(t<clockNext)return
   clockHit++
@@ -81,9 +109,9 @@ export function frenzy(on){
   if(track&&current==='clean')track.playbackRate.setTargetAtTime(on?1.12:1,audio.currentTime,.15)
 }
 export function suspend(on){
-  if(!audio)return
-  if(on)audio.suspend()
-  else audio.resume()
+ pausedAudio=on
+ if(on){media?.pause();audio?.suspend().catch(()=>{})}
+ else{unlock();if(media?.paused)playMedia()}
 }
 export function tone(f,end,duration=.14,type='sine',level=.062){
   if(!audio||muted)return
@@ -140,5 +168,5 @@ function icons(){
 icons()
 $('music').onclick=()=>{unlock();disabled=!disabled;cue(current||'home',true);icons()}
 $('sound').onclick=()=>{unlock();muted=!muted;if(audio&&muted)pressureBus.gain.setTargetAtTime(0,audio.currentTime,.02);icons();tone(440,810)}
-document.addEventListener('pointerdown',unlock,{once:true})
+
 

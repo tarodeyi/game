@@ -15,6 +15,42 @@ let musicNode,
   audioFault = '',
   armed = false;
 
+const hitSamples = { armor: '__ARMOR__', basket: '__BASKET__', spark: '__SPARK__' };
+const hitBuffers = {};
+const activeHits = new Set();
+let musicDuck;
+
+function stopHits() {
+  for (const source of activeHits) source.stop();
+  activeHits.clear();
+  if (musicDuck) {
+    musicDuck.gain.cancelScheduledValues(ac.currentTime);
+    musicDuck.gain.setValueAtTime(1, ac.currentTime);
+  }
+}
+
+function playHit(kind, heavy = false) {
+  if (muted || paused || document.hidden || !armed) return;
+  const buffer = hitBuffers[kind];
+  if (!buffer) return beep(kind === 'armor' ? 362 : kind === 'basket' ? 650 : 850);
+  const now = ac.currentTime;
+  const source = ac.createBufferSource();
+  source.buffer = buffer;
+  // 连击逐渐升调，闪避后蓄力破甲的撞击更低沉。
+  source.playbackRate.value = (heavy ? 0.88 : 1) * (1 + 0.025 * cl(combo - 1, 0, 6));
+  const level = ac.createGain();
+  level.gain.value = kind === 'armor' ? 0.79 : kind === 'basket' ? 0.61 : 0.72;
+  source.connect(level).connect(ac.destination);
+  activeHits.add(source);
+  source.onended = () => activeHits.delete(source);
+  source.start(now);
+  // 只轻压背景音乐，保留其他音效和英文报时原有的音量。
+  const gain = musicDuck.gain;
+  gain.cancelScheduledValues(now);
+  gain.setTargetAtTime(0.74, now, 0.009);
+  gain.setTargetAtTime(1, now + 0.09, 0.055);
+}
+
 async function decodeTrack(data) {
   let bytes;
   if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(data);
@@ -33,7 +69,13 @@ function unlock() {
   if (armed) return;
   armed = true;
   bus = ac.createGain();
-  bus.connect(ac.destination);
+  musicDuck = ac.createGain();
+  bus.connect(musicDuck).connect(ac.destination);
+  for (const [kind, data] of Object.entries(hitSamples)) {
+    decodeTrack(data)
+      .then((buffer) => (hitBuffers[kind] = buffer))
+      .catch((e) => (audioFault = e.message));
+  }
   decodeTrack('__VOICE__')
     .then((b) => (voice = b))
     .catch((e) => (audioFault = e.message));
@@ -123,6 +165,7 @@ function sound() {
               ? 'race'
               : 'menu';
   if (section !== s) {
+    if (s === 'silent') stopHits();
     // 不打断倒计时后自然衔接的尾奏。
     if (s !== 'cheer' || section !== 'tick') stopScore(s === 'silent');
     else if (musicNode) {

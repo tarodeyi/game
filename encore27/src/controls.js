@@ -10,6 +10,7 @@ function state(m) {
   clear();
 }
 function reset(roll = true) {
+  stopHits();
   if (roll) newTheme();
   resetFete();
   gait = 0;
@@ -199,18 +200,19 @@ function resolve() {
           say('满血奖励！+4 ★');
         }
       } else say('烟花命中  ' + healShots + ' / 4', 0.53);
-      beep(583);
+      playHit('spark');
       return;
     }
     armor += charged ? 2 : 1;
     if (armor < armorNeed()) {
       say('击碎一层护甲！再投 ' + (armorNeed() - armor) + ' 次', 0.76);
-      beep(362);
+      playHit('armor', charged);
       return;
     }
     armor = 0;
     styles.push(i);
     hits++;
+    playHit('basket', charged);
     if (hits === 12) {
       threat = null;
       attackAt = elapsed + 1.55;
@@ -242,7 +244,6 @@ function resolve() {
       blockAttack();
     }
     combine(i);
-    beep(530 + hits * 27);
     if (
       elapsed < limit &&
       ((hits === 4 && chosen.length === 1) || (hits === 8 && chosen.length === 2))
@@ -250,7 +251,6 @@ function resolve() {
       cashOut = 0.8;
       threat = null;
       clear();
-      beep(655);
     }
   } else {
     ready = 0.12;

@@ -26,6 +26,9 @@ new Function(code);
 for (const name of ['harbor', 'aurora', 'clocktower']) {
   code = replaceOnce(code, '__' + name.toUpperCase() + '__', encode(name + '.mp3'));
 }
+for (const name of ['armor', 'basket', 'spark']) {
+  code = replaceOnce(code, '__' + name.toUpperCase() + '__', encode(name + '.wav'));
+}
 code = replaceOnce(code, '__VOICE__', encode('count.mp3'));
 code = replaceOnce(code, 'skies.png', 'data:image/png;base64,' + encode('skies.png'));
 const scripts = [read('vendor/three.r169.js'), code].map((text) => {

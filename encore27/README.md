@@ -21,6 +21,8 @@
 
 ## 操作
 
+命中护甲时会听到金属敲击声，烦恼入桶时会听到更厚实的落桶声。搭满桥后的烟花反击有独立的爆裂声。连续命中会稍微升调，右上角的音乐按钮可以同时静音音乐和音效。
+
 | 动作 | 键盘 | 触屏或鼠标 |
 | --- | --- | --- |
 | 横移 | A / D 或左右方向键 | 拖动左侧摇杆 |
@@ -59,7 +61,7 @@ node build.cjs
 | `src/challenge.js`、`src/controls.js` | 时长、天赋、攻击、输入和结局 |
 | `src/hud.js`、`src/panels.js` | 主菜单、战斗界面、选卡和结算 |
 | `src/audio.js`、`src/fireworks.js` | 分主题配乐、倒数报时与烟花节奏 |
-| `assets/` | 三张远景组成的图集、三首配乐和英文倒计时 |
+| `assets/` | 三张远景组成的图集、三首配乐、英文倒计时和三种命中音效 |
 | `vendor/` | Three.js r169 及其 MIT 许可证 |
 
 更换音乐时可在 `src/audio.js` 中调整每首曲子的 `midnight` 零点位置和 `gain` 音量。工程中包含 Three.js，许可见 [THREE-LICENSE.txt](vendor/THREE-LICENSE.txt)。

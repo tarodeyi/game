@@ -1,0 +1,9 @@
+请下载并解压《飞向2027·环球跨年夜》完整游戏包：
+https://raw.githubusercontent.com/tarodeyi/game/main/flight-festival-2027/FlightFestival-2027.zip
+
+若网络无法下载，请使用我上传的同名 ZIP 附件。解压后直接以根目录 index.html 作为静态网页入口，原样运行整个文件。不要将 ZIP 或 GitHub 页面作为网页入口，不要将源码作为文本截断读取。无需安装依赖、联网加载资源或重新构建。
+
+index.html 已内嵌全部19段 MP3（track0–5 六首主题曲、n1–10 英文倒数、cheer0–2 三档欢呼），并由游戏代码生成其他音效。独立音频备份在 src/assets/。请允许 JavaScript、WebGL 和用户首次交互后的 Web Audio 播放。无需等待外部音频，不要额外添加素材检查页或占位界面。
+
+请完整保留六个主题、3D美术、触屏和键鼠操作、40秒飞行、地标互动、蓄力撞破四道枷锁、烟花、欢呼、护照和重开。请勿重写或简化。若需要重新构建，在 src 目录使用 Node.js 20+，运行 npm install 和 npm run build，入口为 src/dist/index.html。
+

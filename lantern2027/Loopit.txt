@@ -1,0 +1,5 @@
+请从 GitHub 仓库 https://github.com/tarodeyi/game 的 main 分支导入 lantern2027 子目录，游戏名称为《醒狮追岁》。请将 lantern2027 设为项目根目录，仓库外层的 index.html 属于另一款游戏。
+
+使用 Node.js 18 或更高版本执行 node build-loopit.cjs，无需下载依赖。发布目录为 dist，入口为 dist/index.html。如果只支持单文件，请读取 lantern2027/index.html 的完整 HTML 内容，所有资源均已内嵌。
+
+请保留竖屏、第三人称跟随镜头、触屏和键鼠操作、四个场景、随机事件、醒狮皮肤、每五关年兽战、舞狮贺岁结算、鼓乐、鞭炮声和重新开始。使用 WebGL 2，以首次操作启用声音。保持本地单人玩法。

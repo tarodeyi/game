@@ -1,0 +1,255 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>醒狮追岁 · 2026赖着不走</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;margin:0}body{height:100dvh;display:grid;place-items:center;background:#170e23;color:#fff3c7;font:bold 15px "Microsoft YaHei",sans-serif}main{position:relative;width:min(100vw,65dvh);height:min(100dvh,190vw);overflow:hidden;background:#382047;container-type:inline-size}canvas{display:block}header,footer,#hint,#end,#stick{position:absolute;z-index:1}header{inset:0 0 auto;text-align:center;padding:3cqw 3cqw 7cqw;background:linear-gradient(#300e2af5,transparent);pointer-events:none}h1{font-size:6cqw;color:#ffe29a;text-shadow:0 3px #811927,0 0 8px #41152e}nav{display:flex;align-items:center;justify-content:space-between;margin-top:2cqw}b,button,#hint{background:#45152be8;border:1px solid #efb657;border-radius:24px;padding:1.6cqw 3cqw;font:inherit;color:inherit;font-size:3.6cqw}button{pointer-events:auto;cursor:pointer}#hint{left:50%;transform:translateX(-50%);bottom:17%;white-space:nowrap}footer{bottom:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:3cqw 5cqw 5cqw;background:linear-gradient(transparent,#260d27df);font-size:3.4cqw;line-height:1.8;pointer-events:none}#dash{width:21cqw;height:21cqw;border-radius:50%;background:radial-gradient(#ff6b31,#bb1221);border:4px double #ffdb7d;box-shadow:0 4px #710e20;font-size:5cqw}#stick{display:none;width:90px;height:90px;border-radius:50%;background:#45152b70;border:2px solid #fff7;pointer-events:none}i{position:absolute;left:23px;top:23px;width:40px;height:40px;background:#ffda82;border-radius:50%}#end{inset:28% 7% auto;background:#831a2def;border:4px double gold;border-radius:25px;text-align:center;padding:8cqw 2cqw;line-height:2.5}#end button{background:#ffe599;color:#7c1827;margin-top:4cqw}
+#shop{position:absolute;inset:18% 8% auto;z-index:6;background:#63132bf8;border:4px double #ffce67;border-radius:24px;padding:5cqw;text-align:center;line-height:2}#shop button{display:block;margin:2cqw auto;width:94%;padding:2.4cqw}button:disabled{opacity:.6}nav>*{padding:1.6cqw 2cqw;font-size:3.3cqw}#meter{display:inline-block;margin-bottom:1cqw;color:#ffdf79;font-size:3.4cqw}footer{padding-bottom:3cqw}#end{z-index:3}#hint{font-size:3.3cqw}
+{{style.css}}</style>
+<main><b hidden class=padArrow id=targetMark></b><canvas id=radar width=200 height=200 hidden></canvas><b hidden class=padArrow id=padLeft></b><b hidden class=padArrow id=padRight></b><header><h1>醒狮追岁 · 2026 赖着不走</h1><nav><b id=timer></b><b id=count></b><button id=closet>狮装</button><button id=mute>声 开</button><button id=restart>重试</button></nav></header>
+<b id=eventbar style="position:absolute;z-index:2;top:16%;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none" hidden></b><div id=hint style="pointer-events:none"></div><section id=shop hidden><h2>醒狮衣橱</h2><p id=wallet></p><div id=choices></div><button id=closeShop>返回游戏</button></section><footer><div><b id=meter></b><br>拖动移动 · 右侧滑动转镜头<br>WASD 移动 · Q/E 转向 · 空格扑击</div><button id=dash>扑击</button></footer><div id=stick><i></i></div><div hidden id=end><h2></h2><p></p><button id=home>回第一关</button> <button id=again>再来一局</button></div></main>
+<script src=three.js></script><script>
+const T=THREE,main=document.querySelector('main'),scene=new T.Scene(),cam=new T.PerspectiveCamera(54,1,.1,150),renderer=new T.WebGLRenderer({antialias:true}),V=T.Vector3,rand=Math.random,pi=Math.PI
+main.append(renderer.domElement);renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.5),2));scene.background=new T.Color(0x482345);scene.fog=new T.Fog(0x492343,49,86)
+function resize(){let w=main.clientWidth,h=main.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+onresize=resize;resize()
+scene.add(new T.HemisphereLight(0xfff7f2,0xf795a0,1.47));let sun=new T.DirectionalLight(0xffe2aa,2.05);sun.position.set(-8,17,8);scene.add(sun)
+const fill=new T.DirectionalLight(0x96dbff,.68);fill.position.set(5,5,-7);scene.add(fill)
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-18,right:18,top:21,bottom:-21,near:.5,far:50});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.023;sun.shadow.bias=-.00045;sun.shadow.intensity=.57
+const cube=new T.BoxGeometry(),sphere=new T.SphereGeometry(.5,14,10),cyl=new T.CylinderGeometry(.5,.5,1,24),mats={},red=0xde242d,gold=0xffb321,white=0xfff3cb,dark=0x311832,wood=0x83253a,teal=0x127d80
+function group(p,x=0,y=0,z=0){let a=new T.Group();p.add(a);a.position.set(x,y,z);return a}
+function mesh(p,geo,col,x,y,z,w,h,d){let m=new T.Mesh(geo,typeof col==='object'?col:mats[col]??=new T.MeshStandardMaterial({color:col,roughness:.66,metalness:col===gold?.25:.025}));m.receiveShadow=true;m.castShadow=!m.material.transparent&&geo!==plane;p.add(m);m.position.set(x,y,z);m.scale.set(w,h,d);return m}
+const box=(p,...a)=>mesh(p,cube,...a),ball=(p,...a)=>mesh(p,sphere,...a),disc=(p,...a)=>mesh(p,cyl,...a)
+function sign(p,s,x,y,z,w,h,bg,fg){let c=document.createElement('canvas');c.width=512;c.height=192;let a=c.getContext('2d');a.fillStyle=bg;a.beginPath();a.roundRect(3,3,506,186,48);a.fill();a.strokeStyle='#ffd378';a.lineWidth=9;a.stroke();a.font='900 142px Microsoft YaHei';a.textAlign='center';a.textBaseline='middle';a.fillStyle=fg;a.fillText(s,256,98,465);let tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;let q=mesh(p,new T.PlaneGeometry(),new T.MeshBasicMaterial({map:tex,transparent:true}),x,y,z,w,h,1);q.rotation.x=-.82;return q}
+function lamp(p,x,y,z){let l=group(p,x,y,z);ball(l,red,0,0,0,.86,.95,.86);disc(l,gold,0,0,0,.46,1.03,.46);disc(l,gold,0,-.68,0,.11,.42,.11);return l}
+const rim=new T.TorusGeometry(.5,.057,7,28)
+function hoop(p,c,x,y,z,size,pitch=0){let a=mesh(p,rim,c,x,y,z,size,size,size);a.rotation.x=pitch;return a}
+function badge(mark,ground,edge){
+ let c=document.createElement('canvas');c.width=c.height=384;let ctx=c.getContext('2d');ctx.translate(192,192)
+ function ring(r,w){ctx.beginPath();ctx.arc(0,0,r,0,2*pi);ctx.lineWidth=w;ctx.strokeStyle=edge;ctx.stroke()}
+ ctx.fillStyle=ground;ctx.beginPath();ctx.arc(0,0,185,0,pi*2);ctx.fill();ring(179,9);ring(143,5)
+ ctx.fillStyle=edge;for(let k=0;k<24;k++){ctx.rotate(pi/12);ctx.fillRect(-5,149,10,18)}
+ ctx.font='900 214px KaiTi,serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(mark,0,10)
+ let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;return new T.MeshBasicMaterial({map,transparent:true,depthWrite:false})
+}
+const seal=badge('福','#bb1825','#ffe489'),drumSeal=badge('春','#ffedbd','#bc241e'),coinSeal=badge('財','#ffcd55','#a94715')
+const plane=new T.PlaneGeometry()
+function stamp(p,m,x,y,z,w,pitch=-pi/2){let a=mesh(p,plane,m,x,y,z,w,w,1);a.rotation.x=pitch;return a}
+const shade=new T.MeshBasicMaterial({color:0x25102b,transparent:true,opacity:.28,depthWrite:false})
+
+function obstacleArt(a,t,i){
+ disc(a,shade,.13,.068,.18,1.97,.012,1.85)
+ if(t===0){
+ stamp(a,drumSeal,0,1.275,0,1.45)
+ for(let k=0;k<12;k++){let ang=k*pi/6;ball(a,gold,.78*Math.sin(ang),.96,.78*Math.cos(ang),.12,.13,.12)}
+ for(let d of [-1,1]){let b=group(a,d*.69,.73,0);b.rotation.z=-d*.38;box(b,0x9b1524,0,.33,0,.18,1.1,.2);ball(b,0xffb727,0,.89,0,.28,.28,.28);ball(b,red,0,1.04,0,.34,.32,.34)}
+ }else if(t===1){
+ box(a,0x173550,0,1.29,0,1.73,.15,1.73)
+ for(let d of [-1,1])for(let e of [-1,1])disc(a,gold,d*.67,.82,e*.67,.12,1.27,.12)
+ stamp(a,seal,0,.74,.744,.89,0)
+ for(let k=0;k<3;k++)box(a,k===2?gold:0x155f69,0,2.04+k*.14,0,1.62-k*.46,.17,1.62-k*.46)
+ ball(a,gold,0,2.48,0,.26,.32,.26)
+ }else if(t===2){
+ disc(a,red,0,2.03,0,1.15,.16,1.15);mesh(a,cone,red,0,2.3,0,.99,.61,.99);ball(a,white,0,2.62,0,.3,.3,.3)
+ for(let d of [-1,1]){box(a,wood,d*.84,.99,0,.1,.87,.11).rotation.z=-d*.94;ball(a,0xf58483,d*.34,1.49,.46,.18,.12,.12)}
+ box(a,teal,.3,.87,.77,.27,.72,.11).rotation.z=.2
+ }else{
+ stamp(a,coinSeal,0,1.325,0,1.54)
+ for(let d of [-1,1]){let b=ball(a,gold,d*.64,1.53,0,.52,.89,1.04);b.rotation.z=-d*.67}
+ ball(a,0xffad0c,0,1.49,0,1.42,.55,1.05);ball(a,0xffde53,0,1.73,0,.95,.61,.8)
+ }
+ a.rotation.y=(i%2?1:-1)*.16
+}
+{{lion.js}}
+{{view.js}}
+{{town.js}}const blocks=[],pads=[],ice=[],bits=[],worlds=[],props=[],particles=[]
+const titles=['新春庙会','烟花江畔','雪夜古镇','财神金殿']
+const cone=new T.ConeGeometry(.5,1,10)
+function buildWorld(t){
+ const w=group(scene);worlds.push(w);w.visible=false
+ makeTown(t)
+let list=[];props.push(list)
+ for(let i=0;i<8;i++){let a=group(w);list.push(a)
+ disc(a,wood,0,.16,0,1.6,.34,1.6)
+ if(t===0){disc(a,red,0,.65,0,1.53,.93,1.53);for(let y of [.32,1.1])disc(a,gold,0,y,0,1.61,.12,1.61);disc(a,white,0,1.19,0,1.44,.07,1.44);disc(a,red,0,1.24,0,.46,.04,.46)}
+ if(t===1){box(a,teal,0,.7,0,1.45,1.1,1.45);for(let x of [-.54,.54])box(a,gold,x,.7,0,.12,1.18,1.49);lamp(a,0,1.6,0)}
+ if(t===2){ball(a,white,0,.7,0,1.75,1.48,1.75);ball(a,white,0,1.53,0,1.17,1.12,1.17);disc(a,red,0,1.15,0,1.17,.22,1.17);for(let d of [-1,1])ball(a,dark,d*.19,1.68,.51,.15,.16,.15);ball(a,0xff7214,0,1.5,.6,.24,.24,.35)}
+ if(t===3){for(let j=0;j<5;j++)disc(a,j%2?0xe68c12:gold,0,.37+j*.2,0,1.57,.2,1.57);box(a,wood,0,1.29,0,.58,.04,.58)}
+ }
+}
+for(let i=0;i<4;i++)buildWorld(i)
+const paths=[
+ [[-2.6,-3],[2.6,-3],[-2.6,3],[2.6,3]],
+ [[-3,-3],[-1.5,-3],[0,-3],[0,2],[1.5,2],[3,2]],
+ [[-2,-4],[-2,-2.5],[-2,-1],[2,1],[2,2.5],[2,4]],
+ [[0,0],[1.5,0],[-1.5,0],[0,1.5],[0,-1.5],[-3.5,4],[3.5,-4]],
+ [[-3,-3.6],[3,-3.6],[-1.6,0],[1.6,0],[-3,3.6],[3,3.6]],
+ [[-3,2],[-1.5,2],[0,2],[1.5,2],[3,2],[-2,-2.6],[2,-2.6]],
+ [[-3,-4],[-1.5,-2],[0,0],[1.5,2],[3,4],[3,-4],[-3,4]],
+ [[-3,0],[3,0],[-2,-4],[2,4]]
+]
+let theme=0,route=0,mirror=1,boss=false,giant=0,combo=0,chain=0
+function setWorld(){
+ boss=level%5===0;giant=combo=chain=0
+ worlds.forEach((w,i)=>w.visible=i===theme);blocks.length=0
+ sun.color.setHex([0xffe2aa,0xa5caff,0xc3dbff,0xffca6a][theme])
+ scene.background=backdrops[theme];scene.fog.color.setHex([0xf69770,0x755593,0x81b0ce,0xff904a][theme])
+ props[theme].forEach((a,i)=>{let xy=paths[boss?7:route][i];a.visible=!!xy;if(xy){a.position.set(xy[0]*mirror*2.14,0,xy[1]*2.29);blocks.push(a.position)}})
+ pads.forEach((a,i)=>{let d=i?1:-1;a.position.set(d*8.86,.06,boss?d*6:0)})
+}
+
+for(let x of [-4,4]){let a=group(scene,x,.06,0);disc(a,gold,0,0,0,1.6,.08,1.6);disc(a,red,0,.05,0,1.4,.06,1.4);for(let j=-1;j<=1;j++){let q=group(a,j*.28,.45,0);q.rotation.z=-j*.32;disc(q,red,0,0,0,.25,.72,.25);disc(q,gold,0,.28,0,.26,.1,.26)}pads.push(a)}
+const shadowMat=shade
+function actor(lion,fake=false){let a=group(scene),b=a.body=group(a);ao(a,0,-.05,2.84,2.4);let col=lion?red:0x6d3bb3
+ball(b,col,0,.79,0,1.46,1.35,1.27);a.feet=[]
+for(let d of [-1,1]){a.feet.push(ball(b,lion?gold:dark,d*.39,.22,0,.49,.42,.64));ball(b,gold,d*.62,1.24,-.12,.48,.49,.28);ball(b,white,d*.35,1.14,.39,.71,.71,.46);ball(b,dark,d*.35,1.14,.61,.39,.45,.18);ball(b,white,d*.31,1.24,.7,.13,.13,.09);ball(b,lion?gold:dark,d*.36,1.47,.39,.75,.19,.28).rotation.z=d*.28}
+ball(b,white,0,.69,.54,1.12,.41,.52);ball(b,dark,0,.83,.78,.34,.21,.16)
+if(lion){ball(b,gold,0,1.58,0,.4,.55,.4);for(let i=0;i<7;i++)ball(b,white,.63*Math.cos(i*pi/6),.86+.69*Math.sin(i*pi/6),-.32,.42,.41,.38);ball(b,red,0,.6,-.68,1,.85,1.2);ball(b,gold,0,.69,-1.14,.46,.42,.44)}
+else sign(a,fake?'2029':'2026',0,2.1,0,2.08,.81,'#492369','#fff4a6')
+return a}
+const decoy=actor(false,true),hero=actor(true),foe=actor(false),P=hero.position,F=foe.position,dir=new V(),rush=new V(),keys=new Set()
+for(let i=0;i<3;i++){let a=disc(scene,0x6ed8ed,0,.05,0,2,.035,2);a.visible=false;ice.push(a)}
+for(let i=0;i<80;i++){let a=box(scene,[gold,red,white,teal][i%4],0,0,0,.12,.22,.07);a.visible=false;bits.push(a)}
+function burst(pos){for(let a of bits){a.visible=true;a.position.copy(pos);a.v=new V(rand()*10-5,3+rand()*8,rand()*10-5)}}
+let state,score,left,cd,run,stun,slow,turn,drop,notice,touch,origin,clock=0,audio
+
+const music=new Audio('drums.wav'),fire=new Audio('pop.wav')
+music.loop=true;music.volume=.36;fire.volume=.92
+let muted=false,level=1,rule=0,elapsed=0,nextEvent=0,active=-1,remain=0,previous=-1
+const names=['花灯街','冰糖巷','爆竹坊','双影街','飞狮台'],rules=['抓住 2026 五次','冰面更多，扑击能穿过','鞭炮四秒刷新，眩晕更久','开场就有假冒 2029','扑击更快，对手也加速']
+
+const gifts=Array.from({length:3},()=>{let a=group(scene);box(a,red,0,.48,0,.76,.95,.28);box(a,gold,0,.68,0,.8,.12,.31);ball(a,gold,0,.55,.17,.3,.3,.08);a.visible=false;return a})
+function play(a){if(!muted&&!document.hidden)a.play().catch(()=>{})}
+function quiet(){music.pause();fire.pause();fire.currentTime=0}
+mute.onclick=()=>{muted=!muted;mute.textContent=muted?'声 关':'声 开';if(muted)quiet();else if(state===1&&!paused)play(music)}
+{{show.js}}function sound(f){if(muted||!audio)return;let o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime;o.connect(v);v.connect(audio.destination);o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*.28,t+.19);v.gain.value=.15;v.gain.exponentialRampToValueAtTime(.001,t+.21);o.start();o.stop(t+.22)}
+function clearInput(){keys.clear();touch=null;turnPointer=null;stick.style.display='none';dir.set(0,0,0)}
+function say(s,n=1.5){hint.innerText=s;notice=n}
+let bag=[];let save={money:0,owned:[0],skin:0},paused=false
+try{Object.assign(save,JSON.parse(localStorage.getItem('lion-v3')||'{}'))}catch{}
+function persist(){try{localStorage.setItem('lion-v3',JSON.stringify(save))}catch{}}
+const skins=['朱红狮','金狮','玉狮','黑金狮'],cost=[0,5,9,15],fur=[red,0xffb000,0x00ad8e,0x211b37],mane=[white,0xffef77,0xb3ffdf,0xffb523]
+lionArt(hero);pads.forEach(makeFirecracker);makeStage();props.forEach((arr,t)=>arr.forEach((a,i)=>obstacleArt(a,t,i)));
+function dress(){
+ let id=giant>0?1:save.skin
+ hero.silk.color.setHex([0xf41c29,0xffb105,0x0ea687,0x272039][id])
+ hero.wool.color.setHex([0xfff3dd,0xffe6ad,0xe5fff2,0xffd274][id])
+ hero.scale.setScalar(giant>0?1.67:1)
+}
+function earn(n){roundMoney+=n;save.money+=n;persist()}
+function wardrobe(){
+ paused=true;clearInput();quiet();shop.hidden=false;choices.replaceChildren();wallet.textContent='红包 '+save.money+' · '+skins[save.skin]
+ skins.forEach((name,i)=>{let b=document.createElement('button');let own=save.owned.includes(i);b.textContent=name+'　'+(i===save.skin?'已穿戴':own?'穿戴':cost[i]+' 红包兑换');b.style.borderLeft='14px solid #'+fur[i].toString(16).padStart(6,'0');b.disabled=!own&&save.money<cost[i];b.onclick=()=>{if(!own){if(save.money<cost[i])return;save.money-=cost[i];save.owned.push(i)}save.skin=i;persist();dress();wardrobe()};choices.append(b)})
+}
+closet.onclick=wardrobe
+closeShop.onclick=()=>{paused=false;shop.hidden=true;if(state===1)play(music)}
+function catchCombo(){
+ combo=chain>0?combo+1:1;chain=9
+ if(combo>=3){combo=0;giant=7;slow=0;dress();say('金狮觉醒！撞碎路障，免疫冰面',2.6)}
+}
+const beast=group(scene),snout=group(beast)
+disc(beast,shadowMat,0,.08,0,2.9,.02,2.4)
+ball(snout,0x552047,0,1.25,0,2.75,2.4,2.25)
+for(let d of [-1,1]){
+ for(let j=0;j<5;j++)ball(snout,j%2?red:0xef5721,d*(1.18-.12*j),.72+.36*j,-.15,.9,.9,.92)
+ mesh(snout,cone,gold,d*.94,2.54,-.04,.8,1.75,.8).rotation.z=-d*.49
+ ball(snout,gold,d*.52,1.83,.81,.84,.77,.5);ball(snout,dark,d*.5,1.84,1.04,.25,.58,.18)
+ box(snout,red,d*.52,2.19,.87,1.14,.25,.33).rotation.z=d*.38
+ mesh(snout,cone,white,d*.53,.73,1.07,.29,.76,.3).rotation.z=pi
+ ball(snout,wood,d*.84,.42,.35,.89,.83,1.1)
+}
+ball(snout,red,0,1.23,1.06,1.57,.85,.76);ball(snout,dark,0,1.42,1.4,.78,.42,.26)
+const aim=group(scene),warning=box(aim,new T.MeshBasicMaterial({color:0xff4620,transparent:true,opacity:.55}),0,.11,4,1.65,.04,8)
+const flames=Array.from({length:14},(_,i)=>ball(aim,i%2?gold:0xff4823,0,.58,i*.49+.7,.9,1,.95))
+let phase=0,attack=0,inv=0,fireMode=false,heading=new V(),hitLock=0
+function initFight(){
+ F.set(-4.13,0,route===0?-1.45:-12.16);foe.scale.setScalar(1.16);decoy.scale.setScalar(1.16);foe.visible=!boss;beast.visible=boss;aim.visible=false;phase=attack=inv=hitLock=0;fireMode=false
+ if(boss){left=60;F.set(-5.2,0,-3.5);beast.rotation.y=0;snout.rotation.z=0;beast.position.copy(F);decoy.visible=false;attack=1.6}
+ dress()
+}
+function fight(dt){
+ inv-=dt;hitLock-=dt;aim.visible=false
+ if(stun>0){phase=0;attack=1;snout.rotation.z=Math.sin(clock*24)*.14;return}
+ snout.rotation.z=0;attack-=dt
+ if(!phase){
+ heading.subVectors(P,F).normalize();beast.rotation.y=Math.atan2(heading.x,heading.z);F.addScaledVector(heading,dt*1.55)
+ if(attack<=0){phase=1;attack=1.15;fireMode=!fireMode;say(fireMode?'喷火！躲开橙色区域':'冲撞！横向闪避',1.1)}
+ }else{
+ aim.position.copy(F);aim.rotation.y=Math.atan2(heading.x,heading.z);aim.visible=true
+ warning.visible=phase===1;warning.material.opacity=.4+.23*Math.sin(clock*18)
+ flames.forEach((a,i)=>{a.visible=phase===2&&fireMode;a.scale.y=.8+.62*Math.abs(Math.sin(clock*17+i));a.position.x=.22*Math.sin(clock*20+i)})
+ if(phase===1&&attack<=0){phase=2;attack=fireMode?1.35:.69;sound(135)}
+ if(phase===2){
+ if(!fireMode)F.addScaledVector(heading,dt*12)
+ let delta=P.clone().sub(F),along=delta.dot(heading),side=Math.abs(delta.x*heading.z-delta.z*heading.x)
+ if(inv<=0&&giant<=0&&(fireMode?along>=0&&along<7.7&&side<1.08:delta.length()<1.7)){left-=3;slow=.7;inv=1.6;sound(99);say('被年兽击中，扣 3 秒')}
+ if(attack<=0){phase=0;attack=1.5;aim.visible=false}
+ }
+ }
+ F.x=T.MathUtils.clamp(F.x,-10.21,10.21);F.z=T.MathUtils.clamp(F.z,-17.77,17.77);beast.position.copy(F)
+}
+function worldTick(dt){
+ if(chain>0&&(chain-=dt)<=0)combo=0
+ if(giant>0&&(giant-=dt)<=0)dress()
+ if(boss)fight(dt)
+}
+function decorate(dt){hero.tail.rotation.y=.22*Math.sin(clock*8);hero.crown.rotation.z=.055*Math.sin(clock*6);hero.crown.rotation.x=-.08+.07*Math.cos(clock*5);
+ for(let {a,t,i} of particles)if(t===theme){if(t===2){a.position.y-=dt*1.6;if(a.position.y<0)a.position.y=7;a.position.x+=Math.sin(clock+i)*dt*.25}else{let f=(clock*.53+i*.35)%1;a.scale.setScalar(.08+f*1.4);a.visible=f<.84;a.rotation.z=clock*.24}}
+ meter.textContent=giant>0?'金狮 '+Math.ceil(giant)+' 秒':boss?(stun>0?'扑击！ '+stun.toFixed(1)+' 秒':'踩鞭炮 → 扑年兽'):'喜气 '+('●'.repeat(combo)+'○'.repeat(3-combo))+(combo?' '+Math.ceil(chain)+'秒':'')
+ closet.textContent='狮装 '+save.money
+}
+
+
+function reset(){resetView();dance=-1;podium.visible=false;main.classList.remove("win");hero.crown.position.y=1.96;hero.beard.rotation.x=0;clearExtras();wonTime=roundMoney=lens=0;evtPool=[];
+quiet();music.currentTime=0;elapsed=0;nextEvent=4+rand()*2;active=previous=-1;remain=0;eventbar.hidden=true;gifts.forEach(a=>a.visible=false)
+setWorld()
+document.querySelector('h1').textContent='第 '+level+' 关 · '+titles[theme]+(boss?' · 年兽来袭':'')
+clearInput();decoy.visible=false;state=score=cd=run=stun=slow=turn=0;drop=3;left=45;P.set(0,0,9.2);F.set(0,0,-2);hero.body.rotation.y=.42;foe.body.rotation.y=0;end.hidden=true;for(let a of [...ice,...bits])a.visible=false;for(let a of pads){a.cd=0;a.visible=true}if(rule===3){decoy.visible=true;decoy.position.set(3,0,-5);bound(decoy.position)}initFight();say(boss?'踩鞭炮震晕年兽，再靠近反击五次':level===1?'向前跑，抓住 2026 五次':rules[rule],99)}
+restart.onclick=reset;home.onclick=()=>{level=1;rule=theme=route=0;bag=[];mirror=1;reset()}
+again.onclick=()=>{if(score===5){level++;theme=(theme+1)%4;if(level%5!==0){if(!bag.length){bag=[1,2,3,4,5,6];for(let j=5;j>0;j--){let k=Math.floor(rand()*(j+1));[bag[j],bag[k]]=[bag[k],bag[j]]}if(bag[5]===route)bag.reverse()}route=bag.pop()}mirror=rand()<.5?-1:1;let old=rule;do rule=1+Math.floor(rand()*4);while(rule===old)}reset()};reset()
+function start(){if(state===0){state=1;say(boss?'踩鞭炮后扑向年兽！':'踩鞭炮可震晕 2026',2.1);audio??=new AudioContext();audio.resume();play(music)}}
+function leap(){if(paused||state===2||cd>0)return;start();rush.subVectors(F,P).normalize();cd=active===1?.72:rule===4?1.85:3.2;run=.24;sound(320)}
+dash.onpointerdown=e=>{e.preventDefault();leap()}
+onkeydown=e=>{if(paused){if(e.key==="Escape")closeShop.click();return}let k=e.key.toLowerCase();if(k==='enter'&&state===2){e.preventDefault();return again.click()}if(k==='r')return reset();if(k===' '&&!e.repeat)return leap();if(k==='q'||k==='e'){keys.add(k);return}if(['a','s','d','w','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){start();keys.add(k)}}
+onkeyup=e=>keys.delete(e.key.toLowerCase());onblur=clearInput
+const canvas=renderer.domElement
+canvas.onpointerdown=e=>{if(paused||state===2)return;let rect=canvas.getBoundingClientRect()
+if(e.button===2||e.clientX-rect.left>rect.width*.67||touch!=null){
+ turnPointer=e.pointerId;canvas.setPointerCapture(turnPointer);dragX=e.clientX;dragY=e.clientY;return
+}
+start();touch=e.pointerId;canvas.setPointerCapture(touch);let b=canvas.getBoundingClientRect();origin=[e.clientX,e.clientY];Object.assign(stick.style,{display:'block',left:e.clientX-b.left-45+'px',top:e.clientY-b.top-45+'px'});stick.firstChild.style.transform='none'}
+canvas.onpointermove=e=>{if(e.pointerId===turnPointer){
+ yaw-=(e.clientX-dragX)*.009;pitchOffset=T.MathUtils.clamp(pitchOffset+(e.clientY-dragY)*.024,-1.66,2.15)
+ dragX=e.clientX;dragY=e.clientY;manual=3;return}
+ if(e.pointerId!==touch)return;dir.set(e.clientX-origin[0],0,e.clientY-origin[1]).divideScalar(36).clampLength(0,1);stick.firstChild.style.transform='translate('+dir.x*30+'px,'+dir.z*30+'px)'}
+canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(e.pointerId===turnPointer)turnPointer=null;if(e.pointerId===touch){touch=null;dir.set(0,0,0);stick.style.display="none"}}
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.onwheel=e=>{e.preventDefault();zoom=T.MathUtils.clamp(zoom+e.deltaY*.001,.84,1.5)}
+function bound(v){v.x=T.MathUtils.clamp(v.x,-10.4,10.4);v.z=T.MathUtils.clamp(v.z,-17.91,17.91);for(let b of blocks){let obj=props[theme][blocks.indexOf(b)];if(!obj.visible)continue;let d=v.clone().sub(b);if(v===P&&(giant>0||active===7&&run>0)&&d.length()<1.83){obj.visible=false;burst(b);sound(185);continue}if(d.length()<1.47){if(d.lengthSq()<.00001)d.set(1,0,0);v.copy(b).addScaledVector(d.normalize(),1.47)}}}
+const vel=new V()
+function update(dt){elapsed+=dt;worldTick(dt);eventTick(dt);if(!wonTime)left-=dt;cd-=dt;stun-=dt;slow-=dt;turn-=dt;drop-=dt;notice-=dt
+let has=(a,b)=>+(keys.has(a)||keys.has(b)),move=keys.size?new V(has('d','arrowright')-has('a','arrowleft'),0,has('s','arrowdown')-has('w','arrowup')).normalize():dir
+let v=run>0?rush:mapControls(move);if(!boss&&run<=0&&manual===0&&move.z<-.84&&Math.abs(angleDelta(faceGoal(),yaw))>1.35)v.multiplyScalar(.28);P.addScaledVector(v,dt*(run>0?26:giant>0?11.6:slow>0?3.45:active===3?10.65:8.96));run-=dt;bound(P)
+if(v.lengthSq()){let r=Math.atan2(v.x,v.z)-hero.body.rotation.y;hero.body.rotation.y+=Math.atan2(Math.sin(r),Math.cos(r))*Math.min(1,dt*19)}
+if(!boss){if(turn<=0){let best=-Infinity;for(let i=0;i<16;i++){let a=i*pi/8,u=new V(Math.cos(a),0,Math.sin(a)),q=F.clone().addScaledVector(u,2.25);bound(q);let value=q.distanceTo(P)+q.distanceTo(F)*1.8-.36*q.length()+rand()*1.25;if(value>best){best=value;vel.copy(u)}}turn=.42+rand()*.45}
+if(lure.visible)vel.subVectors(lure.position,F).normalize();if(stun<=0){F.addScaledVector(vel,dt*(3.6+score*.55+Math.min(.55,(level-1)*.09)+(rule===4?.4:0)));bound(F)}
+if((score>=2||rule===1)&&active!==3&&drop<=0){let a=ice.find(a=>!a.visible);if(a){a.visible=true;a.position.set(F.x,.05,F.z);a.life=4.5}drop=rule===1?1.25:2.2}
+for(let a of ice)if(a.visible){if((a.life-=dt)<0)a.visible=false;else if(P.distanceTo(a.position)<1&&run<=0&&giant<=0){slow=1.05;a.visible=false;say('冻住脚啦！扑击冲出去');sound(145)}}
+}for(let a of pads){a.visible=(a.cd-=dt)<=0;if(a.visible&&P.distanceTo(a.position)<1){a.cd=boss?8:rule===2?4:8;a.visible=false;stun=boss?3.6:rule===2?3:2.1;burst(a.position);if(active===2)left+=2;fire.currentTime=0;play(fire);say(boss?'年兽晕了！赶快靠近反击':'噼里啪啦！快追！')}}
+if(decoy.visible){
+let D=decoy.position;D.addScaledVector(P.clone().sub(D).normalize(),dt*2.15);bound(D)
+if(D.distanceTo(P)<1.25){decoy.visible=false;left-=3;sound(110);say('假冒的 2029！扣 3 秒')}
+}
+if(boss&&stun>0&&hitLock<=0&&P.distanceTo(F)<2.1){score++;hitLock=1;stun=0;run=0;cd=0;attack=.7;for(let a of pads){a.cd=Math.max(a.cd,3.1);a.visible=false}phase=0;burst(F);sound(1050);F.set(0,0,P.z>0?-4:4);beast.position.copy(F);say('反击成功！再踩鞭炮');catchCombo()}
+if(!boss&&P.distanceTo(F)<(giant>0?1.96:1.32)){score++;sound(1050);burst(F);run=stun=turn=0;cd=0;drop=2;F.set(P.x>0?-6.12:6.12,0,P.z>0?-12.13:12.13);bound(F);if((score>=2||rule===3)&&score<5){decoy.visible=true;decoy.position.set(-F.x,0,F.z);bound(decoy.position)}say(['','开门红！扑击已恢复','躲开蓝冰和假冒的 2029','再抓两次！','最后一次，别让它跑了！'][score]||'新年快乐！');catchCombo()}
+if(left<=0||score>=5){state=2;music.pause();eventbar.hidden=true;again.textContent=score===5?'下一关 →':'重试本关';home.hidden=level===1;clearInput();end.hidden=false;end.querySelector('h2').innerText=score===5?'第 '+level+' 关 · 大吉大利！':'2026 又溜走了';end.querySelector('p').innerText='抓住 '+score+' 次 · 用时 '+Math.ceil(elapsed)+' 秒';if(score===5){let reward=boss?6:2;earn(reward);end.querySelector('p').innerText=(boss?'年兽已降伏':'用时 '+Math.ceil(elapsed)+' 秒')+' · 红包 +'+reward;celebrate()}else if(boss)end.querySelector('h2').innerText='年兽逃走了'}}
+let last=performance.now()
+document.onvisibilitychange=()=>{last=performance.now();clearInput();if(document.hidden)quiet();else if((state===1&&!paused)||(dance>=0&&dance<4.1))play(music)}
+function frame(now){let dt=document.hidden?0:Math.min(.07,(now-last)/1000);last=now;clock+=dt;if(state===1&&!paused)update(dt);decorate(dt)
+for(let a of [hero,foe]){let walking=state===1&&(a===hero?keys.size||dir.lengthSq()||run>0:stun<=0);a.body.position.y=run>0&&a===hero?.75*Math.sin(pi*run/.24):Math.abs(Math.sin(clock*(walking?12:3)))*(walking?.19:.055);if(a!==hero)a.feet.forEach((f,i)=>f.position.z=walking?.28*Math.sin(clock*15+i*pi):0)}
+foe.body.rotation.z=stun>0?.36*Math.sin(clock*20):0
+for(let a of bits)if(a.visible){a.position.addScaledVector(a.v,dt);a.v.y-=14*dt;a.rotation.x+=dt*6;if(a.position.y<0)a.visible=false}
+timer.innerText='◷ '+Math.max(0,Math.ceil(left))+' 秒';count.innerText=boss?'年兽 '+(5-score)+'/5':'已抓 '+score+'/5';dash.innerText=cd>0?cd.toFixed(1):'扑击';dash.style.filter=cd>0?'grayscale(.8)':'none';hint.style.bottom=state===1&&P.z>5?"auto":"17%";hint.style.top=state===1&&P.z>5?"23%":"auto";hint.hidden=state===2||notice<=0
+danceSteps();
+if(dance>=0)salute(dt);else track(dt);renderer.render(scene,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script></html>
+
+

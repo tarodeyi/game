@@ -1,0 +1,5 @@
+请从 https://github.com/tarodeyi/game 导入 main 分支下的 encore27/Encore27-Loopit.zip，解压后以包内 package.json 所在目录为项目根目录。使用已打包的 dist/index.html 作为游戏入口，直接在当前页面运行，保留原始 HTML、CSS 和 JavaScript，不要改写成新游戏或再包一层 iframe。
+
+如果支持从源码构建，使用 Node.js 18 或以上版本执行 node build-loopit.cjs，发布目录为 dist。无需安装额外依赖。若只能导入 HTML，请使用解压后的 dist/index.html 全文，或从 https://raw.githubusercontent.com/tarodeyi/game/main/encore27/index.html 读取完整源码。仓库根目录的 index.html 是另一款游戏。
+
+保留三套随机场景和原始主题配乐 assets/harbor.mp3、assets/aurora.mp3、assets/clocktower.mp3，以及 assets/count.mp3 英文报时、三种 WAV 命中音效、skies.png 图集和 Three.js。首次触摸或按键启动背景音乐。保留右上角试听和静音功能、浏览器播放器回退、触屏和键鼠控制、60 秒追逐、10 秒踩点烟花与重开。若预览时静音，请在允许音频的预览或实机中点击“点按试听”确认。

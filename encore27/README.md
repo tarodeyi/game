@@ -4,30 +4,18 @@
 
 ![跨年烟花](./preview.png)
 
-## 在 Loopit 中使用
+## Loopit 导入与启动
 
-| 入口 | 使用方法 |
-| --- | --- |
-| [在线引用代码](https://raw.githubusercontent.com/tarodeyi/game/main/encore27/embed.html) | 如果编辑器支持 HTML、JavaScript、iframe 和外网请求，复制文件全文到 HTML 区域。首次加载约 10.6 MB。 |
-| [可编辑工程 ZIP](https://raw.githubusercontent.com/tarodeyi/game/main/encore27/Encore27-Loopit.zip) | 如果编辑器支持工程导入，使用此包。解压后根目录含 package.json，无需安装依赖。构建命令为 `node build-loopit.cjs`，输出目录为 `dist`。 |
-| [横屏单文件源码](https://raw.githubusercontent.com/tarodeyi/game/fdeec5fac393394c305bb55a882ed8cdce2d078d/encore27/index.html) | 如果只能使用一个 HTML 文件且不允许 iframe，下载这份内含所有资源的游戏。直接打开 Raw 地址可能会看到源码。 |
+- [完整素材与源码 ZIP](https://raw.githubusercontent.com/tarodeyi/game/main/encore27/Encore27-Loopit.zip) 内含所有游戏素材和可编辑源码。解压后直接打开 `dist/index.html`，横握手机即可游玩。游戏和音频在同一个页面运行，无需联网。
+- [单文件 HTML 源码](https://raw.githubusercontent.com/tarodeyi/game/main/encore27/index.html) 内嵌所有依赖。浏览器可能显示源代码，下载后打开即可游玩。
+- [Loopit 导入说明](Loopit.txt) 可复制给支持读取工程的创作助手。支持构建时运行 `node build-loopit.cjs`，发布目录为 `dist`。
+- 另附 [联网引用示例](embed.html)，仅用于可访问 GitHub Raw 且允许脚本和 iframe 的网页。Loopit 优先使用上面的 ZIP 或完整 HTML。
 
-工程包内的 `dist/index.html` 已构建，可以离线打开。它保留横屏布局，在竖屏容器中将画面顺时针转 90°，请横握手机。在线引用和离线适配版使用脚本沙盒，重新载入后本地存档可能丢失。希望保留浏览器本地进度时，可以使用横屏单文件。
+## 音乐与音效
 
-### 给 Loopit 创作助手的引用说明
+首次操作后启用音频。首页右上角的曲名可以试听，音符按钮可切换静音。三种场景分别使用独立的 MP3，主播放器不支持解码或无法唤醒时，改用页面内的音频播放器。宿主需允许媒体播放。
 
-复制以下文字到支持读取 GitHub 的创作助手中。若当前环境无法读取仓库，使用上面的工程包。
-
-```text
-请导入 GitHub 仓库 https://github.com/tarodeyi/game 的 main 分支中 encore27 子目录，以其中的源码为准。仓库根目录是另一款游戏，请勿导入根目录的 index.html。
-使用 Node.js 18 或以上版本，在 encore27 目录执行 node build-loopit.cjs，发布目录为 dist，入口为 dist/index.html。所有素材在工程内，无需安装依赖。请保留 16:9 横屏、触控与键鼠、60 秒追逐、10 秒烟花倒计时、三套随机主题和配乐、英文报时、三种命中音效以及重开功能。
-```
-
-在线引用锁定了带命中音效的游戏版本。修改游戏后先运行 `node build.cjs`，提交新的 `index.html`，再把 `embed.html` 里的版本号换成这次提交的完整 SHA。离线适配版直接从当前源码构建。
-
-## 开始游戏
-
-下载这个目录中的 `index.html`，用支持 WebGL 2 和 Web Audio 的浏览器打开即可。所有脚本、背景、配乐和英文倒计时都内嵌在这个文件中。首次点击或按键后启用音频。手机请横屏游玩。
+如果没有声音，先在手机上检查媒体音量和宿主的静音状态，再点游戏内的“点按试听”。解压后可用 [音频检查页](audio-check.html) 逐个试听三首配乐、英文报时和命中音效，以区分素材问题和宿主播放限制。
 
 ## 一局怎么玩
 
@@ -69,10 +57,10 @@
 使用 Node.js 18 或更高版本，在本目录运行以下命令。构建只使用 Node.js 内置模块，无需下载依赖。
 
 ```sh
-node build.cjs
+node build-loopit.cjs
 ```
 
-构建会重新生成 `index.html`，请把改动写进 `src/` 或 `assets/`。源码按 `build.cjs` 中的顺序组合，共享同一个脚本作用域。
+构建会重新生成 `index.html` 和 `dist/index.html`，请把改动写进 `src/` 或 `assets/`。源码按 `build.cjs` 中的顺序组合，共享同一个脚本作用域。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -86,4 +74,5 @@ node build.cjs
 | `vendor/` | Three.js r169 及其 MIT 许可证 |
 
 更换音乐时可在 `src/audio.js` 中调整每首曲子的 `midnight` 零点位置和 `gain` 音量。工程中包含 Three.js，许可见 [THREE-LICENSE.txt](vendor/THREE-LICENSE.txt)。
+
 

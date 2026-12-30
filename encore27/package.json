@@ -1,6 +1,6 @@
 {
   "name": "encore27",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "别把烦恼带进 2027 · 跨年追逐与烟花",
   "scripts": {
@@ -8,3 +8,4 @@
   },
   "engines": { "node": ">=18" }
 }
+

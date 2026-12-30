@@ -260,7 +260,10 @@ function resolve() {
   }
 }
 function coords(e) {
-  let a = surface.getBoundingClientRect();
+  const a = surface.getBoundingClientRect();
+  // 竖屏容器内画布顺时针旋转，输入坐标相应逆旋转。
+  if (a.height > a.width)
+    return [((e.clientY - a.top) * 1280) / a.height, ((a.right - e.clientX) * 720) / a.width];
   return [((e.clientX - a.left) * 1280) / a.width, ((e.clientY - a.top) * 720) / a.height];
 }
 function pause() {
@@ -272,12 +275,15 @@ function pause() {
 surface.onpointerdown = (e) => {
   let [x, y] = coords(e);
   surface.setPointerCapture(e.pointerId);
-  if (y < 87 && x > 1108 && x <= 1192) {
-    muted = !muted;
-    beep(480);
+  const preview = mode === 'ready' && x > 855 && x < 1192 && y >= 90 && y < 151;
+  if (preview || (y < 87 && x > 1108 && x <= 1192)) {
+    // 第一次点音符应当开启声音。尚未成功播放时也允许一键重试。
+    muted = !preview && !muted && (isMusicPlaying() || (paused && armed));
+    if (!muted) unlock();
     sound();
     return;
   }
+  unlock();
   if (menuEvent(x, y)) return;
   if (mode === 'play' && !paused && cashOut > 0 && y > 100) return;
   if (mode === 'play' && !paused && x > 935 && y > 320 && y < 427) {
@@ -288,11 +294,7 @@ surface.onpointerdown = (e) => {
     reset();
     return;
   }
-  if (y < 87 && x > 1108) {
-    muted = !muted;
-    beep(500);
-    return;
-  }
+
   if (paused || (y < 87 && x > 1026)) {
     pause();
     return;

@@ -26,7 +26,7 @@
     note.textContent = '正在点亮跨年烟花…';
     const abort = new AbortController(), timer = setTimeout(() => abort.abort(), 45000);
     try {
-      const url = 'https://raw.githubusercontent.com/tarodeyi/game/fdeec5fac393394c305bb55a882ed8cdce2d078d/encore27/index.html';
+      const url = 'https://raw.githubusercontent.com/tarodeyi/game/main/encore27/index.html';
       const response = await fetch(url, {signal:abort.signal, credentials:'omit'});
       if (!response.ok) throw Error(response.status);
       const html = await response.text();
@@ -47,3 +47,4 @@
   load();
 })();
 </script>
+

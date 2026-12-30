@@ -102,8 +102,9 @@ function hud() {
     txt('累计 ★  ' + book.stars, 970, 52, 24, gold);
     oval(1152, 51, 31, 31, navy, 3);
     txt(muted ? '静' : '♪', 1152, 51, 28, milk);
-    pill(939, 94, 242, 42, '#142e3fd9');
-    txt('♫  ' + scores[theme].name, 1060, 115, 21, muted ? milk : gold);
+    const label = muted ? '点按取消静音' : isMusicPlaying() ? '正在播放' : '点按试听';
+    pill(857, 94, 328, 48, '#142e3ff2');
+    txt('♫  ' + scores[theme].name + ' · ' + label, 1021, 119, 21, muted ? milk : gold, 0, 305);
     return;
   }
   if (run) {
@@ -411,4 +412,3 @@ function endScreen() {
   c.restore();
 }
 let last = performance.now();
-

@@ -183,9 +183,7 @@ function item(i, x, y, s, a) {
   c.restore();
 }
 function beep(freq) {
-  if (muted) return;
-  ac ??= new AudioContext();
-  ac.resume();
+  if (muted || !ac || ac.state !== 'running') return;
   let o = ac.createOscillator(),
     v = ac.createGain();
   o.frequency.value = freq;

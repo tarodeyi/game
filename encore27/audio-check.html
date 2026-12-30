@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>别把烦恼带进 2027 · 音频检查</title>
+<style>
+body{background:#142f40;color:#fff6df;font:16px/1.6 system-ui;margin:0 auto;padding:20px;max-width:620px}
+h1{font-size:25px;color:#ffcf62}h2{margin-top:28px;font-size:19px;color:#80e9ce}
+label{display:block;margin:16px 0 6px}audio{width:100%;display:block}a{color:#ffcf62}
+</style>
+<h1>别把烦恼带进 2027</h1>
+<a href="dist/index.html">进入游戏 →</a>
+<p>完整解压后点击播放，检查每一份音频。游戏内的配乐与下方使用同一批文件。</p>
+<h2>主题音乐</h2>
+<label>落霞海港 · 落霞巡游</label><audio controls preload="metadata" src="assets/harbor.mp3"></audio>
+<label>极光雪湖 · 极光铃舞</label><audio controls preload="metadata" src="assets/aurora.mp3"></audio>
+<label>月夜钟城 · 钟城迎新</label><audio controls preload="metadata" src="assets/clocktower.mp3"></audio>
+<h2>报时与音效</h2>
+<label>跨年英文倒计时</label><audio controls preload="metadata" src="assets/count.mp3"></audio>
+<label>击中护甲</label><audio controls preload="metadata" src="assets/armor.wav"></audio>
+<label>烦恼入桶</label><audio controls preload="metadata" src="assets/basket.wav"></audio>
+<label>烟花反击</label><audio controls preload="metadata" src="assets/spark.wav"></audio>
+<script>document.addEventListener('play',e=>{for(const other of document.querySelectorAll('audio'))if(other!==e.target)other.pause()},true)</script>
+</html>

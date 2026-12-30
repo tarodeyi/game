@@ -30,7 +30,7 @@ function stopHits() {
 }
 
 function playHit(kind, heavy = false) {
-  if (muted || paused || document.hidden || !armed) return;
+  if (muted || paused || document.hidden || !armed || !ac) return;
   const buffer = hitBuffers[kind];
   if (!buffer) return beep(kind === 'armor' ? 362 : kind === 'basket' ? 650 : 850);
   const now = ac.currentTime;
@@ -62,29 +62,123 @@ async function decodeTrack(data) {
   return ac.decodeAudioData(bytes.buffer);
 }
 
-function unlock() {
-  if (!window.AudioContext) return;
-  ac ??= new AudioContext();
-  if (ac.state === 'suspended') ac.resume();
-  if (armed) return;
-  armed = true;
-  bus = ac.createGain();
-  musicDuck = ac.createGain();
-  bus.connect(musicDuck).connect(ac.destination);
-  for (const [kind, data] of Object.entries(hitSamples)) {
-    decodeTrack(data)
-      .then((buffer) => (hitBuffers[kind] = buffer))
-      .catch((e) => (audioFault = e.message));
-  }
-  decodeTrack('__VOICE__')
-    .then((b) => (voice = b))
-    .catch((e) => (audioFault = e.message));
+// Web Audio 优先。部分内置浏览器不能解码 MP3 或恢复音频上下文，改用同一份内嵌 MP3。
+let useMedia = false,
+  mediaPlayer = null,
+  mediaTheme = -1,
+  mediaSection = '',
+  mediaBlocked = false;
+let waking = false,
+  wakeTimeout = 0;
+function isMusicPlaying() {
+  if (!armed || muted || paused || document.hidden) return false;
+  if (useMedia) return mediaPlayer && !mediaPlayer.paused && mediaPlayer.currentTime > 0;
+  return ac?.state === 'running' && !!musicNode;
 }
-window.addEventListener('pointerdown', unlock, true);
-window.addEventListener('keydown', unlock, true);
+function switchToMedia() {
+  if (useMedia) return;
+  useMedia = true;
+  stopScore(true);
+  music = null;
+  mediaPlayer = document.createElement('audio');
+  mediaPlayer.preload = 'auto';
+  mediaPlayer.setAttribute('playsinline', '');
+  mediaPlayer.hidden = true;
+  document.body.appendChild(mediaPlayer);
+  mediaPlayer.addEventListener('error', () => {
+    mediaBlocked = true;
+  });
+  sound();
+}
+function syncMedia(s, gain) {
+  const el = mediaPlayer;
+  if (mediaTheme !== theme) {
+    el.pause();
+    el.src = 'data:audio/mpeg;base64,' + scores[theme].data;
+    mediaTheme = theme;
+    mediaSection = '';
+    mediaBlocked = false;
+  }
+  const end = scores[theme].midnight;
+  const start = end - limit - 10;
+  if ((s === 'lost' && age >= 3) || (s === 'cheer' && age >= 4.3)) {
+    if (!el.paused) el.pause();
+    return;
+  }
+  if (mediaSection !== s) {
+    const at = { menu: 0, race: start + elapsed, tick: end - 10 + age, cheer: end + age, lost: 0 }[
+      s
+    ];
+    if (!(mediaSection === 'tick' && s === 'cheer')) el.currentTime = at;
+    mediaSection = s;
+    if (!mediaBlocked) startMedia();
+  }
+  if (s === 'menu' && el.currentTime >= 10) el.currentTime = 0;
+  if (s === 'race' && el.currentTime >= end - 10) el.currentTime = start;
+  if (el.lastGain !== gain) {
+    el.volume = cl(gain, 0, 1);
+    el.lastGain = gain;
+  }
+}
+function startMedia() {
+  if (!mediaPlayer || muted || paused || document.hidden) return;
+  mediaBlocked = false;
+  mediaPlayer.play()?.catch((e) => {
+    if (e.name !== 'AbortError' && mediaPlayer.paused) mediaBlocked = true;
+  });
+}
+function unlock() {
+  if (document.hidden) return;
+  if (!armed) {
+    armed = true;
+    try {
+      const AudioEngine = window.AudioContext || window.webkitAudioContext;
+      ac = new AudioEngine();
+      bus = ac.createGain();
+      musicDuck = ac.createGain();
+      bus.connect(musicDuck).connect(ac.destination);
+      for (const [kind, data] of Object.entries(hitSamples)) {
+        decodeTrack(data)
+          .then((b) => (hitBuffers[kind] = b))
+          .catch((e) => (audioFault = e.message));
+      }
+      decodeTrack('__VOICE__')
+        .then((b) => (voice = b))
+        .catch((e) => (audioFault = e.message));
+    } catch (e) {
+      audioFault = e.message;
+      switchToMedia();
+    }
+  }
+  if (ac && ac.state !== 'running' && ac.state !== 'closed') {
+    if (!waking) {
+      waking = true;
+      wakeTimeout = setTimeout(() => {
+        waking = false;
+        if (ac.state !== 'running' && !document.hidden && !paused && !muted) switchToMedia();
+      }, 1250);
+    }
+    ac.resume()
+      .then(() => {
+        if (ac.state === 'running') {
+          clearTimeout(wakeTimeout);
+          waking = false;
+        }
+      })
+      .catch(() => switchToMedia());
+  }
+  if (ac?.state === 'closed') switchToMedia();
+  sound();
+  if (useMedia && mediaPlayer.paused && (mediaBlocked || (mode !== 'win' && mode !== 'fail')))
+    startMedia();
+}
+// 手指离开屏幕时再尝试唤醒音频，兼容在按下阶段尚未授权的设备。
+for (const event of ['pointerup', 'touchend', 'click', 'keydown']) {
+  window.addEventListener(event, unlock, { capture: true, passive: true });
+}
 
 function announce(i) {
-  if (!voice) return;
+  if (!voice || !ac) return;
   voiceNode?.stop();
   voiceNode = ac.createBufferSource();
   voiceNode.buffer = voice;
@@ -105,18 +199,24 @@ function stopScore(immediate = false) {
 }
 function requestScore(id) {
   requestedTheme = id;
+  mediaPlayer?.pause();
+  mediaSection = '';
+  if (useMedia) return;
   stopScore();
   music = null;
   musicTheme = -1;
   // 每局只保留当前主题的解码数据。快速重开时丢弃上一局还没加载完的结果。
   decodeTrack(scores[id].data)
     .then((b) => {
-      if (id !== requestedTheme) return;
+      if (id !== requestedTheme || useMedia) return;
       music = b;
       musicTheme = id;
     })
     .catch((e) => {
-      if (id === requestedTheme) audioFault = e.message;
+      if (id === requestedTheme) {
+        audioFault = e.message;
+        switchToMedia();
+      }
     });
 }
 function startScore(s) {
@@ -176,16 +276,20 @@ function sound() {
     section = s;
     if (s === 'cheer' && age < 0.35) announce(10);
   }
-  if (s === 'silent') return;
+  if (s === 'silent') {
+    if (mediaPlayer && !mediaPlayer.paused) mediaPlayer.pause();
+    mediaSection = '';
+    return;
+  }
   if (s === 'tick' && voice && clockNo !== Math.floor(age)) {
     clockNo = Math.floor(age);
     if (clockNo < 10) announce(clockNo);
   }
-  if (music && theme === musicTheme && !musicNode) startScore(s);
+  if (!useMedia && music && theme === musicTheme && !musicNode) startScore(s);
   const gain =
     scores[theme].gain *
     (s === 'race' && (cashOut || mode === 'draft')
-      ? 0.14
+      ? 0.24
       : s === 'tick'
         ? 0.107
         : s === 'cheer'
@@ -193,8 +297,12 @@ function sound() {
             ? 0.185
             : 0.47
           : s === 'race'
-            ? 0.36
-            : 0.25);
+            ? 0.49
+            : 0.42);
+  if (useMedia) {
+    syncMedia(s, gain);
+    return;
+  }
   if (bus.lastGain !== gain) {
     bus.lastGain = gain;
     bus.gain.setTargetAtTime(gain, ac.currentTime, 0.07);

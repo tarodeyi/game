@@ -1,5 +1,5 @@
-请从 GitHub 仓库 https://github.com/tarodeyi/game 的 main 分支导入 lantern2027 子目录，游戏名称为《醒狮追岁》。请将 lantern2027 设为项目根目录，仓库外层的 index.html 属于另一款游戏。
+请从 GitHub 仓库 https://github.com/tarodeyi/game 的 main 分支，导入 lantern2027 子目录的《醒狮追岁》1.1.0 完整工程。如果提供了 Lantern2027-Loopit.zip，直接解压，以包含 package.json 的目录作为项目根目录。仓库外层的 index.html 属于另一款游戏。
 
-使用 Node.js 18 或更高版本执行 node build-loopit.cjs，无需下载依赖。发布目录为 dist，入口为 dist/index.html。如果只支持单文件，请读取 lantern2027/index.html 的完整 HTML 内容，所有资源均已内嵌。
+执行 node build-loopit.cjs（Node.js 18 及以上，无需安装依赖），发布目录 dist，入口 dist/index.html。若只接受单文件，请使用 lantern2027/index.html 全文。已打包所有运行资源，请勿截断内嵌音频或改为外部素材地址。
 
-请保留竖屏、第三人称跟随镜头、触屏和键鼠操作、四个场景、随机事件、醒狮皮肤、每五关年兽战、舞狮贺岁结算、鼓乐、鞭炮声和重新开始。使用 WebGL 2，以首次操作启用声音。保持本地单人玩法。
+请保留 src/audio.js 的音乐启动逻辑、30 秒循环舞狮锣鼓 drums.wav、1.8 秒鞭炮声 pop.wav、顶部开声音和静音按钮。允许 Web Audio 与用户首次触摸、点击或按键启动音频；预览器请开启媒体声音。保留竖屏第三人称镜头、四个场景、随机事件、皮肤、年兽战、舞狮贺岁结算和重新开始。需要 WebGL 2。

@@ -1,24 +1,32 @@
-# 醒狮追岁
+# 醒狮追岁 1.1.0
 
-竖屏单人 3D 追逐游戏。在 45 秒内抓住 2026 五次，每五关迎战年兽。集齐青菜或连续抓捕可触发金狮觉醒，过关后醒狮登鼓贺岁。
+竖屏单人 3D 追逐游戏。45 秒抓住 2026 五次，每五关挑战年兽。过关后醒狮登鼓贺岁。
 
 ![新春庙会](./preview.png)
 
-## 导入 Loopit
+## 首选完整包
 
-- **从 GitHub 导入**。复制 [Loopit.txt](./Loopit.txt) 的内容到能读取仓库的创作助手。项目目录为 `lantern2027`，仓库根目录是另一个游戏。
-- **复制 HTML 引用**。将 [embed.html](https://raw.githubusercontent.com/tarodeyi/game/main/lantern2027/embed.html) 全文粘贴到支持 JavaScript、iframe、srcdoc 和网络请求的 HTML 编辑区。它从 GitHub 下载[固定版本](https://raw.githubusercontent.com/tarodeyi/game/cbdfa1ebe94c6ad9257213a96ea2d06c7859277d/lantern2027/index.html)，约 9.5 MB。Raw 链接用于读取源码，直接访问时可能显示纯文本。嵌入模式运行在隔离的 iframe 中，重新加载后红包与皮肤可能无法保留。
-- **离线工程**。下载 [Lantern2027-Loopit.zip](https://raw.githubusercontent.com/tarodeyi/game/main/lantern2027/Lantern2027-Loopit.zip)，在支持项目导入的编辑器中解压并导入。使用 Node.js 18 或更高版本，构建命令为 `node build-loopit.cjs`，发布目录为 `dist`，入口为 `dist/index.html`。不需要安装依赖。包内有预先构建的入口。
-- **仅支持单文件时**。下载 [index.html](https://raw.githubusercontent.com/tarodeyi/game/main/lantern2027/index.html)，在浏览器中打开或将完整内容导入。此文件内嵌 Three.js、音乐和音效，不需要网络。
+下载 [Lantern2027-Loopit.zip](https://raw.githubusercontent.com/tarodeyi/game/main/lantern2027/Lantern2027-Loopit.zip)，完整解压后打开 index.html 即可离线游玩。所有运行资源均在包内。首次点击顶部“开声音”可以试听锣鼓，也可以直接操作醒狮启动音乐。按钮显示“静音”时点击可关闭声音；出现“点此开声”时再点击一次。若仍无声，请确认设备媒体音量、标签页或宿主预览器的静音设置。
 
-## 操作与运行条件
+### 给 Loopit 导入
 
-左侧拖动移动，右侧划动转镜头，点击扑击。桌面可用 WASD 或方向键移动，Q/E 或鼠标右键拖动转镜头，滚轮缩放，空格扑击，R 重试。点击狮装可以换装。
+1. 支持导入工程时，将包含 package.json 的目录设为项目根目录。Node.js 18 及以上运行 `node build-loopit.cjs`，发布目录为 `dist`，入口 `dist/index.html`。无须安装依赖，包内已预构建。若支持 GitHub 导入，可复制 [Loopit.txt](./Loopit.txt) 的导入说明。
+2. 仅接受单文件时，直接使用 [index.html](./index.html) 或压缩包中的同名文件。它内嵌了两段 WAV 和 Three.js。浏览器需支持 WebGL 2，并允许内联脚本及用户操作后播放音频。
+3. 支持 HTML、JavaScript、外网请求和 iframe 时，可复制 [embed.html](https://raw.githubusercontent.com/tarodeyi/game/main/lantern2027/embed.html) 的全部内容。该代码读取 GitHub 上固定版本的完整游戏，约 9.5 MB。嵌入窗口不能使用本地存储时，红包和皮肤仅在本次会话保留。禁止外网或 iframe 的环境请用完整包。
 
-运行环境需支持 WebGL 2、内联脚本、Canvas 与 data URI 音频。第一次操作后播放音乐。独立运行时使用浏览器本地存储，不连接云存档或多人服务器。
+## 资源位置
 
-## 源码
+| 文件 | 内容 |
+| --- | --- |
+| drums.wav | 30 秒舞狮锣鼓，48 kHz 双声道 PCM，游戏内循环 |
+| pop.wav | 1.8 秒鞭炮声，踩中鞭炮或贺岁时触发 |
+| src/audio.js | Web Audio、媒体元素备用播放和触摸解锁 |
+| src/lion.js | 程序化醒狮、眼睛和绒毛、披风、动作 |
+| src/town.js、src/view.js | 四个场景、镜头、装饰及运行时生成的贴图 |
+| src/base.html、src/show.js、src/style.css | 玩法、界面、随机事件与贺岁演出 |
+| three.js、THREE-LICENSE.txt | Three.js r169 及其 MIT 许可 |
+| preview.png、screenshots/ | 首屏、追逐和结算实机截图 |
 
-`src/base.html` 包含追逐规则、关卡、输入和主循环。`src/lion.js` 负责醒狮建模，`src/town.js` 搭建街景，`src/view.js` 控制镜头，`src/show.js` 负责随机事件和贺岁表演，`src/style.css` 负责界面。修改这些文件后重新构建。在线引用指向固定版本，发布新版本时需同步调整 embed.html 的地址。
+狮子模型和场景由代码创建，无需单独加载 GLB 或贴图。扑击、拾取等短促提示音由游戏代码合成。更新资源后请重新构建，替换在线引用时也要更新 embed.html 指向的版本。
 
-Three.js r169 的 MIT 许可见 [THREE-LICENSE.txt](./THREE-LICENSE.txt)。鼓乐与鞭炮声保存在 drums.wav 和 pop.wav。
+左侧拖动或 WASD 移动，右侧滑动或 Q/E 转动镜头，点击扑击或按空格，R 重试。

@@ -1,0 +1,14 @@
+<iframe id="sneaky-feast" title="谁在偷吃？" sandbox="allow-scripts" allow="autoplay" style="display:block;width:min(100%,55.55dvh);aspect-ratio:5/9;border:0;margin:auto"></iframe>
+<script>
+(async () => {
+  const game = document.getElementById('sneaky-feast');
+  game.srcdoc = '<p>游戏加载中…</p>';
+  try {
+    const response = await fetch('https://raw.githubusercontent.com/tarodeyi/game/7369ed13cadcaf9b0f97d2055f79b9ba160b72ef/sneaky-feast/index.html');
+    if (!response.ok) throw Error(response.status);
+    game.srcdoc = await response.text();
+  } catch {
+    game.srcdoc = '<p>加载失败，请检查网络后刷新页面。</p>';
+  }
+})();
+</script>

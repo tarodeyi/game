@@ -1,0 +1,5 @@
+{"name":"flight-festival-2027","version":"5.0.0","private":true,"scripts":{"build":"node build.cjs"},"devDependencies":{"three":"0.169.0","esbuild":"0.21.5"}}
+
+
+
+

@@ -1,0 +1,33 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Goal Pop · 围桌派对</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-touch-callout:none}body{margin:0;height:100dvh;overflow:hidden;background:radial-gradient(ellipse,#21486a,#0a1530 76%);color:white;font:bold 16px system-ui;display:grid;place-items:center}
+main{font-size:min(1vw,.604dvh,7px);width:100em;text-align:center}body.play main{font-size:min(1vw,.7dvh,8px)}
+header,nav,#choice,footer{display:flex;align-items:center;justify-content:space-evenly}
+h1{font:italic 1000 9em/.98 Arial;margin:0;letter-spacing:-.065em;text-shadow:0 .07em #1963b7}b{color:#ffda48}
+button{font:bold 3.7em system-ui;background:#234366;color:white;border:none;border-radius:3em;cursor:pointer;padding:.62em 1.1em}
+nav{margin:3em 0}nav button{width:21%;padding:.63em 0}button.on,#start,#go{background:#ffda48;color:#142343;box-shadow:0 .15em #c68121}
+#choice strong{font-size:5em;width:9em}#choice button{padding:.25em 1em;font-size:5em}
+#field{position:relative;height:82em}canvas{width:100%;height:100%;display:block}
+p{font-size:3.3em;margin:.45em auto;color:#d0eaff;min-height:1.6em}footer{margin:2em auto}footer button{width:43%;font-size:4.4em}
+.play header,.play nav,.play #choice,.play footer,.play p,body:not(.play) #panel,body:not(.play) .pad,body:not(.play) #status{display:none}
+.play #field{height:120em}.play canvas{position:absolute;top:10%;height:80%}
+.pad{position:absolute;width:52%;height:14%;border:1px solid currentColor;border-radius:4em;transform:translate(-50%,-50%) rotate(var(--r));background:#0b1a36;display:grid;align-content:center;gap:1em;box-shadow:inset 0 0 4em color-mix(in srgb,currentColor 23%,transparent)}
+.pad strong{font-size:3.25em;line-height:1.25;display:block}.pad{gap:2em}.track{height:1.4em;width:78%;margin:auto;background:#ffffff2b;border-radius:4em;position:relative}.track i{position:absolute;top:50%;height:2.6em;width:18%;transform:translate(-50%,-50%);background:currentColor;border-radius:2em}
+.pad.down{background:#304c68}.pad.ready{box-shadow:inset 0 0 0 .75em #ffe158}
+#panel{display:flex;justify-content:space-around;align-items:center;height:10em}#clock,#status{font-size:3.5em}#status{position:absolute;top:17%;width:100%;text-shadow:0 1px 4px #000;color:#ffdc67;pointer-events:none}
+#msg{position:absolute;top:50%;width:100%;transform:translateY(-50%);font:italic 1000 6em system-ui;text-shadow:0 .08em #14274b,0 0 .25em #14274b;pointer-events:none}
+#result{position:absolute;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);width:76%;background:#0a1936f7;border-radius:5em;padding:4em;box-shadow:0 2em 6em #0006}#result h2{font-size:5.3em;color:#ffda48;margin:.3em}#rows{font-size:3.8em;line-height:1.9;margin-bottom:1em}
+</style>
+<main><header><h1>GOAL <b>POP!</b></h1><button id=sound>♫ 开</button></header>
+<nav><button>单人</button><button>双人</button><button>三人</button><button>四人</button></nav>
+<input hidden id=count value=2><input hidden id=mode value=3>
+<div id=choice><button id=prev>‹</button><strong id=title></strong><button id=next>›</button></div>
+<div id=field><canvas></canvas><div id=status></div><div id=msg></div><div id=result hidden><h2></h2><div id=rows></div><button id=exitGame>回大厅</button> <button id=go>继续</button></div></div>
+<div id=panel><span id=clock></span><button id=liveSound>♫ 开</button><button id=pause>暂停</button></div>
+<p id=hint></p><p>拖动彩色滑条 · 松手踢球 · 长按蓄力 · 双击旋风防守</p>
+<footer><button id=cup>五轮锦标赛</button><button id=start>开始对战</button></footer></main>
+
+<script>var T={};(function(exports){ENGINE
+})(T)</script><script>GAMEJS</script></html>
+
+

@@ -13,7 +13,7 @@
   style="display:block;width:100%;height:100%;border:0"></iframe>
 ```
 
-源码下载地址应作为文件来源。GitHub 文件浏览页和以纯文本返回的 Raw 地址不能充当游戏托管页面。宿主需要允许 JavaScript、内联脚本和 data URL 资源。首次点按后才播放声音。WebGL 不可用时自动切换固定全景。可在网址末尾加入 `#lite` 强制使用兼容模式。
+源码下载地址应作为文件来源。GitHub 文件浏览页和以纯文本返回的 Raw 地址不能充当游戏托管页面。宿主需要允许 JavaScript、内联脚本和 data URL 资源。首次点“♫ 播放音乐”或掷骰子可启动 60 秒循环配乐。如果之前保存过静音，点“♫ 已静音”恢复。只有启动成功才显示“♫ 音乐开”。背景音乐使用 Web Audio，启动失败自动改用浏览器媒体播放器。WebGL 不可用时自动切换固定全景。可在网址末尾加入 `#lite` 强制使用兼容模式。
 
 这是独立 Web 项目，采用本地存档。未接入 Loopit 联机房间、云存档或排行榜，尚未通过 Creator 官方导入测试。
 
@@ -31,6 +31,7 @@
 | game.js、animals.js | 规则、界面交互、3D 场景和八只动物的建模源码 |
 | page.html | 页面模板和内嵌 CSS，构建时追加游戏脚本 |
 | board.webp、coords.json、pet0.webp 至 pet7.webp | 兼容模式棋盘、坐标和角色头像 |
+| audio.js | 音乐启动、循环、静音和后台暂停 |
 | party.mp3、dice.mp3、pop.mp3、coins.mp3 | 原创配乐及三种音效 |
 | build.cjs、serve.cjs、package*.json | 构建和本地预览 |
 | Three-LICENSE.txt | Three.js 许可 |

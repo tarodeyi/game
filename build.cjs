@@ -8,10 +8,9 @@ const result = buildSync({
   minify: true,
   write: false,
 })
-const music = fs.readFileSync("party.mp3", "base64")
 const template = fs.readFileSync("page.html", "utf8")
 const html =
-  template.replace("party.mp3", "data:audio/mpeg;base64," + music) +
+  template +
   "<script>" +
   result.outputFiles[0].text +
   "</script>\n</body></html>\n"

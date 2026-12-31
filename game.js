@@ -1,3 +1,4 @@
+import {createMusic} from "./audio.js"
 import panda from "./pet4.webp"
 import cat from "./pet5.webp"
 import frog from "./pet6.webp"
@@ -359,47 +360,7 @@ function followView(w, h, short) {
   pawns.forEach((g) => (g.rotation.y = angle))
   draw()
 }
-const music = $("#music"),
-  bg = $("audio")
-let sound = true,
-  started = false
-try {
-  sound = localStorage.bayMusic !== "off"
-} catch {}
-bg.volume = 0.43
-function soundLabel() {
-  music.textContent = sound ? "♫ 声音开" : "♫ 声音关"
-  music.setAttribute("aria-pressed", sound)
-}
-function play() {
-  if (sound && started && !document.hidden && bg.paused)
-    bg.play().catch(() => {
-      if (sound && bg.paused && !document.hidden) music.textContent = "♫ 播放"
-    })
-}
-function activate(e) {
-  if (e.target !== music) {
-    started = true
-    play()
-  }
-}
-document.addEventListener("pointerdown", activate, true)
-document.addEventListener("keydown", activate, true)
-document.addEventListener("visibilitychange", () =>
-  document.hidden ? bg.pause() : play(),
-)
-music.onclick = () => {
-  sound = !sound || music.textContent === "♫ 播放"
-  started = true
-  if (sound) play()
-  else bg.pause()
-  try {
-    localStorage.bayMusic = sound ? "on" : "off"
-  } catch {}
-  soundLabel()
-}
-soundLabel()
-
+const bg = createMusic($("#music"),()=>{for(const cue of sounds)cue.pause()})
 const cv = r.domElement,
   points = new Map()
 cv.style.touchAction = "none"
@@ -771,7 +732,7 @@ const remaining = () => Math.max(0, (P.cd || 0) - round()),
   wheelWait = () => Math.max(0, (P.wheel || 0) - round())
 const sounds = [diceSound, popSound, coinsSound].map((url) => new Audio(url))
 function sfx(i) {
-  if (!sound || document.hidden) return
+  if (!bg.enabled || document.hidden) return
   const a = sounds[i]
   a.currentTime = 0
   a.volume = 0.58

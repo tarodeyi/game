@@ -1,4 +1,4 @@
-import {createMusic} from "./audio.js"
+import { createMusic } from "./audio.js"
 import panda from "./pet4.webp"
 import cat from "./pet5.webp"
 import frog from "./pet6.webp"
@@ -360,7 +360,9 @@ function followView(w, h, short) {
   pawns.forEach((g) => (g.rotation.y = angle))
   draw()
 }
-const bg = createMusic($("#music"),()=>{for(const cue of sounds)cue.pause()})
+const bg = createMusic($("#music"), () => {
+  for (const cue of sounds) cue.pause()
+})
 const cv = r.domElement,
   points = new Map()
 cv.style.touchAction = "none"
@@ -501,15 +503,13 @@ function start(n = 3, h = 1) {
   state = {
     h,
     t: 0,
-    a: names
-      .slice(0, n)
-      .map((name, i) => ({
-        name,
-        m: 100,
-        j: 0,
-        bag: [2, 1, pick([3, 5, 6, 7, 8, 9, 10, 12])],
-        invest: [],
-      })),
+    a: names.slice(0, n).map((name, i) => ({
+      name,
+      m: 100,
+      j: 0,
+      bag: [2, 1, pick([3, 5, 6, 7, 8, 9, 10, 12])],
+      invest: [],
+    })),
     history: [],
     used: false,
   }
@@ -1517,14 +1517,19 @@ $("#log").onclick = () => {
   )
 }
 $("#menu").onclick = async () => {
-  if (
-    await ask(
-      "百万首负",
-      "净资产 = 现金 + 在投本金。先归零就赢！\n首次行动前可选动物，之后角色锁定。\n掷骰前可用技能、转盘和一张道具。\n每 2 轮补牌，转盘间隔 3 轮。\n每 4 轮有全场事件。低于 10 万亮警报！\n★ ↗ 投资　♛ ♥ 消费　◆ 道具\n? ! 事件　¥ 发薪 10 万\n进度自动保存在当前浏览器。",
-      ["继续游戏", "重新开局 / 设置人数"],
-    )
+  const options = ["继续游戏", "重新开局 / 设置人数"]
+  if (bg.canSwitch) options.push("切换音乐播放方式 · 当前" + bg.mode)
+  const selected = await ask(
+    "百万首负",
+    "净资产 = 现金 + 在投本金。先归零就赢！\n首次行动前可选动物，之后角色锁定。\n掷骰前可用技能、转盘和一张道具。\n每 2 轮补牌，转盘间隔 3 轮。\n每 4 轮有全场事件。低于 10 万亮警报！\n★ ↗ 投资　♛ ♥ 消费　◆ 道具\n? ! 事件　¥ 发薪 10 万\n进度自动保存在当前浏览器。",
+    options,
   )
-    setup()
+  if (selected === 1) setup()
+  if (selected === 2) {
+    bg.switchMode()
+    $("aside").innerHTML =
+      "<span>已切换为" + bg.mode + " · 配乐由程序合成</span>"
+  }
 }
 size()
 try {

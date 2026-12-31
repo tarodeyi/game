@@ -1,173 +1,205 @@
-// Import the music into the script so HTML sanitizers cannot remove its audio tag.
-import track from "./party.mp3"
+import { compose, hz, wav } from "./synth.js"
 
+// 音乐只在真实输入后播放。保留用户的静音与播放模式偏好。
 export function createMusic(button, stopEffects) {
-  const AudioEngine = window.AudioContext || window.webkitAudioContext
-  let allowed = true,
-    active = false,
-    rate = 1,
-    ctx,
-    source,
-    decode,
-    fallback
-  let useMedia = !AudioEngine,
-    failed = false,
+  const Engine = window.AudioContext || window.webkitAudioContext
+  let enabled = true,
+    useMedia = !Engine,
     requested = false,
+    rate = 1,
+    failed = false
+  let context,
+    source,
+    player,
+    url,
     timer,
-    pending = false
+    pending = false,
+    active = false,
+    away = false
   try {
-    allowed = localStorage.getItem("bayMusic") !== "off"
+    enabled = localStorage.bayMusic !== "off"
+    useMedia = useMedia || localStorage.baySynthPlayer === "media"
   } catch {}
-  const wanted = () => allowed && requested && !document.hidden
-  function setStatus() {
+  const wanted = () => enabled && requested && !away && !document.hidden
+  const save = () => {
+    try {
+      localStorage.bayMusic = enabled ? "on" : "off"
+      localStorage.baySynthPlayer = useMedia ? "media" : "web"
+    } catch {}
+  }
+  function status() {
     active =
       wanted() &&
       (useMedia
-        ? !!fallback &&
-          !fallback.paused &&
-          fallback.readyState >= 2 &&
-          !fallback.ended
-        : !!source && ctx.state === "running")
+        ? !!player && !player.paused && player.readyState >= 2 && !player.ended
+        : !!source && context.state === "running")
     button.textContent = active
       ? "♫ 音乐开"
-      : !allowed
+      : !enabled
         ? "♫ 已静音"
         : failed
           ? "♫ 重试"
           : "♫ 播放音乐"
+    button.title = active ? "关闭配乐和音效" : "开启合成音乐和音效"
     button.setAttribute("aria-pressed", String(active))
-    button.title = active ? "关闭音乐和音效" : "播放派对音乐和音效"
   }
-  function stop() {
+  function pause() {
     clearTimeout(timer)
-    fallback?.pause()
-    if (ctx?.state === "running") ctx.suspend().catch(() => {})
+    player?.pause()
+    if (context?.state === "running") context.suspend().catch(() => {})
     stopEffects()
-    setStatus()
+    status()
   }
-  function media() {
-    if (!wanted()) return
-    useMedia = true
-    clearTimeout(timer)
-    if (source) {
-      source.stop()
-      source.disconnect()
-      source = null
-    }
-    if (ctx && ctx.state !== "closed") ctx.close().catch(() => {})
-    if (!fallback) {
-      fallback = new Audio(track)
-      fallback.loop = true
-      fallback.volume = 0.72
-      fallback.playsInline = true
-      for (const evt of ["playing", "canplay", "pause", "ended", "error"])
-        fallback.addEventListener(evt, setStatus)
-    }
-    fallback.playbackRate = rate
-    if (pending || (!fallback.paused && !fallback.ended)) {
-      setStatus()
-      return
-    }
-    pending = true
-    Promise.resolve(fallback.play())
-      .catch(() => {
-        failed = true
-      })
-      .finally(() => {
-        pending = false
-        setStatus()
-      })
-  }
-  function start() {
-    if (!wanted()) return
-    failed = false
-    if (useMedia) {
-      media()
-      return
-    }
+  function playMedia() {
+    if (!wanted() || !useMedia) return
     try {
-      if (!ctx) {
-        ctx = new AudioEngine()
-        ctx.onstatechange = () => {
-          if (!wanted() && ctx.state === "running") stop()
-          else setStatus()
+      if (!player) {
+        url = URL.createObjectURL(new Blob([wav()], { type: "audio/wav" }))
+        player = new Audio(url)
+        player.loop = true
+        player.playsInline = true
+        player.volume = 0.8
+        for (const e of ["playing", "canplay", "pause", "ended"])
+          player.addEventListener(e, status)
+        player.onerror = () => {
+          if (useMedia) {
+            failed = true
+            status()
+          }
         }
       }
-      // Resume synchronously during the user's tap before waiting for decoding.
-      if (ctx.state !== "running")
+      player.playbackRate = rate
+      if (!pending && (player.paused || player.ended)) {
+        pending = true
+        Promise.resolve(player.play())
+          .catch(() => {
+            if (useMedia && wanted()) failed = true
+          })
+          .finally(() => {
+            pending = false
+            status()
+          })
+      }
+    } catch {
+      pending = false
+      failed = true
+    }
+    status()
+  }
+  function backup() {
+    if (useMedia || !wanted()) return
+    clearTimeout(timer)
+    useMedia = true
+    if (context) {
+      context.onstatechange = null
+      context.close().catch(() => {})
+    }
+    context = null
+    source = null
+    playMedia()
+  }
+  function play() {
+    if (!wanted()) return
+    failed = false
+    if (useMedia) return playMedia()
+    try {
+      if (!context) {
+        context = new Engine()
+        context.onstatechange = () => {
+          if (!wanted() && context?.state === "running") pause()
+          else status()
+        }
+      }
+      const ctx = context
+      if (ctx.state !== "running") {
         ctx
           .resume()
           .then(() => {
-            if (!wanted()) stop()
-            else setStatus()
+            if (ctx === context) wanted() ? status() : pause()
           })
-          .catch(media)
-      if (!decode) {
-        const bytes = atob(track.slice(track.indexOf(",") + 1))
-        const data = new Uint8Array(bytes.length)
-        for (let i = 0; i < bytes.length; i++) data[i] = bytes.charCodeAt(i)
-        decode = new Promise((ok, fail) =>
-          ctx.decodeAudioData(data.buffer, ok, fail),
-        )
-        decode
-          .then((buffer) => {
-            if (useMedia) return
-            const gain = ctx.createGain()
-            gain.gain.value = 0.72
-            gain.connect(ctx.destination)
-            source = ctx.createBufferSource()
-            source.buffer = buffer
-            source.loop = true
-            source.playbackRate.value = rate
-            source.connect(gain)
-            source.start()
-            if (!wanted()) stop()
-            else setStatus()
+          .catch(() => {
+            if (ctx === context) backup()
           })
-          .catch(media)
       }
-      setStatus()
+      if (!source) {
+        const data = compose()
+        const buffer = ctx.createBuffer(1, data.length, hz)
+        buffer.getChannelData(0).set(data)
+        const gain = ctx.createGain()
+        gain.gain.value = 0.8
+        gain.connect(ctx.destination)
+        source = ctx.createBufferSource()
+        source.buffer = buffer
+        source.loop = true
+        source.playbackRate.value = rate
+        source.connect(gain)
+        source.start()
+      }
+      status()
       clearTimeout(timer)
       if (!active)
         timer = setTimeout(() => {
-          setStatus()
-          if (wanted() && !active) media()
-        }, 2400)
+          status()
+          if (!active) backup()
+        }, 1500)
     } catch {
-      media()
+      backup()
     }
   }
-  function unlock(e) {
-    if (button.contains(e.target) || !allowed || active) return
+  function unlock(event) {
+    if (button.contains(event.target) || !enabled || active) return
     requested = true
-    start()
+    play()
   }
-  // Touch devices commonly unlock on touchend or click, not pointerdown.
-  for (const evt of ["pointerup", "touchend", "click", "keydown"])
+  for (const evt of [
+    "pointerdown",
+    "pointerup",
+    "touchend",
+    "click",
+    "keydown",
+  ])
     document.addEventListener(evt, unlock, true)
-  button.addEventListener("click", () => {
-    allowed = !active
-    requested = allowed
-    try {
-      localStorage.setItem("bayMusic", allowed ? "on" : "off")
-    } catch {}
-    if (allowed) start()
-    else stop()
-  })
+  button.onclick = () => {
+    enabled = !active
+    requested = enabled
+    save()
+    enabled ? play() : pause()
+  }
   document.addEventListener("visibilitychange", () =>
-    document.hidden ? stop() : start(),
+    document.hidden ? pause() : play(),
   )
-  window.addEventListener("pagehide", stop)
-  window.addEventListener("pageshow", start)
-  setStatus()
+  window.addEventListener("pagehide", () => {
+    away = true
+    pause()
+  })
+  window.addEventListener("pageshow", () => {
+    away = false
+    play()
+  })
+  status()
   return {
     get enabled() {
-      return allowed
+      return enabled
+    },
+    get mode() {
+      return useMedia ? "媒体播放" : "直接合成"
+    },
+    get canSwitch() {
+      return !!Engine
+    },
+    switchMode() {
+      if (!Engine) return
+      requested = false
+      pause()
+      useMedia = !useMedia
+      enabled = requested = true
+      save()
+      play()
     },
     set playbackRate(value) {
       rate = value
       if (source) source.playbackRate.value = value
-      if (fallback) fallback.playbackRate = value
+      if (player) player.playbackRate = value
     },
   }
 }

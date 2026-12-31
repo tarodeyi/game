@@ -1,0 +1,54 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>百万首负 · 破产湾</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}body{margin:0;background:radial-gradient(ellipse,#90efde,#20b6d4);font: bold 15px system-ui,sans-serif;color:#142e4b;overflow:hidden}canvas{position:absolute;inset:0}main{position:relative;width:min(94%,600px);height:100dvh;margin:auto;pointer-events:none}button{pointer-events:auto;font:inherit;border:2px solid #162f49;border-radius:15px;background:#fff9e6;color:inherit;box-shadow:0 4px #16354b;padding:10px;cursor:pointer}button:active{transform:translateY(3px);box-shadow:none}header{height:68px;display:flex;align-items:center;gap:8px}strong{font:italic 1000 clamp(24px,6vw,34px) system-ui;color:#fff;-webkit-text-stroke:5px #122f4d;paint-order:stroke fill;text-shadow:1px 4px #122f4d;transform:rotate(-4deg)}em{color:#ffdb48}header button{padding:5px;width:36px}section,footer{display:flex;gap:6px}article{flex:1;background:#fff9ed;border:2px solid;border-radius:14px;box-shadow:0 3px #15374c;text-align:center;padding:4px 0;font-size:12px}article b{display:block;font-size:19px}i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;border:1px solid}footer{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));width:100%}footer button{flex:1;padding:7px 0;height:58px}.gold{background:linear-gradient(#ffe978,#ffbc24);box-shadow:inset 0 3px #fff5b3,0 4px #193952}#roll{flex:2.4;font-size:21px}small{display:block;font-size:11px}aside{position:absolute;bottom:83px;width:100%;text-align:center;font-size:13px}span{background:#113450ed;color:white;padding:5px 13px;border-radius:30px;display:inline-block}dialog{width:min(92%,365px);padding:20px;border:3px solid;border-radius:24px;color:inherit;background:#fff9eb;box-shadow:0 7px #16334b;text-align:center}dialog::backdrop{background:#10294080}dialog button{display:block;width:100%;margin:11px auto}h2{margin:0}p{line-height:1.7;font-size:14px;white-space:pre-line}button:disabled{opacity:.73}#die{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);font:80px/1.1 sans-serif;background:white;border:4px solid;border-radius:18px;text-align:center;width:96px;box-shadow:0 8px #133251}#die:empty{display:none}@media(max-height:470px){main{width:97%;max-width:none}section,footer,aside{width:22%;flex-direction:column}footer,aside{right:0}aside{bottom:220px}#roll{font-size:16px}article{padding:1px}}
+@media(max-height:470px){center{width:22%}}nav{display:flex;margin-top:10px;gap:5px}nav button{padding:5px 12px;font-size:13px;border-radius:14px}#music{margin-left:auto}@media(max-height:470px){nav{flex-wrap:wrap;width:22%}nav button{padding:3px 8px}#music{margin-left:0}}
+article{display:flex;align-items:center;justify-content:center;line-height:1.2;font-size:clamp(10px,2.82vw,13px);min-width:0;padding:3px 1px;white-space:nowrap}
+article.active{background:#ffe578;transform:translateY(-3px)}
+article img{width:38%;max-width:56px;height:44px;object-fit:cover}
+article b{font-size:clamp(15px,4.6vw,20px);margin-top:3px}
+article div{padding-right:4px}
+.portrait{height:48px;vertical-align:middle;margin-right:12px}
+@media(max-width:420px){section:has(article:nth-child(4)) article{font-size:10px}section:has(article:nth-child(4)) img{width:30%;object-fit:contain}nav button{padding:5px 9px}}
+@media(max-width:370px){section{gap:3px}article div{padding-right:1px}section:has(article:nth-child(4)) article{font-size:9px}article b{font-size:15px}}
+@media(max-height:470px){article img{height:29px;object-fit:contain}article{font-size:10px}article b{font-size:14px;margin:0}}
+button{transition:transform .12s}
+#roll{flex:1.65;font-size:clamp(15px,4.3vw,20px)}
+#skill{background:#aaf3ed}
+#wheel{background:#ffbadb}
+#status{margin-top:10px;text-align:center}
+#status span{font-size:12px;max-width:100%;padding:4px 10px}
+.danger{outline:3px solid #f63854;animation:pulse .75s infinite alternate}
+.danger b{color:#cf1635}
+@keyframes pulse{to{outline-color:#ffd637}}
+dialog{max-height:93dvh}
+dialog p{margin:10px 0;line-height:1.55}
+dialog.roster{width:min(96%,440px);padding:11px}
+.roster button:not(:last-child){width:48%;margin:4px 1%;display:inline-flex;flex-direction:column;align-items:center;font-size:14px;padding:4px}
+.roster img{height:clamp(35px,8vh,58px)}
+.roster small{font-size:11px}
+.roster p{font-size:12px}
+.roster button:last-child{margin:8px auto}
+#spin{position:relative;width:min(69vw,41vh,266px);aspect-ratio:1;margin:20px auto 12px;perspective:700px}
+#spin::after{content:'▼';position:absolute;top:-21px;left:50%;transform:translateX(-50%);color:#ff3145;font:900 31px sans-serif;-webkit-text-stroke:2px #152840}
+#disk{border:7px solid #ffcd3e;border-radius:50%;width:100%;height:100%;box-shadow:0 0 0 3px #172943,0 7px #183954;position:relative}
+#disk b{position:absolute;top:0;left:36%;width:28%;padding-top:4%;height:50%;transform-origin:bottom;font-size:clamp(10px,2.9vw,13px)}
+#snout{position:absolute;inset:34%;border-radius:50%;border:3px solid #382742;background:#ff9aa4;box-shadow:0 4px #902755;display:grid;place-items:center;font-size:25px}
+#snout:after{content:'••';background:#ff566e;color:#783145;border-radius:40%;line-height:.7;letter-spacing:4px;padding-left:4px}
+#snout:before{content:'●  ●';line-height:.7;font-size:15px}
+#snout.good:before{content:'^  ^'}#snout.bad:before{content:'×  ×'}
+.fly,.burst{position:fixed;z-index:80;pointer-events:none;left:50%;top:50%;font-size:22px}
+.burst{width:22px;height:22px;border-radius:50%;background:#ffd633;box-shadow:inset 0 0 0 3px #ff9c12,0 2px #a7580b;color:#924916;text-align:center;line-height:22px;font-size:14px}
+.fly{background:#ffe056;box-shadow:0 4px #253140;border:2px solid;border-radius:20px;padding:6px 12px;font-size:14px}
+@media(max-height:470px){footer{gap:3px}footer button{height:42px;padding:2px 0;font-size:13px}aside{bottom:247px}#status{position:absolute;top:1%;left:27%;width:48%}nav{gap:4px}nav button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.roster button:not(:last-child){margin:3px 1%;padding:3px}
+.roster img{height:clamp(31px,6vh,54px)}
+.roster button:last-child{padding:6px;margin:6px auto}
+.spoke{position:absolute;top:18%;left:50%;transform:translate(-50%,-50%) rotate(90deg);font:bold 11px system-ui;white-space:nowrap;color:inherit;text-shadow:none;-webkit-text-stroke:0}
+body[data-event="5"]{background:#7099bc}
+body[data-event="5"]::after{content:'';inset:0;position:fixed;pointer-events:none;background:repeating-linear-gradient(112deg,transparent 0 21px,#ceeaff30 22px 23px,transparent 24px 55px);animation:rain .45s linear infinite}
+@keyframes rain{to{background-position:-59px 0}}
+body[data-event="4"]{background:radial-gradient(ellipse,#ffae70,#ef7272)}
+@media(max-height:540px){.roster p{margin:4px}.roster button:not(:last-child){font-size:12px}.spoke{font-size:10px}}
+</style><audio loop preload="auto" src="party.mp3"></audio><canvas></canvas><main><noscript>当前预览器不支持运行游戏，请在 Chrome 或 Safari 中打开试玩链接。</noscript><header><strong>百万<em>首负</em></strong><button id=menu>☰</button></header><section></section><nav><button class="gold" id="follow">跟随</button><button id="wide">全景</button><button id="pet">选动物</button><button id="music">♫ 声音开</button></nav><div id=status></div><div id=die></div><aside></aside><footer><button id=cards>道具<small></small></button><button id=skill>技能<small></small></button><button class=gold id=roll>掷骰子</button><button id=wheel>转盘<small></small></button><button id=log>账本<small></small></button></footer></main><dialog></dialog>

@@ -1,37 +1,37 @@
-# Santa, Please Visit! — The Christmas Miracle
+# 百万首负 · 动物派对 2.0
 
-A lightweight, single-file, portrait browser mini-game prototype designed for a 400 × 580 mobile play area.
+3D 同屏派对游戏，2～4 人轮流操作，空位由电脑补齐。每人开局 100 万，最先把净资产降到零或以下的人胜出。
 
-## Minimal project structure
+## 在 Loopit 中使用
 
-- `index.html` — complete game source. HTML, CSS, JavaScript, visuals, and synthesized sound are embedded in one file. No build step, external library, asset download, or network request is required.
-- `README.md` — this guide.
+1. 如果编辑器支持单文件 HTML 导入，选择根目录的 `index.html`。如果提供完整 HTML 源码输入框，可复制该文件全部内容。它包含 Three.js、样式、棋盘、动物、背景音乐和音效，无需访问外部素材地址。
+2. 如果编辑器支持自定义 Web 项目 ZIP，使用整个压缩包，入口选根目录的 `index.html`。支持 Node 构建的环境可执行 `npm ci` 和 `npm run build`，输出目录为 `dist`，预览命令为 `npm run dev -- --host 0.0.0.0`。如果只接受指定官方模板，请先用该模板新建 Web 项目，再把入口替换为本项目 HTML。
+3. 如果已经有 HTML 容器且允许同源 iframe，将游戏入口放到项目的 `million/index.html`，在容器中引用下面的代码。将容器设为手机卡片大小，建议先用 400 × 580 测试。
 
-## Run
+```html
+<iframe title="百万首负" src="./million/index.html" allow="autoplay"
+  style="display:block;width:100%;height:100%;border:0"></iframe>
+```
 
-Open `index.html` in a modern browser. For mobile, serve it as a static page or import the actual HTML source into a compatible game host.
+源码下载地址应作为文件来源。GitHub 文件浏览页和以纯文本返回的 Raw 地址不能充当游戏托管页面。宿主需要允许 JavaScript、内联脚本和 data URL 资源。首次点按后才播放声音。WebGL 不可用时自动切换固定全景。可在网址末尾加入 `#lite` 强制使用兼容模式。
 
-## Controls
+这是独立 Web 项目，采用本地存档。未接入 Loopit 联机房间、云存档或排行榜，尚未通过 Creator 官方导入测试。
 
-Tap or drag in the playfield to move the child. Move close to glowing resources to collect them. Falling snowflakes contribute to the Magic category. Select a difficulty before starting.
+## 交给 Loopit 的编辑说明
 
-## Included in this prototype
+请以我提供的 index.html 为单文件 Web 入口，保留《百万首负》中文 3D 动物派对游戏的全部逻辑和内嵌资源。将游戏适配到父容器，保留顶部宿主胶囊安全区、跟随相机、全景、触控、主动技能、道具、转盘、全场事件、声音开关和兼容模式。先运行现有源码并验证首轮，避免重写玩法或替换资源。
 
-- Four timed difficulties: Normal 60s, Hard 50s, Expert 40s, Master 30s.
-- Eight collection meters and randomized collectible spawns.
-- Falling magical snowflakes.
-- Milestone-based cottage decorations.
-- Category-completion announcements using browser speech synthesis when available.
-- Synthesized sound effects, results, and replay flow.
+## 本地调试
 
-## Implementation scope
+安装 Node.js 20 或更新版本。运行随包成品只需 `node serve.cjs`，在浏览器打开 http://127.0.0.1:5173/ 。编辑后运行 `npm ci`、`npm run build` 并刷新。构建依赖版本锁定在 package-lock.json，首次安装通常需要访问 npm。
 
-This is a lightweight 2D playable prototype, not the complete V8 3D production build. Advanced weather hazards, the full 40-item inventory, persistent cosmetics, cinematic 3D Santa variants, and detailed voice/audio queues remain design targets for later implementation. The prototype uses native HTML/CSS/JavaScript, emoji glyphs, Web Audio, and browser speech synthesis without external assets.
-
-## Loopit import
-
-Import the repository's `index.html` as the source. Preserve the single-file structure and 400 × 580 portrait layout. Do not recreate the game from screenshots or replace it with a static mockup. Verify pointer controls, audio permission, mobile scaling, timers, collection progress, and replay in the target host before publishing.
-
-## License
-
-The prototype code is original. Add third-party assets only with compatible licenses; this version uses no external assets or libraries.
+| 文件 | 用途 |
+| --- | --- |
+| index.html | 可直接运行的单文件游戏 |
+| game.js、animals.js | 规则、界面交互、3D 场景和八只动物的建模源码 |
+| page.html | 页面模板和内嵌 CSS，构建时追加游戏脚本 |
+| board.webp、coords.json、pet0.webp 至 pet7.webp | 兼容模式棋盘、坐标和角色头像 |
+| party.mp3、dice.mp3、pop.mp3、coins.mp3 | 原创配乐及三种音效 |
+| build.cjs、serve.cjs、package*.json | 构建和本地预览 |
+| Three-LICENSE.txt | Three.js 许可 |
+| PLAY.md | 玩法、人数、回合和存档说明 |

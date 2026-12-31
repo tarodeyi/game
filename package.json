@@ -1,0 +1,17 @@
+{
+  "name": "million-party",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node serve.cjs",
+    "start": "node serve.cjs",
+    "build": "node build.cjs",
+    "preview": "node serve.cjs"
+  },
+  "dependencies": {
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

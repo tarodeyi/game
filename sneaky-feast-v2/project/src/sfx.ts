@@ -1,14 +1,19 @@
-// Original, non-musical action cues. No microphone, streams or remote audio.
+import {createMusic} from './music'
+
+// One context and master mute for the local soundtrack and action cues.
 export function createSound(){
+ let music:ReturnType<typeof createMusic>
  let ac:AudioContext, out:GainNode, muted=false, last=0
  function enable(){
   if(!window.AudioContext)return
   if(!ac){
-   ac=new AudioContext();out=ac.createGain();out.gain.value=muted?0:.52
+   try{ac=new AudioContext()}catch{return}
+   out=ac.createGain();out.gain.value=muted?0:.52
    const limit=ac.createDynamicsCompressor();limit.threshold.value=-12;limit.ratio.value=12
    out.connect(limit);limit.connect(ac.destination)
+   music=createMusic(ac,out)
   }
-  if(ac.state==='suspended')void ac.resume()
+  if(ac.state!=='running')void ac.resume().catch(()=>{})
  }
  function pop(f:number,to:number,time:number,volume:number,delay=0,type:OscillatorType='sine'){
   const osc=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay
@@ -38,5 +43,15 @@ export function createSound(){
    case 'reach':case 'ui':pop(190,450,.12,.17);break
   }
  }
- return {enable,play,mute(v:boolean){muted=v;if(out)out.gain.value=v?0:.52},close(){if(ac)void ac.close()}}
+ return {
+  enable,play,
+  sync(playing:boolean,seconds:number,danger:boolean){
+   music?.sync(playing&&!muted,seconds,danger)
+  },
+  mute(v:boolean){
+   muted=v
+   if(out)out.gain.setTargetAtTime(v?0:.52,ac.currentTime,.005)
+  },
+  close(){music?.dispose();if(ac)void ac.close()}
+ }
 }

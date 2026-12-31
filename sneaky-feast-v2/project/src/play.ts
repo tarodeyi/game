@@ -84,8 +84,11 @@ export function mount(root:HTMLElement){
    return `<div class="line standing ${rank===1?'first':''}"><b>#${rank}</b>${idBadge(i)}<span>${names[i]}</span><small>${game.p[i].score} bites</small><em>+${cup.last[i]}${cup.cleared(game.p[i])?star:''}</em><strong>${cup.points[i]}</strong></div>`
   }).join('')
  }
+ function syncMusic(){
+  sound.sync(game.phase==='play'&&!modal&&!hostPaused&&!document.hidden,game.t,game.granny!=='cook')
+ }
  function panel(type:string){
-  modal=type;mask.hidden=!type
+  modal=type;mask.hidden=!type;syncMusic()
   if(!type)return
   cancelAll()
   card.className='card '+type
@@ -141,6 +144,7 @@ export function mount(root:HTMLElement){
  const show=(e:HTMLElement,on:boolean)=>{if(e.hidden===on)e.hidden=!on}
  function txt(el:Element,str:string){if(el.textContent!==str)el.textContent=str}
  function paint(){
+  syncMusic()
   const m=game,ready=m.phase==='ready',warn=m.granny==='warn',look=m.granny==='look'
   show($('.logo'),ready);show($('.bar'),!ready);show($('.timer'),!ready);show($('.you'),ready&&humans===1)
   if(ready&&humans>1){
@@ -222,7 +226,7 @@ export function mount(root:HTMLElement){
   const task=e.target.closest('button')?.dataset.do
   if(!task)return
   sound.enable();sound.play('ui')
-  if(task==='audio'){muted=!muted;sound.mute(muted);$('.bar [data-do="audio"]').innerHTML=audioIcon(muted);if(modal)panel(modal)}
+  if(task==='audio'){muted=!muted;sound.mute(muted);syncMusic();$('.bar [data-do="audio"]').innerHTML=audioIcon(muted);if(modal)panel(modal)}
   else if(task==='again'){reset(humans,true)}
   else if(task==='newcup'){reset()}
   else if(task==='album'){returnTo=modal;panel('album')}
@@ -290,5 +294,5 @@ export function mount(root:HTMLElement){
  if(location.hash==='#review'){
   Object.defineProperty(root,'review',{configurable:true,value:()=>({game,cup,album,isCup,camera:view.camera.matrixWorld.elements.slice(),modal})})
  }
- return {pause(v:boolean){hostPaused=v;if(v)suspend()},stop(){cancelAnimationFrame(frame);obs.disconnect();events.abort();view.dispose();sound.close();root.replaceChildren()}}
+ return {pause(v:boolean){hostPaused=v;if(v)suspend();syncMusic()},stop(){cancelAnimationFrame(frame);obs.disconnect();events.abort();view.dispose();sound.close();root.replaceChildren()}}
 }
